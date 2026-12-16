@@ -53,7 +53,6 @@
   "checked": "2026-12-16",
   "employer_name": "3i INFOTECH INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -120,7 +119,6 @@
   "checked": "2026-12-16",
   "employer_name": "7-Eleven, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -179,7 +177,6 @@
   "checked": "2026-12-16",
   "employer_name": "A.T. Kearney, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -257,7 +254,6 @@
   "checked": "2026-12-16",
   "employer_name": "ABB Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -286,7 +282,6 @@
   "checked": "2026-12-16",
   "employer_name": "ABBOTT LABORATORIES",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -298,14 +293,18 @@
   ]
  },
  "abbvie": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "AbbVie",
+    "confidence": "high",
+    "job_count": 2098,
+    "slug": "abbvie"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "AbbVie Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "abbvie",
    "anabbvie",
@@ -453,11 +452,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Accenture LLP",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "accenture"
   ]
@@ -512,7 +507,6 @@
   "checked": "2026-12-16",
   "employer_name": "ACE American Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -527,7 +521,6 @@
   "checked": "2026-12-16",
   "employer_name": "ACEINTEGRATOR INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -556,7 +549,6 @@
   "checked": "2026-12-16",
   "employer_name": "Acetech Group Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -680,7 +672,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADITI CONSULTING LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -695,7 +686,6 @@
   "checked": "2026-12-16",
   "employer_name": "Administrators of the Tulane Educational Fund",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -711,7 +701,6 @@
   "checked": "2026-12-16",
   "employer_name": "Adobe Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -724,7 +713,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADP, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -737,7 +725,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADP Technology Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -768,7 +755,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADROIT INNOVATIVE SOLUTIONS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -784,7 +770,6 @@
   "checked": "2026-12-16",
   "employer_name": "Adroix Corp",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -826,7 +811,6 @@
   "checked": "2026-12-16",
   "employer_name": "Advanced Micro Devices, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -911,7 +895,6 @@
   "checked": "2026-12-16",
   "employer_name": "Adventist Health System/Sunbelt, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -927,7 +910,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADVENTIST HEALTH SYSTEM SUNBELT HEALTHCARE CORP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -957,7 +939,6 @@
   "checked": "2026-12-16",
   "employer_name": "ADVITHRI TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -986,7 +967,6 @@
   "checked": "2026-12-16",
   "employer_name": "AECOM Technical Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1050,7 +1030,6 @@
   "checked": "2026-12-16",
   "employer_name": "Aetna Resources LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1251,7 +1230,6 @@
   "checked": "2026-12-16",
   "employer_name": "AI TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1355,7 +1333,6 @@
   "checked": "2026-12-16",
   "employer_name": "Akamai Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1370,7 +1347,6 @@
   "checked": "2026-12-16",
   "employer_name": "Akkodis, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1459,7 +1435,6 @@
   "checked": "2026-12-16",
   "employer_name": "Albert Einstein College of Medicine",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1531,7 +1506,6 @@
   "checked": "2026-12-16",
   "employer_name": "AlgebraIT LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1573,7 +1547,6 @@
   "checked": "2026-12-16",
   "employer_name": "Align Technology, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1646,13 +1619,24 @@
   "checked": "2026-12-16",
   "employer_name": "Alliance for Energy Innovation, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
   "tried": [
    "allianceforenergyinnovation",
    "alliance-for-energy-innovation"
+  ]
+ },
+ "alliancebernstein": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "AllianceBernstein, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "alliancebernstein"
   ]
  },
  "allied informatics": {
@@ -1688,7 +1672,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ally Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1771,14 +1754,18 @@
   ]
  },
  "alten technology": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "ALTEN",
+    "confidence": "medium",
+    "job_count": 1160,
+    "slug": "alten"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Alten Technology USA, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "altentechnology",
    "alten-technology",
@@ -1790,7 +1777,6 @@
   "checked": "2026-12-16",
   "employer_name": "Altera Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1816,7 +1802,6 @@
   "checked": "2026-12-16",
   "employer_name": "Altimetrik Corp",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1859,7 +1844,6 @@
   "checked": "2026-12-16",
   "employer_name": "AMALGAM TECHNOLOGIES INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1874,7 +1858,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amarthy IT Solutions LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1890,7 +1873,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amazon Advertising LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1904,7 +1886,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amazon.com Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1920,7 +1901,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amazon Data Services, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1934,11 +1914,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Amazon Development Center U.S., Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "amazondevelopmentcenterus",
    "amazon-development-center-u-s"
@@ -1949,7 +1925,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amazon Web Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -1979,7 +1954,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amdocs, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2005,7 +1979,6 @@
   "checked": "2026-12-16",
   "employer_name": "American Airlines, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2076,7 +2049,6 @@
   "checked": "2026-12-16",
   "employer_name": "American Express Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2104,7 +2076,6 @@
   "checked": "2026-12-16",
   "employer_name": "American Express Travel Related Services Company, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2120,7 +2091,6 @@
   "checked": "2026-12-16",
   "employer_name": "American Family Mutual Insurance Company, S.I.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2134,7 +2104,6 @@
   "checked": "2026-12-16",
   "employer_name": "American General Life Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2163,7 +2132,6 @@
   "checked": "2026-12-16",
   "employer_name": "AMERICAN IT SOLUTIONS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2267,7 +2235,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ameriprise Financial, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2294,9 +2261,8 @@
  "ameristar staffing": {
   "boards": [],
   "checked": "2026-12-16",
-  "employer_name": "Ameristar Staffing, Inc.",
+  "employer_name": "Ameristar Staffing Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2356,7 +2322,6 @@
   "checked": "2026-12-16",
   "employer_name": "Amgen Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2488,7 +2453,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ana-Data Consulting, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2518,7 +2482,6 @@
   "checked": "2026-12-16",
   "employer_name": "Analog Devices, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2532,7 +2495,6 @@
   "checked": "2026-12-16",
   "employer_name": "Analysis Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2576,7 +2538,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ancestry.com Operations Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2676,7 +2637,6 @@
   "checked": "2026-12-16",
   "employer_name": "Annapurna Labs (U.S.) Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2692,7 +2652,6 @@
   "checked": "2026-12-16",
   "employer_name": "ANSYS, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2719,7 +2678,6 @@
   "checked": "2026-12-16",
   "employer_name": "Anthropic, PBC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2733,7 +2691,6 @@
   "checked": "2026-12-16",
   "employer_name": "Antra, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2835,7 +2792,6 @@
   "checked": "2026-12-16",
   "employer_name": "APLOMB TECHNOLOGIES INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2857,6 +2813,19 @@
   "tried": [
    "apogeemedicalgroupdelaware",
    "apogee-medical-group-delaware"
+  ]
+ },
+ "apollo management": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "Apollo Management Holdings, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "apollomanagement",
+   "apollo-management"
   ]
  },
  "appalachian state university": {
@@ -2912,7 +2881,6 @@
   "checked": "2026-12-16",
   "employer_name": "APPLAB SYSTEMS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2926,11 +2894,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Apple Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "apple"
   ]
@@ -2957,7 +2921,6 @@
   "checked": "2026-12-16",
   "employer_name": "Applied Intuition, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -2971,7 +2934,6 @@
   "checked": "2026-12-16",
   "employer_name": "Applied Materials, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3073,7 +3035,6 @@
   "checked": "2026-12-16",
   "employer_name": "APPTRICS, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3103,7 +3064,6 @@
   "checked": "2026-12-16",
   "employer_name": "Aptiv US Services General Partnership",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3146,7 +3106,6 @@
   "checked": "2026-12-16",
   "employer_name": "AR INFOTEK SOLUTIONS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3178,7 +3137,6 @@
   "checked": "2026-12-16",
   "employer_name": "Arcadis U.S., Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3222,7 +3180,6 @@
   "checked": "2026-12-16",
   "employer_name": "Archer Aviation Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3236,7 +3193,6 @@
   "checked": "2026-12-16",
   "employer_name": "Archer Daniels Midland Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3338,7 +3294,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ariba, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3347,14 +3302,18 @@
   ]
  },
  "arista networks": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Arista Networks",
+    "confidence": "high",
+    "job_count": 227,
+    "slug": "aristanetworks"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Arista Networks, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "aristanetworks",
    "arista-networks",
@@ -3382,7 +3341,6 @@
   "checked": "2026-12-16",
   "employer_name": "Arizona State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3410,7 +3368,6 @@
   "checked": "2026-12-16",
   "employer_name": "Arm, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3450,7 +3407,6 @@
   "checked": "2026-12-16",
   "employer_name": "Artech, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3480,7 +3436,6 @@
   "checked": "2026-12-16",
   "employer_name": "ARTIFICIAL INTELLIGENCE LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3508,7 +3463,6 @@
   "checked": "2026-12-16",
   "employer_name": "ARTIFINT TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3536,7 +3490,6 @@
   "checked": "2026-12-16",
   "employer_name": "ARUP Laboratories",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3582,7 +3535,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ascendion, Inc. (Formerly known as Collabera, Inc.)",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3630,7 +3582,6 @@
   "checked": "2026-12-16",
   "employer_name": "ASML US, LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3672,7 +3623,6 @@
   "checked": "2026-12-16",
   "employer_name": "ASPIRE SYSTEMS DIGITAL TRANSFORMATION INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3688,7 +3638,6 @@
   "checked": "2026-12-16",
   "employer_name": "Asta CRS, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3736,7 +3685,6 @@
   "checked": "2026-12-16",
   "employer_name": "ASTIR IT SOLUTIONS, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3800,7 +3748,6 @@
   "checked": "2026-12-16",
   "employer_name": "AstraZeneca Pharmaceuticals LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3844,7 +3791,6 @@
   "checked": "2026-12-16",
   "employer_name": "Asurion, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3857,7 +3803,6 @@
   "checked": "2026-12-16",
   "employer_name": "AT&T SERVICES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3903,7 +3848,6 @@
   "checked": "2026-12-16",
   "employer_name": "athenahealth, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3971,7 +3915,6 @@
   "checked": "2026-12-16",
   "employer_name": "Atlassian US, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3984,7 +3927,6 @@
   "checked": "2026-12-16",
   "employer_name": "ATOS IT SOLUTIONS AND SERVICES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -3996,14 +3938,18 @@
   ]
  },
  "atos syntel": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Atos Syntel",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "atossyntel"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "ATOS SYNTEL INC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "atossyntel",
    "atos-syntel"
@@ -4042,7 +3988,6 @@
   "checked": "2026-12-16",
   "employer_name": "AUDIBLE, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4068,7 +4013,6 @@
   "checked": "2026-12-16",
   "employer_name": "AUGMENTED REALITY TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4114,7 +4058,6 @@
   "checked": "2026-12-16",
   "employer_name": "Auris Health, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4157,7 +4100,6 @@
   "checked": "2026-12-16",
   "employer_name": "Aurora Operations, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4187,7 +4129,6 @@
   "checked": "2026-12-16",
   "employer_name": "Autodesk, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4214,7 +4155,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Automation Space LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4228,7 +4168,6 @@
   "checked": "2026-12-16",
   "employer_name": "AutoZone, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4334,7 +4273,6 @@
   "checked": "2026-12-16",
   "employer_name": "Avco Consulting, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4480,7 +4418,6 @@
   "checked": "2026-12-16",
   "employer_name": "AXLE INFORMATICS",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4508,7 +4445,6 @@
   "checked": "2026-12-16",
   "employer_name": "Axon Enterprise, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4522,7 +4458,6 @@
   "checked": "2026-12-16",
   "employer_name": "Axtria INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4593,7 +4528,6 @@
   "checked": "2026-12-16",
   "employer_name": "BAIN & COMPANY, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4643,6 +4577,19 @@
    "baltimore-city-public-schools"
   ]
  },
+ "balyasny asset management": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "Balyasny Asset Management, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "balyasnyassetmanagement",
+   "balyasny-asset-management"
+  ]
+ },
  "banco santander s a new york branch": {
   "boards": [],
   "checked": "2026-12-16",
@@ -4662,7 +4609,6 @@
   "checked": "2026-12-16",
   "employer_name": "BANK OF AMERICA N.A.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4690,7 +4636,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Bank of New York Mellon",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4704,7 +4649,6 @@
   "checked": "2026-12-16",
   "employer_name": "THE BANK OF NOVA SCOTIA",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4822,7 +4766,6 @@
   "checked": "2026-12-16",
   "employer_name": "Barclays Capital Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4836,7 +4779,6 @@
   "checked": "2026-12-16",
   "employer_name": "Barclays Services Corp.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4899,7 +4841,6 @@
   "checked": "2026-12-16",
   "employer_name": "Battelle Memorial Institute",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4941,7 +4882,6 @@
   "checked": "2026-12-16",
   "employer_name": "Bayer Research and Development Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -4985,7 +4925,6 @@
   "checked": "2026-12-16",
   "employer_name": "Baylor College of Medicine",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5069,7 +5008,6 @@
   "checked": "2026-12-16",
   "employer_name": "BDO USA, P.C.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5083,7 +5021,6 @@
   "checked": "2026-12-16",
   "employer_name": "Beacon Hill Solutions Group LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5112,7 +5049,6 @@
   "checked": "2026-12-16",
   "employer_name": "BEACONFIRE STAFFING SOLUTIONS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5184,7 +5120,6 @@
   "checked": "2026-12-16",
   "employer_name": "Becton, Dickinson and Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5333,7 +5268,6 @@
   "checked": "2026-12-16",
   "employer_name": "BEST BUY CO., INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5347,7 +5281,6 @@
   "checked": "2026-12-16",
   "employer_name": "Beth Israel Deaconess Medical Center, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5434,7 +5367,6 @@
   "checked": "2026-12-16",
   "employer_name": "BILL Operations LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5462,7 +5394,6 @@
   "checked": "2026-12-16",
   "employer_name": "Biogen, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5489,7 +5420,6 @@
   "checked": "2026-12-16",
   "employer_name": "Birlasoft Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5516,7 +5446,6 @@
   "checked": "2026-12-16",
   "employer_name": "Birlasoft Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5545,7 +5474,6 @@
   "checked": "2026-12-16",
   "employer_name": "Bitwise Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5558,7 +5486,6 @@
   "checked": "2026-12-16",
   "employer_name": "BJ's Wholesale Club, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5572,7 +5499,6 @@
   "checked": "2026-12-16",
   "employer_name": "Black & Veatch Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5628,7 +5554,6 @@
   "checked": "2026-12-16",
   "employer_name": "BlackRock Financial Management, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5656,7 +5581,6 @@
   "checked": "2026-12-16",
   "employer_name": "BlackRock Investment Management, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5670,7 +5594,6 @@
   "checked": "2026-12-16",
   "employer_name": "Blackstone, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5736,6 +5659,18 @@
    "bloom-energy"
   ]
  },
+ "bloomberg": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "Bloomberg L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "bloomberg"
+  ]
+ },
  "blue cross and blue shield of florida": {
   "boards": [],
   "checked": "2026-12-16",
@@ -5799,7 +5734,6 @@
   "checked": "2026-12-16",
   "employer_name": "Blue Yonder, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5900,7 +5834,6 @@
   "checked": "2026-12-16",
   "employer_name": "BNP Paribas Securities Corp.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5929,7 +5862,6 @@
   "checked": "2026-12-16",
   "employer_name": "BNSF Railway Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5943,7 +5875,6 @@
   "checked": "2026-12-16",
   "employer_name": "Board of Regents of the University of Nebraska",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5973,7 +5904,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Boeing Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -5986,7 +5916,6 @@
   "checked": "2026-12-16",
   "employer_name": "BOFA SECURITIES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6000,7 +5929,6 @@
   "checked": "2026-12-16",
   "employer_name": "BOR USGA obo Augusta University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6055,7 +5983,6 @@
   "checked": "2026-12-16",
   "employer_name": "Boston Consulting Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6080,14 +6007,18 @@
   ]
  },
  "boston medical center": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Boston Medical Center",
+    "confidence": "high",
+    "job_count": 10,
+    "slug": "bostonmedicalcenter"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Boston Medical Center Corporation",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "bostonmedicalcenter",
    "boston-medical-center"
@@ -6098,7 +6029,6 @@
   "checked": "2026-12-16",
   "employer_name": "Boston Scientific Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6128,7 +6058,6 @@
   "checked": "2026-12-16",
   "employer_name": "Box, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6229,7 +6158,6 @@
   "checked": "2026-12-16",
   "employer_name": "Brigham and Women's Hospital",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6271,7 +6199,6 @@
   "checked": "2026-12-16",
   "employer_name": "Bright Vision Technologies",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6303,7 +6230,6 @@
   "checked": "2026-12-16",
   "employer_name": "Brillfy Technology, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6318,7 +6244,6 @@
   "checked": "2026-12-16",
   "employer_name": "Brillio, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6346,7 +6271,6 @@
   "checked": "2026-12-16",
   "employer_name": "Bristol-Myers Squibb Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6360,7 +6284,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Broad Institute, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6391,7 +6314,6 @@
   "checked": "2026-12-16",
   "employer_name": "Broadcom Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6419,7 +6341,6 @@
   "checked": "2026-12-16",
   "employer_name": "BROADRIDGE FINANCIAL SOLUTIONS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6479,7 +6400,6 @@
   "checked": "2026-12-16",
   "employer_name": "Brookhaven National Laboratory",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6522,7 +6442,6 @@
   "checked": "2026-12-16",
   "employer_name": "Brown University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6568,7 +6487,6 @@
   "checked": "2026-12-16",
   "employer_name": "BURNS & MCDONNELL ENGINEERING COMPANY, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6578,14 +6496,18 @@
   ]
  },
  "bytedance": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "bytedance",
+    "confidence": "high",
+    "job_count": 2,
+    "slug": "bytedance"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "ByteDance Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "bytedance"
   ]
@@ -6608,7 +6530,6 @@
   "checked": "2026-12-16",
   "employer_name": "C3.ai, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6651,7 +6572,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cadence Design Systems, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6683,7 +6603,6 @@
   "checked": "2026-12-16",
   "employer_name": "CALIFORNIA CREATIVE SOLUTIONS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6699,7 +6618,6 @@
   "checked": "2026-12-16",
   "employer_name": "California Department of Transportation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6715,7 +6633,6 @@
   "checked": "2026-12-16",
   "employer_name": "California Institute of Technology",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6768,14 +6685,18 @@
   ]
  },
  "calsoft labs": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "ACL Digital",
+    "confidence": "medium",
+    "job_count": 2,
+    "slug": "acldigital"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Calsoft Labs Inc",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "calsoftlabs",
    "calsoft-labs",
@@ -6851,11 +6772,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Capgemini America Inc",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "capgemini"
   ]
@@ -6895,7 +6812,6 @@
   "checked": "2026-12-16",
   "employer_name": "Capital One, National Association",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6909,7 +6825,6 @@
   "checked": "2026-12-16",
   "employer_name": "Capital One Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6925,7 +6840,6 @@
   "checked": "2026-12-16",
   "employer_name": "Capri USA Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6938,7 +6852,6 @@
   "checked": "2026-12-16",
   "employer_name": "Caprus IT Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6952,7 +6865,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cardinal Health, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6967,7 +6879,6 @@
   "checked": "2026-12-16",
   "employer_name": "Career Soft Solutions Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6983,7 +6894,6 @@
   "checked": "2026-12-16",
   "employer_name": "Caremark LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -6996,7 +6906,6 @@
   "checked": "2026-12-16",
   "employer_name": "Caresoft Global Technologies Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7026,7 +6935,6 @@
   "checked": "2026-12-16",
   "employer_name": "CareSource Management Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7088,7 +6996,6 @@
   "checked": "2026-12-16",
   "employer_name": "Carnegie Mellon University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7146,7 +7053,6 @@
   "checked": "2026-12-16",
   "employer_name": "Case Western Reserve University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7190,7 +7096,6 @@
   "checked": "2026-12-16",
   "employer_name": "Caterpillar Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7203,7 +7108,6 @@
   "checked": "2026-12-16",
   "employer_name": "CBRE, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7216,7 +7120,6 @@
   "checked": "2026-12-16",
   "employer_name": "CBS Interactive, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7252,7 +7155,6 @@
   "checked": "2026-12-16",
   "employer_name": "CCC Intelligent Solutions, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7327,7 +7229,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cedars-Sinai Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7356,7 +7257,6 @@
   "checked": "2026-12-16",
   "employer_name": "Celestica LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7401,7 +7301,6 @@
   "checked": "2026-12-16",
   "employer_name": "Centene Management Company, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7429,7 +7328,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cepheid",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7507,7 +7405,6 @@
   "checked": "2026-12-16",
   "employer_name": "CGI Technologies and Solutions Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7598,7 +7495,6 @@
   "checked": "2026-12-16",
   "employer_name": "Charles Schwab & Company, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7657,7 +7553,6 @@
   "checked": "2026-12-16",
   "employer_name": "Charter Communications, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7702,7 +7597,6 @@
   "checked": "2026-12-16",
   "employer_name": "Chewy, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7715,7 +7609,6 @@
   "checked": "2026-12-16",
   "employer_name": "Chicago Mercantile Exchange",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7743,7 +7636,6 @@
   "checked": "2026-12-16",
   "employer_name": "Children's Hospital Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7759,7 +7651,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Children's Hospital of Philadelphia",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7801,7 +7692,6 @@
   "checked": "2026-12-16",
   "employer_name": "Chime Financial, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7930,7 +7820,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cigna-Evernorth Services Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -7961,7 +7850,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cincinnati Children's Hospital Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8029,7 +7917,6 @@
   "checked": "2026-12-16",
   "employer_name": "Circana, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8072,7 +7959,6 @@
   "checked": "2026-12-16",
   "employer_name": "CIRRUS LOGIC INTERNATIONAL SEMICONDUCTOR LTD.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8088,7 +7974,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cisco Systems, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8103,7 +7988,6 @@
   "checked": "2026-12-16",
   "employer_name": "CITADEL AMERICAS SERVICES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8119,7 +8003,6 @@
   "checked": "2026-12-16",
   "employer_name": "CITADEL ENTERPRISE AMERICAS SERVICES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8135,7 +8018,6 @@
   "checked": "2026-12-16",
   "employer_name": "CITADEL SECURITIES AMERICAS SERVICES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8147,14 +8029,18 @@
   ]
  },
  "citibank n a": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Citibank N.A",
+    "confidence": "high",
+    "job_count": 7,
+    "slug": "citibankna"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Citibank, N.A.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "citibankna",
    "citibank-n-a"
@@ -8165,7 +8051,6 @@
   "checked": "2026-12-16",
   "employer_name": "Citigroup Global Markets Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8181,7 +8066,6 @@
   "checked": "2026-12-16",
   "employer_name": "CitiusTech Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8194,7 +8078,6 @@
   "checked": "2026-12-16",
   "employer_name": "Citizens Financial Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8208,7 +8091,6 @@
   "checked": "2026-12-16",
   "employer_name": "Citrix Systems, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8223,7 +8105,6 @@
   "checked": "2026-12-16",
   "employer_name": "City National Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8265,7 +8146,6 @@
   "checked": "2026-12-16",
   "employer_name": "Clayco, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8337,7 +8217,6 @@
   "checked": "2026-12-16",
   "employer_name": "Clemson University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8351,7 +8230,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cleveland Clinic",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8361,14 +8239,18 @@
   ]
  },
  "cleveland clinic foundation": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Cleveland Clinic Foundation",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "clevelandclinicfoundation"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Cleveland Clinic Foundation",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "clevelandclinicfoundation",
    "cleveland-clinic-foundation",
@@ -8468,7 +8350,6 @@
   "checked": "2026-12-16",
   "employer_name": "CLOUD ANALYTICS TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8530,7 +8411,6 @@
   "checked": "2026-12-16",
   "employer_name": "CLOUD SOCIAL TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8747,7 +8627,6 @@
   "checked": "2026-12-16",
   "employer_name": "CNH Industrial America LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8819,7 +8698,6 @@
   "checked": "2026-12-16",
   "employer_name": "Coforge Limited",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8845,7 +8723,6 @@
   "checked": "2026-12-16",
   "employer_name": "COGNIER INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8860,7 +8737,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cognifyar Technologies",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -8904,11 +8780,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "COGNIZANT TECHNOLOGY SOLUTIONS US CORP",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cognizanttechnologysolutions",
    "cognizant-technology-solutions",
@@ -8970,7 +8842,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cohesity, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9028,7 +8899,6 @@
   "checked": "2026-12-16",
   "employer_name": "Collabera LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9041,7 +8911,6 @@
   "checked": "2026-12-16",
   "employer_name": "Collaborate Solutions Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9098,7 +8967,6 @@
   "checked": "2026-12-16",
   "employer_name": "Colorado State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9112,7 +8980,6 @@
   "checked": "2026-12-16",
   "employer_name": "Columbia University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9145,7 +9012,6 @@
   "checked": "2026-12-16",
   "employer_name": "Comcast Cable Communications, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9278,7 +9144,6 @@
   "checked": "2026-12-16",
   "employer_name": "COMPUNNEL SOFTWARE GROUP, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9336,7 +9201,6 @@
   "checked": "2026-12-16",
   "employer_name": "Computer Sciences Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9363,7 +9227,6 @@
   "checked": "2026-12-16",
   "employer_name": "COMTEC CONSULTANTS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9395,7 +9258,6 @@
   "checked": "2026-12-16",
   "employer_name": "Comtrix Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9410,7 +9272,6 @@
   "checked": "2026-12-16",
   "employer_name": "Concentrix CVG Customer Management Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9470,7 +9331,6 @@
   "checked": "2026-12-16",
   "employer_name": "Conexus Medstaff LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9484,7 +9344,6 @@
   "checked": "2026-12-16",
   "employer_name": "Confluent, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9493,14 +9352,18 @@
   ]
  },
  "conflux systems": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Conflux",
+    "confidence": "medium",
+    "job_count": 1,
+    "slug": "conflux"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Conflux Systems Inc",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "confluxsystems",
    "conflux-systems",
@@ -9694,7 +9557,6 @@
   "checked": "2026-12-16",
   "employer_name": "COPART, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9739,7 +9601,6 @@
   "checked": "2026-12-16",
   "employer_name": "CORE TECH CONSTRUCTION CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9787,7 +9648,6 @@
   "checked": "2026-12-16",
   "employer_name": "Corewell Health",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9817,7 +9677,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cornell University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9845,7 +9704,6 @@
   "checked": "2026-12-16",
   "employer_name": "Corning Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9858,7 +9716,6 @@
   "checked": "2026-12-16",
   "employer_name": "Corning Research & Development Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9900,7 +9757,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cortracker Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9913,7 +9769,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cosmic Healthcare, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9941,7 +9796,6 @@
   "checked": "2026-12-16",
   "employer_name": "Costco Wholesale Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -9955,7 +9809,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cotiviti, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10055,7 +9908,6 @@
   "checked": "2026-12-16",
   "employer_name": "Covidien LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10082,7 +9934,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cox Automotive Corporate Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10098,7 +9949,6 @@
   "checked": "2026-12-16",
   "employer_name": "CRA International, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10127,7 +9977,6 @@
   "checked": "2026-12-16",
   "employer_name": "Credit Karma, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10141,7 +9990,6 @@
   "checked": "2026-12-16",
   "employer_name": "Credit One Bank, N.A.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10182,7 +10030,6 @@
   "checked": "2026-12-16",
   "employer_name": "CrowdStrike, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10195,7 +10042,6 @@
   "checked": "2026-12-16",
   "employer_name": "Crowe, LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10238,7 +10084,6 @@
   "checked": "2026-12-16",
   "employer_name": "Crusoe Energy Systems LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10273,7 +10118,6 @@
   "checked": "2026-12-16",
   "employer_name": "CSAA Insurance Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10303,7 +10147,6 @@
   "checked": "2026-12-16",
   "employer_name": "CSC Investments II, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10419,7 +10262,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cumming Management Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10434,7 +10276,6 @@
   "checked": "2026-12-16",
   "employer_name": "Cummins Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10463,7 +10304,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Curators of the University of Missouri",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10523,7 +10363,6 @@
   "checked": "2026-12-16",
   "employer_name": "CVS Pharmacy Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10537,7 +10376,6 @@
   "checked": "2026-12-16",
   "employer_name": "CVS Rx Services Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10553,7 +10391,6 @@
   "checked": "2026-12-16",
   "employer_name": "CVS Shared Services Resources LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10639,7 +10476,6 @@
   "checked": "2026-12-16",
   "employer_name": "CyberSource Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10652,7 +10488,6 @@
   "checked": "2026-12-16",
   "employer_name": "CyberThink Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10808,7 +10643,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dallas Independent School District",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10853,7 +10687,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dana-Farber Cancer Institute",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -10908,7 +10741,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dassault Systemes Americas Corp",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11028,7 +10860,6 @@
   "checked": "2026-12-16",
   "employer_name": "DATAEDGE, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11041,7 +10872,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dataflake LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11069,7 +10899,6 @@
   "checked": "2026-12-16",
   "employer_name": "Datanormus LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11082,7 +10911,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dataquad Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11150,7 +10978,6 @@
   "checked": "2026-12-16",
   "employer_name": "Davis Polk & Wardwell LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11178,7 +11005,6 @@
   "checked": "2026-12-16",
   "employer_name": "DaVita, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11191,7 +11017,6 @@
   "checked": "2026-12-16",
   "employer_name": "DB Global Technology, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11206,7 +11031,6 @@
   "checked": "2026-12-16",
   "employer_name": "DB USA Core Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11310,7 +11134,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deere & Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11318,12 +11141,49 @@
    "deere"
   ]
  },
+ "dell": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "Dell USA L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "dell"
+  ]
+ },
+ "dell marketing": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "DELL MARKETING L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "dellmarketing",
+   "dell-marketing"
+  ]
+ },
+ "dell products": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "DELL PRODUCTS L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "dellproducts",
+   "dell-products"
+  ]
+ },
  "deloitte and touche": {
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Deloitte & Touche LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11337,7 +11197,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deloitte Consulting LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11352,7 +11211,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deloitte Services LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11367,7 +11225,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deloitte Tax LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11381,7 +11238,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deloitte Touche Tohmatsu Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11411,7 +11267,6 @@
   "checked": "2026-12-16",
   "employer_name": "Delta Air Lines, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11527,7 +11382,6 @@
   "checked": "2026-12-16",
   "employer_name": "DENKEN SOLUTIONS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11558,7 +11412,6 @@
   "checked": "2026-12-16",
   "employer_name": "Denver Public Schools District 1",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11586,7 +11439,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Depository Trust & Clearing Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11614,7 +11466,6 @@
   "checked": "2026-12-16",
   "employer_name": "Deutsche Bank Securities, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11659,7 +11510,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Devereux Foundation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11727,7 +11577,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dexian, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11740,7 +11589,6 @@
   "checked": "2026-12-16",
   "employer_name": "DFS Corporate Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11767,14 +11615,18 @@
   ]
  },
  "dgn technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "DGN Technologies",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "dgntechnologies"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "DGN Technologies, Inc",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "dgntechnologies",
    "dgn-technologies",
@@ -11799,7 +11651,6 @@
   "checked": "2026-12-16",
   "employer_name": "DIGIPULSE TECHNOLOGIES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11814,7 +11665,6 @@
   "checked": "2026-12-16",
   "employer_name": "DIGITAL DATUM INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11927,7 +11777,6 @@
   "checked": "2026-12-16",
   "employer_name": "DISH Network LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11941,7 +11790,6 @@
   "checked": "2026-12-16",
   "employer_name": "Dish Wireless LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -11955,7 +11803,6 @@
   "checked": "2026-12-16",
   "employer_name": "DISTRICT OF COLUMBIA PUBLIC SCHOOLS",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12012,7 +11859,6 @@
   "checked": "2026-12-16",
   "employer_name": "Docusign Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12082,7 +11928,6 @@
   "checked": "2026-12-16",
   "employer_name": "DONATO TECHNOLOGIES INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12097,7 +11942,6 @@
   "checked": "2026-12-16",
   "employer_name": "DoorDash, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12179,7 +12023,6 @@
   "checked": "2026-12-16",
   "employer_name": "DPR Construction, A General Partnership",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12330,7 +12173,6 @@
   "checked": "2026-12-16",
   "employer_name": "Duke University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12436,7 +12278,6 @@
   "checked": "2026-12-16",
   "employer_name": "E-GIANTS TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12588,7 +12429,6 @@
   "checked": "2026-12-16",
   "employer_name": "Eaton Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12601,7 +12441,6 @@
   "checked": "2026-12-16",
   "employer_name": "eBay Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12644,7 +12483,6 @@
   "checked": "2026-12-16",
   "employer_name": "eClinicalWorks LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -12813,7 +12651,6 @@
   "checked": "2026-12-16",
   "employer_name": "EFICENS SYSTEMS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13046,7 +12883,6 @@
   "checked": "2026-12-16",
   "employer_name": "Electronic Arts Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13075,7 +12911,6 @@
   "checked": "2026-12-16",
   "employer_name": "Elevance Health, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13090,7 +12925,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Elevance Health Companies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13120,7 +12954,6 @@
   "checked": "2026-12-16",
   "employer_name": "Eli Lilly and Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13134,7 +12967,6 @@
   "checked": "2026-12-16",
   "employer_name": "Eliassen Group, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13195,7 +13027,6 @@
   "checked": "2026-12-16",
   "employer_name": "Elite IT Technologies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13272,7 +13103,6 @@
   "checked": "2026-12-16",
   "employer_name": "Embry-Riddle Aeronautical University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13286,7 +13116,6 @@
   "checked": "2026-12-16",
   "employer_name": "EMC CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13343,7 +13172,6 @@
   "checked": "2026-12-16",
   "employer_name": "Emory Healthcare, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13357,7 +13185,6 @@
   "checked": "2026-12-16",
   "employer_name": "Emory University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13579,7 +13406,6 @@
   "checked": "2026-12-16",
   "employer_name": "Environmental Systems Research Institute, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13609,7 +13435,6 @@
   "checked": "2026-12-16",
   "employer_name": "EPAM Systems Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13653,7 +13478,6 @@
   "checked": "2026-12-16",
   "employer_name": "Epitec, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13666,7 +13490,6 @@
   "checked": "2026-12-16",
   "employer_name": "Epsilon Data Management LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13682,7 +13505,6 @@
   "checked": "2026-12-16",
   "employer_name": "EPSoft Technologies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13697,7 +13519,6 @@
   "checked": "2026-12-16",
   "employer_name": "Equifax Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13710,7 +13531,6 @@
   "checked": "2026-12-16",
   "employer_name": "Equinix, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13752,7 +13572,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ericsson Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13764,11 +13583,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ernst & Young U.S. LLP",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ernstyoungus",
    "ernst-young-u-s"
@@ -13779,7 +13594,6 @@
   "checked": "2026-12-16",
   "employer_name": "ERP Analysts, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13920,7 +13734,6 @@
   "checked": "2026-12-16",
   "employer_name": "ETOUCH SYSTEMS CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -13980,7 +13793,6 @@
   "checked": "2026-12-16",
   "employer_name": "Evercore Partners Services East, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14012,7 +13824,6 @@
   "checked": "2026-12-16",
   "employer_name": "EVEREST CONSULTING GROUP INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14043,7 +13854,6 @@
   "checked": "2026-12-16",
   "employer_name": "Everpure, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14160,7 +13970,6 @@
   "checked": "2026-12-16",
   "employer_name": "Exel, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14188,7 +13997,6 @@
   "checked": "2026-12-16",
   "employer_name": "ExlService.com, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14202,7 +14010,6 @@
   "checked": "2026-12-16",
   "employer_name": "Expedia, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14215,7 +14022,6 @@
   "checked": "2026-12-16",
   "employer_name": "Experian Information Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14231,7 +14037,6 @@
   "checked": "2026-12-16",
   "employer_name": "Experis US, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14309,7 +14114,6 @@
   "checked": "2026-12-16",
   "employer_name": "F5, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14396,7 +14200,6 @@
   "checked": "2026-12-16",
   "employer_name": "Farmers Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14440,7 +14243,6 @@
   "checked": "2026-12-16",
   "employer_name": "FCA US LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14453,7 +14255,6 @@
   "checked": "2026-12-16",
   "employer_name": "Federal Express Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14467,7 +14268,6 @@
   "checked": "2026-12-16",
   "employer_name": "Federal Home Loan Mortgage Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14498,7 +14298,6 @@
   "checked": "2026-12-16",
   "employer_name": "Federal Soft Systems Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14529,7 +14328,6 @@
   "checked": "2026-12-16",
   "employer_name": "FedEx Freight, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14559,7 +14357,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fermi Forward Discovery Group, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14602,7 +14399,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fidelity Brokerage Services LLC d/b/a Fidelity Investments",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14651,7 +14447,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fidelity Technology Group, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14667,7 +14462,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fidelity Technology Group, LLC d/b/a Fidelity Investments",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14718,7 +14512,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fifth Third Bank, National Association",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14860,7 +14653,6 @@
   "checked": "2026-12-16",
   "employer_name": "First Citizens Bank and Trust Co.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14959,7 +14751,6 @@
   "checked": "2026-12-16",
   "employer_name": "FIS Management Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -14975,7 +14766,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fiserv Solutions, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15070,7 +14860,6 @@
   "checked": "2026-12-16",
   "employer_name": "Flexon Technologies Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15197,7 +14986,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Florida State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15257,7 +15045,6 @@
   "checked": "2026-12-16",
   "employer_name": "Flyhigh Staffing LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15271,7 +15058,6 @@
   "checked": "2026-12-16",
   "employer_name": "FMR LLC d/b/a Fidelity Investments",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15315,7 +15101,6 @@
   "checked": "2026-12-16",
   "employer_name": "FOOD AND DRUG ADMINISTRATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15346,7 +15131,6 @@
   "checked": "2026-12-16",
   "employer_name": "FORD MOTOR COMPANY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15392,7 +15176,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fortinet, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15518,7 +15301,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fractal Analytics, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15562,7 +15344,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fred Hutchinson Cancer Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15647,7 +15428,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fujitsu North America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15661,7 +15441,6 @@
   "checked": "2026-12-16",
   "employer_name": "FUSION LIFE SCIENCES TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15694,7 +15473,6 @@
   "checked": "2026-12-16",
   "employer_name": "Fuyao Glass America Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15724,7 +15502,6 @@
   "checked": "2026-12-16",
   "employer_name": "Gainwell Technologies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -15848,7 +15625,6 @@
   "checked": "2026-12-16",
   "employer_name": "Gap Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16026,7 +15802,6 @@
   "checked": "2026-12-16",
   "employer_name": "Genentech, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16069,7 +15844,6 @@
   "checked": "2026-12-16",
   "employer_name": "General Hospital Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16099,7 +15873,6 @@
   "checked": "2026-12-16",
   "employer_name": "General Motors",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16113,7 +15886,6 @@
   "checked": "2026-12-16",
   "employer_name": "General Motors Financial Company, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16177,7 +15949,6 @@
   "checked": "2026-12-16",
   "employer_name": "Genpact LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16263,7 +16034,6 @@
   "checked": "2026-12-16",
   "employer_name": "Georgetown University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16277,7 +16047,6 @@
   "checked": "2026-12-16",
   "employer_name": "Georgia Institute of Technology",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16335,7 +16104,6 @@
   "checked": "2026-12-16",
   "employer_name": "GFT Infrastructure, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16363,7 +16131,6 @@
   "checked": "2026-12-16",
   "employer_name": "Gilead Sciences, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16482,7 +16249,6 @@
   "checked": "2026-12-16",
   "employer_name": "Global Payment Holding Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16527,7 +16293,6 @@
   "checked": "2026-12-16",
   "employer_name": "GlobalFoundries U.S., Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16541,7 +16306,6 @@
   "checked": "2026-12-16",
   "employer_name": "GlobalLogic Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16597,7 +16361,6 @@
   "checked": "2026-12-16",
   "employer_name": "GoDaddy.com, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16611,7 +16374,6 @@
   "checked": "2026-12-16",
   "employer_name": "GOFO Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16653,7 +16415,6 @@
   "checked": "2026-12-16",
   "employer_name": "GOLDMAN SACHS & CO. LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16667,7 +16428,6 @@
   "checked": "2026-12-16",
   "employer_name": "GOLDMAN SACHS BANK USA",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16681,7 +16441,6 @@
   "checked": "2026-12-16",
   "employer_name": "GOLDMAN SACHS SERVICES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16690,6 +16449,21 @@
    "goldman-sachs-services",
    "goldmansachs",
    "goldman-sachs"
+  ]
+ },
+ "goldman sachs wealth services": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "GOLDMAN SACHS WEALTH SERVICES, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "goldmansachswealthservices",
+   "goldman-sachs-wealth-services",
+   "goldmansachswealth",
+   "goldman-sachs-wealth"
   ]
  },
  "goodleap": {
@@ -16727,11 +16501,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Google LLC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "google"
   ]
@@ -16755,7 +16525,6 @@
   "checked": "2026-12-16",
   "employer_name": "Government Employee Insurance Company (GEICO)",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16783,7 +16552,6 @@
   "checked": "2026-12-16",
   "employer_name": "GP TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16856,7 +16624,6 @@
   "checked": "2026-12-16",
   "employer_name": "Grandison Management, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -16870,7 +16637,6 @@
   "checked": "2026-12-16",
   "employer_name": "Grant Thornton Advisors LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17033,7 +16799,6 @@
   "checked": "2026-12-16",
   "employer_name": "GSK Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17079,7 +16844,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Guardian Life Insurance Company of America",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17120,7 +16884,6 @@
   "checked": "2026-12-16",
   "employer_name": "Guidewire Software, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17135,7 +16898,6 @@
   "checked": "2026-12-16",
   "employer_name": "Gulfstream Aerospace Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17434,7 +17196,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hartford Fire Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17448,7 +17209,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hartford HealthCare Medical Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17472,14 +17232,18 @@
   ]
  },
  "harvard university": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Harvard University",
+    "confidence": "high",
+    "job_count": 359,
+    "slug": "harvarduniversity"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Harvard University",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "harvarduniversity",
    "harvard-university"
@@ -17509,7 +17273,6 @@
   "checked": "2026-12-16",
   "employer_name": "Harvey Nash Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17555,7 +17318,6 @@
   "checked": "2026-12-16",
   "employer_name": "HCA Management Services LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17571,7 +17333,6 @@
   "checked": "2026-12-16",
   "employer_name": "HCL AMERICA INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17586,7 +17347,6 @@
   "checked": "2026-12-16",
   "employer_name": "HCL GLOBAL SYSTEMS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17615,7 +17375,6 @@
   "checked": "2026-12-16",
   "employer_name": "HDR Engineering, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17663,7 +17422,6 @@
   "checked": "2026-12-16",
   "employer_name": "HEALTH CARE SERVICE CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17771,7 +17529,6 @@
   "checked": "2026-12-16",
   "employer_name": "Henry Ford Health System",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17860,7 +17617,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hewlett Packard Enterprise Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -17874,7 +17630,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hexaware Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18078,7 +17833,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hitachi Digital Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18094,7 +17848,6 @@
   "checked": "2026-12-16",
   "employer_name": "HITACHI ENERGY USA INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18164,7 +17917,6 @@
   "checked": "2026-12-16",
   "employer_name": "HM Health Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18235,7 +17987,6 @@
   "checked": "2026-12-16",
   "employer_name": "Home Depot Management Company LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18276,7 +18027,6 @@
   "checked": "2026-12-16",
   "employer_name": "HONDA DEVELOPMENT & MANUFACTURING OF AMERICA, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18304,7 +18054,6 @@
   "checked": "2026-12-16",
   "employer_name": "Honeywell International Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18408,7 +18157,6 @@
   "checked": "2026-12-16",
   "employer_name": "Houston Independent School District",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18422,7 +18170,6 @@
   "checked": "2026-12-16",
   "employer_name": "Howard Hughes Medical Institute",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18496,7 +18243,6 @@
   "checked": "2026-12-16",
   "employer_name": "HTC GLOBAL SERVICES INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18525,7 +18271,6 @@
   "checked": "2026-12-16",
   "employer_name": "HubSpot, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18553,7 +18298,6 @@
   "checked": "2026-12-16",
   "employer_name": "Hughes Network Systems LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18582,7 +18326,6 @@
   "checked": "2026-12-16",
   "employer_name": "Humana Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18611,7 +18354,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Huntington National Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18679,14 +18421,18 @@
   ]
  },
  "i link solutions": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "ilink solutions",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "ilinksolutions"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "i-Link Solutions, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "ilinksolutions",
    "i-link-solutions",
@@ -18742,7 +18488,6 @@
   "checked": "2026-12-16",
   "employer_name": "IBM Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18771,7 +18516,6 @@
   "checked": "2026-12-16",
   "employer_name": "Icahn School of Medicine at Mount Sinai",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18800,7 +18544,6 @@
   "checked": "2026-12-16",
   "employer_name": "ICE MORTGAGE TECHNOLOGY, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18816,7 +18559,6 @@
   "checked": "2026-12-16",
   "employer_name": "ICF Incorporated, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -18899,7 +18641,6 @@
   "checked": "2026-12-16",
   "employer_name": "Idexcel Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19019,7 +18760,6 @@
   "checked": "2026-12-16",
   "employer_name": "Illumina, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19121,7 +18861,6 @@
   "checked": "2026-12-16",
   "employer_name": "IMR SOFT LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19135,7 +18874,6 @@
   "checked": "2026-12-16",
   "employer_name": "INCEDO, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19178,7 +18916,6 @@
   "checked": "2026-12-16",
   "employer_name": "Indeed, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19204,7 +18941,6 @@
   "checked": "2026-12-16",
   "employer_name": "Indiana University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19251,7 +18987,6 @@
   "checked": "2026-12-16",
   "employer_name": "Indiana University Indianapolis",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19280,7 +19015,6 @@
   "checked": "2026-12-16",
   "employer_name": "INDUS GROUP INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19293,7 +19027,6 @@
   "checked": "2026-12-16",
   "employer_name": "Infineon Technologies Americas Corp.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19309,7 +19042,6 @@
   "checked": "2026-12-16",
   "employer_name": "Infinite Computer Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19340,7 +19072,6 @@
   "checked": "2026-12-16",
   "employer_name": "INFO KEYS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19354,7 +19085,6 @@
   "checked": "2026-12-16",
   "employer_name": "Info Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19384,7 +19114,6 @@
   "checked": "2026-12-16",
   "employer_name": "Infocons Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19480,7 +19209,6 @@
   "checked": "2026-12-16",
   "employer_name": "INFOSHARE SYSTEMS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19538,7 +19266,6 @@
   "checked": "2026-12-16",
   "employer_name": "INFOSTRETCH CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19551,11 +19278,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INFOSYS LIMITED",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "infosys"
   ]
@@ -19651,7 +19374,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ingram Micro Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19680,7 +19402,6 @@
   "checked": "2026-12-16",
   "employer_name": "INNOVA SOLUTIONS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19709,7 +19430,6 @@
   "checked": "2026-12-16",
   "employer_name": "Innovative Consulting Solutions LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19786,7 +19506,6 @@
   "checked": "2026-12-16",
   "employer_name": "Insight Direct USA, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19876,7 +19595,6 @@
   "checked": "2026-12-16",
   "employer_name": "Insurance Services Office, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19906,11 +19624,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Intel Corporation",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intel"
   ]
@@ -19920,7 +19634,6 @@
   "checked": "2026-12-16",
   "employer_name": "INTELI PLATFORMS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -19966,7 +19679,6 @@
   "checked": "2026-12-16",
   "employer_name": "INTELLECTT, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20067,7 +19779,6 @@
   "checked": "2026-12-16",
   "employer_name": "Intercontinental Exchange Holdings, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20109,7 +19820,6 @@
   "checked": "2026-12-16",
   "employer_name": "Interon IT Solutions LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20157,7 +19867,6 @@
   "checked": "2026-12-16",
   "employer_name": "INTRAEDGE, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20170,7 +19879,6 @@
   "checked": "2026-12-16",
   "employer_name": "Intuit Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20197,7 +19905,6 @@
   "checked": "2026-12-16",
   "employer_name": "Intuitive Surgical Operations, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20327,7 +20034,6 @@
   "checked": "2026-12-16",
   "employer_name": "Iowa State University of Science and Technology",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20353,14 +20059,18 @@
   ]
  },
  "ipivot": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "ipivot",
+    "confidence": "high",
+    "job_count": 6,
+    "slug": "ipivot"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "iPivot LLC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "ipivot"
   ]
@@ -20370,7 +20080,6 @@
   "checked": "2026-12-16",
   "employer_name": "IPolarity LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20396,7 +20105,6 @@
   "checked": "2026-12-16",
   "employer_name": "IQVIA Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20476,7 +20184,6 @@
   "checked": "2026-12-16",
   "employer_name": "Isolve Technology Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20648,7 +20355,6 @@
   "checked": "2026-12-16",
   "employer_name": "iTech US, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20661,7 +20367,6 @@
   "checked": "2026-12-16",
   "employer_name": "Itek Info Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20761,7 +20466,6 @@
   "checked": "2026-12-16",
   "employer_name": "J.B. Hunt Transport, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20789,7 +20493,6 @@
   "checked": "2026-12-16",
   "employer_name": "Jabil Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20804,7 +20507,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Jackson Laboratory",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20818,7 +20520,6 @@
   "checked": "2026-12-16",
   "employer_name": "Jackson Public School District",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20832,7 +20533,6 @@
   "checked": "2026-12-16",
   "employer_name": "Jacobs Engineering Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20906,7 +20606,6 @@
   "checked": "2026-12-16",
   "employer_name": "Jefferies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20934,7 +20633,6 @@
   "checked": "2026-12-16",
   "employer_name": "JKV International LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20964,7 +20662,6 @@
   "checked": "2026-12-16",
   "employer_name": "Joby Aero, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -20992,7 +20689,6 @@
   "checked": "2026-12-16",
   "employer_name": "Johns Hopkins University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21006,7 +20702,6 @@
   "checked": "2026-12-16",
   "employer_name": "Johnson & Johnson Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21063,11 +20758,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "JPMorgan Chase & Co.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "jpmorganchase",
    "jpmorgan-chase"
@@ -21078,7 +20769,6 @@
   "checked": "2026-12-16",
   "employer_name": "JRI America Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21123,7 +20813,6 @@
   "checked": "2026-12-16",
   "employer_name": "JUMP OPERATIONS, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21242,7 +20931,6 @@
   "checked": "2026-12-16",
   "employer_name": "KARWELL TECHNOLOGIIES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21273,7 +20961,6 @@
   "checked": "2026-12-16",
   "employer_name": "KASTECH SOLUTIONS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21389,7 +21076,6 @@
   "checked": "2026-12-16",
   "employer_name": "KEYSIGHT TECHNOLOGIES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21434,7 +21120,6 @@
   "checked": "2026-12-16",
   "employer_name": "KFORCE INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21476,7 +21161,6 @@
   "checked": "2026-12-16",
   "employer_name": "KIAN CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21489,7 +21173,6 @@
   "checked": "2026-12-16",
   "employer_name": "Kiewit Engineering Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21548,7 +21231,6 @@
   "checked": "2026-12-16",
   "employer_name": "KINGSTON TECHNOLOGIES INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21563,7 +21245,6 @@
   "checked": "2026-12-16",
   "employer_name": "Kirkland & Ellis LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21619,7 +21300,6 @@
   "checked": "2026-12-16",
   "employer_name": "KLA Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21747,7 +21427,6 @@
   "checked": "2026-12-16",
   "employer_name": "KPIT Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21762,7 +21441,6 @@
   "checked": "2026-12-16",
   "employer_name": "KPMG LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21790,7 +21468,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Kroger Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21816,7 +21493,6 @@
   "checked": "2026-12-16",
   "employer_name": "Kyyba, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21829,7 +21505,6 @@
   "checked": "2026-12-16",
   "employer_name": "L&T Technology Services Limited",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21861,7 +21536,6 @@
   "checked": "2026-12-16",
   "employer_name": "Laboratory Corporation of America Holdings",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21875,7 +21549,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lakshya Technologies Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21890,7 +21563,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lam Research Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21904,7 +21576,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lambdanets services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21946,7 +21617,6 @@
   "checked": "2026-12-16",
   "employer_name": "Langan Engineering and Environmental Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21978,7 +21648,6 @@
   "checked": "2026-12-16",
   "employer_name": "LatentView Analytics Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -21992,7 +21661,6 @@
   "checked": "2026-12-16",
   "employer_name": "Latham & Watkins LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22025,7 +21693,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lawrence Berkeley National Laboratory",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22150,7 +21817,6 @@
   "checked": "2026-12-16",
   "employer_name": "Leland Stanford Jr. Univ/SLAC National Accelerator Lab",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22166,7 +21832,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Leland Stanford, Jr University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22213,7 +21878,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lennox International Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22244,7 +21908,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lenovo (United States) Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22273,7 +21936,6 @@
   "checked": "2026-12-16",
   "employer_name": "LER TechForce, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22318,7 +21980,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lex Nimble Solutions Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22365,7 +22026,6 @@
   "checked": "2026-12-16",
   "employer_name": "LexisNexis Risk Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22381,7 +22041,6 @@
   "checked": "2026-12-16",
   "employer_name": "LexisNexis Risk Solutions FL, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22440,7 +22099,6 @@
   "checked": "2026-12-16",
   "employer_name": "Liberty Mutual Technology Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22469,7 +22127,6 @@
   "checked": "2026-12-16",
   "employer_name": "LIFESPAN PHYSICIAN GROUP INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22553,7 +22210,6 @@
   "checked": "2026-12-16",
   "employer_name": "LinQ Global Group LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22625,7 +22281,6 @@
   "checked": "2026-12-16",
   "employer_name": "LNW Gaming, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22669,7 +22324,6 @@
   "checked": "2026-12-16",
   "employer_name": "Logging-in.com, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22683,7 +22337,6 @@
   "checked": "2026-12-16",
   "employer_name": "Logic Planet, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22765,7 +22418,6 @@
   "checked": "2026-12-16",
   "employer_name": "LORHAN CORPORATION INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22823,7 +22475,6 @@
   "checked": "2026-12-16",
   "employer_name": "Louisiana Children's Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22839,7 +22490,6 @@
   "checked": "2026-12-16",
   "employer_name": "Louisiana State University and A&M College",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22853,7 +22503,6 @@
   "checked": "2026-12-16",
   "employer_name": "Louisiana State University Health Sciences Center at Shreveport",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22885,7 +22534,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lowe's Companies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22913,7 +22561,6 @@
   "checked": "2026-12-16",
   "employer_name": "LPL Financial LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22927,7 +22574,6 @@
   "checked": "2026-12-16",
   "employer_name": "LS Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22955,7 +22601,6 @@
   "checked": "2026-12-16",
   "employer_name": "LTIMindtree Limited",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22968,7 +22613,6 @@
   "checked": "2026-12-16",
   "employer_name": "LTM Limited",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -22981,7 +22625,6 @@
   "checked": "2026-12-16",
   "employer_name": "Lucid USA, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23111,7 +22754,6 @@
   "checked": "2026-12-16",
   "employer_name": "M&T Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23125,7 +22767,6 @@
   "checked": "2026-12-16",
   "employer_name": "M. Arthur Gensler Jr. & Associates, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23210,7 +22851,6 @@
   "checked": "2026-12-16",
   "employer_name": "Macy's Systems and Technology, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23283,7 +22923,6 @@
   "checked": "2026-12-16",
   "employer_name": "MAHAUGHA LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23323,7 +22962,6 @@
   "checked": "2026-12-16",
   "employer_name": "Management Health Systems, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23339,7 +22977,6 @@
   "checked": "2026-12-16",
   "employer_name": "MANHATTAN ASSOCIATES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23353,7 +22990,6 @@
   "checked": "2026-12-16",
   "employer_name": "MANKIND AMERICA LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23428,7 +23064,6 @@
   "checked": "2026-12-16",
   "employer_name": "Marlabs LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23468,7 +23103,6 @@
   "checked": "2026-12-16",
   "employer_name": "Marriott International, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23560,7 +23194,6 @@
   "checked": "2026-12-16",
   "employer_name": "Marvell Semiconductor, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23616,7 +23249,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mass General Brigham Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23644,7 +23276,6 @@
   "checked": "2026-12-16",
   "employer_name": "Massachusetts General Physicians Organization",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23658,7 +23289,6 @@
   "checked": "2026-12-16",
   "employer_name": "Massachusetts Institute of Technology",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23674,7 +23304,6 @@
   "checked": "2026-12-16",
   "employer_name": "Massachusetts Mutual Life Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23707,7 +23336,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mastech Digital Resourcing, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23717,14 +23345,18 @@
   ]
  },
  "mastech digital technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Mastech Digital",
+    "confidence": "medium",
+    "job_count": 8,
+    "slug": "mastechdigital"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Mastech Digital Technologies, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "mastechdigitaltechnologies",
    "mastech-digital-technologies",
@@ -23750,7 +23382,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mastercard International Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23765,7 +23396,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mastercard Technologies, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23780,7 +23410,6 @@
   "checked": "2026-12-16",
   "employer_name": "The MathWorks, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23811,7 +23440,6 @@
   "checked": "2026-12-16",
   "employer_name": "Matilda Cloud, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23955,7 +23583,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mayo Clinic",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23984,7 +23611,6 @@
   "checked": "2026-12-16",
   "employer_name": "McDonald's Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -23998,7 +23624,6 @@
   "checked": "2026-12-16",
   "employer_name": "McKesson Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24011,7 +23636,6 @@
   "checked": "2026-12-16",
   "employer_name": "McKinsey & Company, Inc. United States",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24058,7 +23682,6 @@
   "checked": "2026-12-16",
   "employer_name": "MediaTek USA Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24071,7 +23694,6 @@
   "checked": "2026-12-16",
   "employer_name": "Medical College of Wisconsin, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24085,7 +23707,6 @@
   "checked": "2026-12-16",
   "employer_name": "Medical University of South Carolina and Affiliates",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24128,7 +23749,6 @@
   "checked": "2026-12-16",
   "employer_name": "Medline Industries, LP.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24142,7 +23762,6 @@
   "checked": "2026-12-16",
   "employer_name": "MedStar Medical Group II, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24158,7 +23777,6 @@
   "checked": "2026-12-16",
   "employer_name": "Medtronic, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24171,7 +23789,6 @@
   "checked": "2026-12-16",
   "employer_name": "Medtronic MiniMed Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24242,7 +23859,6 @@
   "checked": "2026-12-16",
   "employer_name": "Memorial Sloan Kettering Cancer Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24256,7 +23872,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mercedes-Benz Research & Development North America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24270,7 +23885,6 @@
   "checked": "2026-12-16",
   "employer_name": "Merck Sharp & Dohme LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24419,11 +24033,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Meta Platforms, Inc",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "metaplatforms",
    "meta-platforms",
@@ -24451,7 +24061,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Methodist Hospital Research Institute",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24467,7 +24076,6 @@
   "checked": "2026-12-16",
   "employer_name": "MetLife Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24480,7 +24088,6 @@
   "checked": "2026-12-16",
   "employer_name": "Metrix IT Solutions INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24586,7 +24193,6 @@
   "checked": "2026-12-16",
   "employer_name": "MICHIGAN STATE UNIVERSITY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24610,14 +24216,18 @@
   ]
  },
  "microchip technology": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Microchip",
+    "confidence": "medium",
+    "job_count": 9,
+    "slug": "microchip"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Microchip Technology Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "microchiptechnology",
    "microchip-technology",
@@ -24629,7 +24239,6 @@
   "checked": "2026-12-16",
   "employer_name": "Micron Idaho Semiconductor Manufacturing (Triton) LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24643,7 +24252,6 @@
   "checked": "2026-12-16",
   "employer_name": "Micron Technology, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24657,11 +24265,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Microsoft Corporation",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "microsoft"
   ]
@@ -24728,7 +24332,6 @@
   "checked": "2026-12-16",
   "employer_name": "Millennium Software, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24743,7 +24346,6 @@
   "checked": "2026-12-16",
   "employer_name": "Milwaukee Board of School Directors",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24759,7 +24361,6 @@
   "checked": "2026-12-16",
   "employer_name": "Milwaukee Electric Tool Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24773,7 +24374,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mindlance Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24829,7 +24429,6 @@
   "checked": "2026-12-16",
   "employer_name": "MIRACLE SOFTWARE SYSTEMS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24860,7 +24459,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mississippi State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24874,7 +24472,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mistral AI, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24889,7 +24486,6 @@
   "checked": "2026-12-16",
   "employer_name": "MITCHELL/MARTIN, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24916,7 +24512,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mizuho Americas Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24946,7 +24541,6 @@
   "checked": "2026-12-16",
   "employer_name": "MOBICLOUD, LLC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -24974,7 +24568,6 @@
   "checked": "2026-12-16",
   "employer_name": "ModernaTX, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25014,7 +24607,6 @@
   "checked": "2026-12-16",
   "employer_name": "Molex, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25091,7 +24683,6 @@
   "checked": "2026-12-16",
   "employer_name": "MONTEFIORE MEDICAL CENTER",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25121,7 +24712,6 @@
   "checked": "2026-12-16",
   "employer_name": "Moody's Analytics, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25135,7 +24725,6 @@
   "checked": "2026-12-16",
   "employer_name": "Moody's Investors Service, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25149,7 +24738,6 @@
   "checked": "2026-12-16",
   "employer_name": "Morgan Stanley & Co., LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25207,7 +24795,6 @@
   "checked": "2026-12-16",
   "employer_name": "Morgan Stanley Services Group Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25250,7 +24837,6 @@
   "checked": "2026-12-16",
   "employer_name": "Moss & Associates, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25306,7 +24892,6 @@
   "checked": "2026-12-16",
   "employer_name": "Motorola Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25335,7 +24920,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mount Sinai Hospital",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25363,7 +24947,6 @@
   "checked": "2026-12-16",
   "employer_name": "MOURI Tech, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25423,7 +25006,6 @@
   "checked": "2026-12-16",
   "employer_name": "MPG Operations LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25437,7 +25019,6 @@
   "checked": "2026-12-16",
   "employer_name": "Mphasis Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25450,7 +25031,6 @@
   "checked": "2026-12-16",
   "employer_name": "MSCI, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25463,7 +25043,6 @@
   "checked": "2026-12-16",
   "employer_name": "MSR TECHNOLOGY GROUP LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25479,7 +25058,6 @@
   "checked": "2026-12-16",
   "employer_name": "MSRCOSMOS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25505,7 +25083,6 @@
   "checked": "2026-12-16",
   "employer_name": "MUFG Bank, Ltd.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25636,7 +25213,6 @@
   "checked": "2026-12-16",
   "employer_name": "NAGARRO, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25679,7 +25255,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nan, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25692,7 +25267,6 @@
   "checked": "2026-12-16",
   "employer_name": "Narvee Tech Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25803,7 +25377,6 @@
   "checked": "2026-12-16",
   "employer_name": "National Hospitalist Services, PC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25819,7 +25392,6 @@
   "checked": "2026-12-16",
   "employer_name": "National Institutes of Health, HHS",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25892,7 +25464,6 @@
   "checked": "2026-12-16",
   "employer_name": "NATSOFT CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25919,7 +25490,6 @@
   "checked": "2026-12-16",
   "employer_name": "Navy Federal Credit Union",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -25947,7 +25517,6 @@
   "checked": "2026-12-16",
   "employer_name": "NB Ventures, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26021,7 +25590,6 @@
   "checked": "2026-12-16",
   "employer_name": "ND Global Consulting Services Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26169,7 +25737,6 @@
   "checked": "2026-12-16",
   "employer_name": "NetApp, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26182,7 +25749,6 @@
   "checked": "2026-12-16",
   "employer_name": "Netflix, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26328,7 +25894,6 @@
   "checked": "2026-12-16",
   "employer_name": "New England Center For Children, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26446,7 +26011,6 @@
   "checked": "2026-12-16",
   "employer_name": "New York Life Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26476,7 +26040,6 @@
   "checked": "2026-12-16",
   "employer_name": "New York Technology Partners Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26506,7 +26069,6 @@
   "checked": "2026-12-16",
   "employer_name": "New York University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26592,7 +26154,6 @@
   "checked": "2026-12-16",
   "employer_name": "NextEra Energy Resources, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26698,7 +26259,6 @@
   "checked": "2026-12-16",
   "employer_name": "NEXUS IT INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26740,7 +26300,6 @@
   "checked": "2026-12-16",
   "employer_name": "Niagara Bottling, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26784,7 +26343,6 @@
   "checked": "2026-12-16",
   "employer_name": "NIKE, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26822,14 +26380,18 @@
   ]
  },
  "nisum technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Nisum",
+    "confidence": "medium",
+    "job_count": 1,
+    "slug": "nisum"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Nisum Technologies Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "nisumtechnologies",
    "nisum-technologies",
@@ -26841,7 +26403,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nivid Infotech, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26855,7 +26416,6 @@
   "checked": "2026-12-16",
   "employer_name": "NobleSoft Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26870,7 +26430,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nokia of America Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26886,7 +26445,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nomura Holding America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26916,7 +26474,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nordstrom, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26929,7 +26486,6 @@
   "checked": "2026-12-16",
   "employer_name": "North Carolina State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -26987,7 +26543,6 @@
   "checked": "2026-12-16",
   "employer_name": "Northeastern University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27029,7 +26584,6 @@
   "checked": "2026-12-16",
   "employer_name": "Northstar Group, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27042,7 +26596,6 @@
   "checked": "2026-12-16",
   "employer_name": "NORTHWELL HEALTH",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27057,7 +26610,6 @@
   "checked": "2026-12-16",
   "employer_name": "Northwestern Memorial HealthCare",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27071,7 +26623,6 @@
   "checked": "2026-12-16",
   "employer_name": "Northwestern Mutual Life Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27085,7 +26636,6 @@
   "checked": "2026-12-16",
   "employer_name": "Northwestern University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27118,7 +26668,6 @@
   "checked": "2026-12-16",
   "employer_name": "NOVAMEGHA LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27131,7 +26680,6 @@
   "checked": "2026-12-16",
   "employer_name": "Novartis Institutes for BioMedical Research, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27145,7 +26693,6 @@
   "checked": "2026-12-16",
   "employer_name": "NOVARTIS PHARMACEUTICALS CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27186,7 +26733,6 @@
   "checked": "2026-12-16",
   "employer_name": "Novozen Healthcare LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27227,7 +26773,6 @@
   "checked": "2026-12-16",
   "employer_name": "NTT DATA Americas, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27259,7 +26804,6 @@
   "checked": "2026-12-16",
   "employer_name": "NTT DATA Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27305,7 +26849,6 @@
   "checked": "2026-12-16",
   "employer_name": "Nutanix, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27317,11 +26860,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "NVIDIA Corporation",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "nvidia"
   ]
@@ -27331,7 +26870,6 @@
   "checked": "2026-12-16",
   "employer_name": "NXP USA, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27374,7 +26912,6 @@
   "checked": "2026-12-16",
   "employer_name": "NYU Grossman School of Medicine",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27388,7 +26925,6 @@
   "checked": "2026-12-16",
   "employer_name": "O3 TECHNOLOGY SOLUTIONS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27403,7 +26939,6 @@
   "checked": "2026-12-16",
   "employer_name": "o9 Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27462,7 +26997,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ochsner Clinic Foundation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27530,7 +27064,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Ohio State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27619,7 +27152,6 @@
   "checked": "2026-12-16",
   "employer_name": "Old Dominion University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27662,7 +27194,6 @@
   "checked": "2026-12-16",
   "employer_name": "Omnissa, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27690,7 +27221,6 @@
   "checked": "2026-12-16",
   "employer_name": "OneMain General Services Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27767,7 +27297,6 @@
   "checked": "2026-12-16",
   "employer_name": "Open Avenues Foundation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27781,7 +27310,6 @@
   "checked": "2026-12-16",
   "employer_name": "OpenAI OpCo, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27847,7 +27375,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Options Clearing Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27889,7 +27416,6 @@
   "checked": "2026-12-16",
   "employer_name": "Optum Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27919,7 +27445,6 @@
   "checked": "2026-12-16",
   "employer_name": "Oracle America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -27988,7 +27513,6 @@
   "checked": "2026-12-16",
   "employer_name": "Oregon Health & Science University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28004,7 +27528,6 @@
   "checked": "2026-12-16",
   "employer_name": "Oregon State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28018,7 +27541,6 @@
   "checked": "2026-12-16",
   "employer_name": "Orien Solutions Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28047,7 +27569,6 @@
   "checked": "2026-12-16",
   "employer_name": "Orion Systems Integrators LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28076,7 +27597,6 @@
   "checked": "2026-12-16",
   "employer_name": "Orpine Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28106,7 +27626,6 @@
   "checked": "2026-12-16",
   "employer_name": "OSF Healthcare System",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28120,7 +27639,6 @@
   "checked": "2026-12-16",
   "employer_name": "OSF Multi-Specialty Group",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28213,7 +27731,6 @@
   "checked": "2026-12-16",
   "employer_name": "P2P SOFTTEK LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28227,7 +27744,6 @@
   "checked": "2026-12-16",
   "employer_name": "PACCAR Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28270,7 +27786,6 @@
   "checked": "2026-12-16",
   "employer_name": "Pacific Investment Management Company LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28347,7 +27862,6 @@
   "checked": "2026-12-16",
   "employer_name": "Palo Alto Networks, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28363,7 +27877,6 @@
   "checked": "2026-12-16",
   "employer_name": "PAMTEN, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28515,7 +28028,6 @@
   "checked": "2026-12-16",
   "employer_name": "Paul, Weiss, Rifkind, Wharton & Garrison, LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28529,7 +28041,6 @@
   "checked": "2026-12-16",
   "employer_name": "Paychex North America Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28544,7 +28055,6 @@
   "checked": "2026-12-16",
   "employer_name": "Paycom Payroll, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28558,7 +28068,6 @@
   "checked": "2026-12-16",
   "employer_name": "PayPal, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28671,7 +28180,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Pennsylvania State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28699,7 +28207,6 @@
   "checked": "2026-12-16",
   "employer_name": "Penske Truck Leasing Co LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28713,7 +28220,6 @@
   "checked": "2026-12-16",
   "employer_name": "Pentangle Tech Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28741,7 +28247,6 @@
   "checked": "2026-12-16",
   "employer_name": "People Center, Inc. d/b/a Rippling",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28789,7 +28294,6 @@
   "checked": "2026-12-16",
   "employer_name": "Perficient, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28802,7 +28306,6 @@
   "checked": "2026-12-16",
   "employer_name": "Perkins & Will, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28857,7 +28360,6 @@
   "checked": "2026-12-16",
   "employer_name": "PERSISTENT SYSTEMS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28914,7 +28416,6 @@
   "checked": "2026-12-16",
   "employer_name": "PHOTON INFOTECH, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28928,7 +28429,6 @@
   "checked": "2026-12-16",
   "employer_name": "PHYSICIAN AFFILIATE GROUP OF NY, PC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -28956,7 +28456,6 @@
   "checked": "2026-12-16",
   "employer_name": "Pi Square Technologies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29062,7 +28561,6 @@
   "checked": "2026-12-16",
   "employer_name": "PIONEER CONSULTING LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29077,7 +28575,6 @@
   "checked": "2026-12-16",
   "employer_name": "PIONEER CONSULTING SERVICES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29125,7 +28622,6 @@
   "checked": "2026-12-16",
   "employer_name": "PJT Partners Holdings LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29237,7 +28733,6 @@
   "checked": "2026-12-16",
   "employer_name": "The PNC Financial Services Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29246,6 +28741,36 @@
    "pnc-financial-services",
    "pncfinancial",
    "pnc-financial"
+  ]
+ },
+ "point72": {
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Point72 ",
+    "confidence": "high",
+    "job_count": 197,
+    "slug": "point72"
+   }
+  ],
+  "checked": "2026-12-16",
+  "employer_name": "Point72, L.P.",
+  "status": "found",
+  "tried": [
+   "point72"
+  ]
+ },
+ "point72 asset management": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "Point72 Asset Management, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "point72assetmanagement",
+   "point72-asset-management"
   ]
  },
  "polar operations llc d b a imc markets": {
@@ -29283,7 +28808,6 @@
   "checked": "2026-12-16",
   "employer_name": "Populus Group LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29319,6 +28843,19 @@
    "poulomitechnologies",
    "poulomi-technologies",
    "poulomi"
+  ]
+ },
+ "ppd development": {
+  "boards": [],
+  "checked": "2026-12-16",
+  "employer_name": "PPD Development, L.P.",
+  "failed_ats": [
+   "workable"
+  ],
+  "status": "error",
+  "tried": [
+   "ppddevelopment",
+   "ppd-development"
   ]
  },
  "ppg industries": {
@@ -29424,14 +28961,18 @@
   ]
  },
  "presbyterian healthcare services": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Presbyterian Healthcare Services",
+    "confidence": "high",
+    "job_count": 5,
+    "slug": "presbyterianhealthcareservices"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Presbyterian Healthcare Services",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "presbyterianhealthcareservices",
    "presbyterian-healthcare-services",
@@ -29444,7 +28985,6 @@
   "checked": "2026-12-16",
   "employer_name": "PricewaterhouseCoopers LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29457,7 +28997,6 @@
   "checked": "2026-12-16",
   "employer_name": "PricewaterhouseCoopers Advisory Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29489,7 +29028,6 @@
   "checked": "2026-12-16",
   "employer_name": "Prime Healthcare Management, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29592,7 +29130,6 @@
   "checked": "2026-12-16",
   "employer_name": "PRN IT CORP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29707,7 +29244,6 @@
   "checked": "2026-12-16",
   "employer_name": "Progressive Casualty Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29721,7 +29257,6 @@
   "checked": "2026-12-16",
   "employer_name": "PROMATRIX CORP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29835,7 +29370,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Prudential Insurance Company of America",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29906,7 +29440,6 @@
   "checked": "2026-12-16",
   "employer_name": "Publix Super Markets, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29921,7 +29454,6 @@
   "checked": "2026-12-16",
   "employer_name": "Purdue University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29982,7 +29514,6 @@
   "checked": "2026-12-16",
   "employer_name": "PwC US Business Advisory LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -29996,7 +29527,6 @@
   "checked": "2026-12-16",
   "employer_name": "PwC US Consulting LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30012,7 +29542,6 @@
   "checked": "2026-12-16",
   "employer_name": "PwC US Tax LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30026,7 +29555,6 @@
   "checked": "2026-12-16",
   "employer_name": "Pyramid Consulting, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30041,7 +29569,6 @@
   "checked": "2026-12-16",
   "employer_name": "PYRAMID TECHNOLOGY SOLUTIONS, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30072,7 +29599,6 @@
   "checked": "2026-12-16",
   "employer_name": "Qentelli LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30098,7 +29624,6 @@
   "checked": "2026-12-16",
   "employer_name": "Quadrant Technologies LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30126,7 +29651,6 @@
   "checked": "2026-12-16",
   "employer_name": "Qualcomm Atheros, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30140,7 +29664,6 @@
   "checked": "2026-12-16",
   "employer_name": "Qualcomm Innovation Center, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30154,7 +29677,6 @@
   "checked": "2026-12-16",
   "employer_name": "Qualcomm Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30220,7 +29742,6 @@
   "checked": "2026-12-16",
   "employer_name": "QUALYS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30268,7 +29789,6 @@
   "checked": "2026-12-16",
   "employer_name": "Quantiphi, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30326,7 +29846,6 @@
   "checked": "2026-12-16",
   "employer_name": "QUEST GLOBAL SERVICES- N.A., INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30342,7 +29861,6 @@
   "checked": "2026-12-16",
   "employer_name": "Quest IT Solutions Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30388,7 +29906,6 @@
   "checked": "2026-12-16",
   "employer_name": "QvalFocus Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30525,7 +30042,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ramp Business Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30539,7 +30055,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ramsai Software Solutions INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30555,7 +30070,6 @@
   "checked": "2026-12-16",
   "employer_name": "RANDSTAD DIGITAL, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30645,7 +30159,6 @@
   "checked": "2026-12-16",
   "employer_name": "Raymond James & Associates, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30659,7 +30172,6 @@
   "checked": "2026-12-16",
   "employer_name": "RBC Capital Markets LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30739,7 +30251,6 @@
   "checked": "2026-12-16",
   "employer_name": "Red Hat, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30867,7 +30378,6 @@
   "checked": "2026-12-16",
   "employer_name": "Regeneron Pharmaceuticals, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30881,7 +30391,6 @@
   "checked": "2026-12-16",
   "employer_name": "Regents of the University of California at Riverside",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -30956,7 +30465,6 @@
   "checked": "2026-12-16",
   "employer_name": "Relevantz Technology Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31002,7 +30510,6 @@
   "checked": "2026-12-16",
   "employer_name": "RELX, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31039,14 +30546,18 @@
   ]
  },
  "renesas electronics": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Renesas Electronics",
+    "confidence": "high",
+    "job_count": 565,
+    "slug": "renesaselectronics"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Renesas Electronics America Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "renesaselectronics",
    "renesas-electronics"
@@ -31102,7 +30613,6 @@
   "checked": "2026-12-16",
   "employer_name": "Research Foundation for the State University of New York",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31224,7 +30734,6 @@
   "checked": "2026-12-16",
   "employer_name": "RESPONSE INFORMATICS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31271,7 +30780,6 @@
   "checked": "2026-12-16",
   "employer_name": "RGA Enterprise Services Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31301,7 +30809,6 @@
   "checked": "2026-12-16",
   "employer_name": "RICEFW Technologies Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31330,7 +30837,6 @@
   "checked": "2026-12-16",
   "employer_name": "Richmond Children Center, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31465,7 +30971,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rivian and Volkswagen Group Technologies, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31481,7 +30986,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rivian Automotive, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31496,7 +31000,6 @@
   "checked": "2026-12-16",
   "employer_name": "RJT Compuquest Inc. dba Apolis",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31508,14 +31011,18 @@
   ]
  },
  "robert bosch": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Bosch Group",
+    "confidence": "medium",
+    "job_count": 6,
+    "slug": "robertbosch"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "ROBERT BOSCH LLC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "robertbosch",
    "robert-bosch"
@@ -31540,7 +31047,6 @@
   "checked": "2026-12-16",
   "employer_name": "Robinhood Markets, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31603,7 +31109,6 @@
   "checked": "2026-12-16",
   "employer_name": "ROBOTICS TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31618,7 +31123,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rochester General Hospital",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31665,7 +31169,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rocket Limited Partnership",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31694,7 +31197,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rockwell Automation, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31710,7 +31212,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rockwell Collins Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31806,7 +31307,6 @@
   "checked": "2026-12-16",
   "employer_name": "RSM US LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31894,7 +31394,6 @@
   "checked": "2026-12-16",
   "employer_name": "Rutgers, The State University of New Jersey",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -31908,7 +31407,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ryder System, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32074,7 +31572,6 @@
   "checked": "2026-12-16",
   "employer_name": "Safeway Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32100,7 +31597,6 @@
   "checked": "2026-12-16",
   "employer_name": "SAGE IT INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32114,7 +31610,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sagitec Solutions, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32250,7 +31745,6 @@
   "checked": "2026-12-16",
   "employer_name": "Saipsit, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32290,11 +31784,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Salesforce, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "salesforce"
   ]
@@ -32340,7 +31830,6 @@
   "checked": "2026-12-16",
   "employer_name": "Samsung Austin Semiconductor, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32354,7 +31843,6 @@
   "checked": "2026-12-16",
   "employer_name": "Samsung Electronics America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32368,7 +31856,6 @@
   "checked": "2026-12-16",
   "employer_name": "Samsung Research America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32443,7 +31930,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sandisk Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32458,7 +31944,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sanford",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32530,7 +32015,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sanofi US Services Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32614,7 +32098,6 @@
   "checked": "2026-12-16",
   "employer_name": "SAP America, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32627,7 +32110,6 @@
   "checked": "2026-12-16",
   "employer_name": "SAP Labs, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32642,7 +32124,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sapient Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32670,7 +32151,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sapphire Software Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32744,7 +32224,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sathram Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32757,7 +32236,6 @@
   "checked": "2026-12-16",
   "employer_name": "SATIN SOLUTIONS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32804,7 +32282,6 @@
   "checked": "2026-12-16",
   "employer_name": "SAVANNAH CHATHAM COUNTY PUBLIC SCHOOL SYSTEM",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32894,7 +32371,6 @@
   "checked": "2026-12-16",
   "employer_name": "SAVVY INFO SYSTEMS INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -32988,7 +32464,6 @@
   "checked": "2026-12-16",
   "employer_name": "Schlumberger Technology Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33003,7 +32478,6 @@
   "checked": "2026-12-16",
   "employer_name": "SCHNEIDER ELECTRIC USA, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33031,7 +32505,6 @@
   "checked": "2026-12-16",
   "employer_name": "Schweitzer Engineering Laboratories, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33108,7 +32581,6 @@
   "checked": "2026-12-16",
   "employer_name": "SDH Systems LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33199,7 +32671,6 @@
   "checked": "2026-12-16",
   "employer_name": "SecureNet Systems Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33229,14 +32700,18 @@
   ]
  },
  "segula technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Segula Technologies",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "segulatechnologies"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "SEGULA TECHNOLOGIES USA, INC.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "segulatechnologies",
    "segula-technologies",
@@ -33248,7 +32723,6 @@
   "checked": "2026-12-16",
   "employer_name": "SEI Investments Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33262,7 +32736,6 @@
   "checked": "2026-12-16",
   "employer_name": "SEL Engineering Services, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33319,7 +32792,6 @@
   "checked": "2026-12-16",
   "employer_name": "Semiconductor Components Industries, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33365,7 +32837,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sephora USA, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33403,14 +32874,18 @@
   ]
  },
  "servicenow": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "ServiceNow",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "servicenow"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "ServiceNow, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "servicenow"
   ]
@@ -33523,7 +32998,6 @@
   "checked": "2026-12-16",
   "employer_name": "SharkNinja Operating LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33551,7 +33025,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Sherwin-Williams Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33578,7 +33051,6 @@
   "checked": "2026-12-16",
   "employer_name": "SHOOLIN, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33660,7 +33132,6 @@
   "checked": "2026-12-16",
   "employer_name": "Siemens Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33673,7 +33144,6 @@
   "checked": "2026-12-16",
   "employer_name": "SIEMENS ENERGY, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33701,7 +33171,6 @@
   "checked": "2026-12-16",
   "employer_name": "Siemens Industry, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33715,7 +33184,6 @@
   "checked": "2026-12-16",
   "employer_name": "Siemens Industry Software Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33731,7 +33199,6 @@
   "checked": "2026-12-16",
   "employer_name": "Siemens Medical Solutions USA, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33747,7 +33214,6 @@
   "checked": "2026-12-16",
   "employer_name": "Siemens Mobility, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33827,14 +33293,18 @@
   ]
  },
  "sigma software": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Sigma Software",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "sigmasoftware"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "SIGMA SOFTWARE LLC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "sigmasoftware",
    "sigma-software",
@@ -33887,7 +33357,6 @@
   "checked": "2026-12-16",
   "employer_name": "Simpson Thacher & Bartlett LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33915,7 +33384,6 @@
   "checked": "2026-12-16",
   "employer_name": "Singular Analysts Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33956,7 +33424,6 @@
   "checked": "2026-12-16",
   "employer_name": "SIRIUS XM RADIO LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -33970,7 +33437,6 @@
   "checked": "2026-12-16",
   "employer_name": "SK Hynix NAND Product Solutions Corp",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34015,7 +33481,6 @@
   "checked": "2026-12-16",
   "employer_name": "Skilltune Technologies INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34063,7 +33528,6 @@
   "checked": "2026-12-16",
   "employer_name": "Skyworks Solutions, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34078,7 +33542,6 @@
   "checked": "2026-12-16",
   "employer_name": "Slalom, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34120,7 +33583,6 @@
   "checked": "2026-12-16",
   "employer_name": "SLK AMERICA INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34219,7 +33681,6 @@
   "checked": "2026-12-16",
   "employer_name": "SmartDW Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34349,7 +33810,6 @@
   "checked": "2026-12-16",
   "employer_name": "SNAP INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34551,7 +34011,6 @@
   "checked": "2026-12-16",
   "employer_name": "SOLUTION IT, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34595,7 +34054,6 @@
   "checked": "2026-12-16",
   "employer_name": "SONY INTERACTIVE ENTERTAINMENT LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34720,7 +34178,6 @@
   "checked": "2026-12-16",
   "employer_name": "Southwest Airlines Co.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34836,7 +34293,6 @@
   "checked": "2026-12-16",
   "employer_name": "Speridian Technologies, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34895,7 +34351,6 @@
   "checked": "2026-12-16",
   "employer_name": "SPOTIFY USA, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -34976,7 +34431,6 @@
   "checked": "2026-12-16",
   "employer_name": "SQUAREPOINT SERVICES US LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35004,7 +34458,6 @@
   "checked": "2026-12-16",
   "employer_name": "SRI Tech Solutions Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35093,7 +34546,6 @@
   "checked": "2026-12-16",
   "employer_name": "SS&C Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35109,7 +34561,6 @@
   "checked": "2026-12-16",
   "employer_name": "SSM Health Care Group",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35138,7 +34589,6 @@
   "checked": "2026-12-16",
   "employer_name": "ST. JUDE CHILDREN'S RESEARCH HOSPITAL",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35152,7 +34602,6 @@
   "checked": "2026-12-16",
   "employer_name": "St. Jude Medical, Cardiology Division, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35275,7 +34724,6 @@
   "checked": "2026-12-16",
   "employer_name": "Stanford Health Care",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35291,7 +34739,6 @@
   "checked": "2026-12-16",
   "employer_name": "Stanley Black & Decker Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35319,7 +34766,6 @@
   "checked": "2026-12-16",
   "employer_name": "Stantec Consulting Services Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35334,7 +34780,6 @@
   "checked": "2026-12-16",
   "employer_name": "Staples, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35347,7 +34792,6 @@
   "checked": "2026-12-16",
   "employer_name": "Starbucks Coffee Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35437,7 +34881,6 @@
   "checked": "2026-12-16",
   "employer_name": "State Street Bank and Trust Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35451,7 +34894,6 @@
   "checked": "2026-12-16",
   "employer_name": "STATE UNIVERSITY OF NEW YORK AT BUFFALO",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35483,7 +34925,6 @@
   "checked": "2026-12-16",
   "employer_name": "State University of New York, Upstate Medical University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35515,7 +34956,6 @@
   "checked": "2026-12-16",
   "employer_name": "THE STEPPING STONES GROUP LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35600,7 +35040,6 @@
   "checked": "2026-12-16",
   "employer_name": "Strategic Staffing Solutions, L.C.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35616,7 +35055,6 @@
   "checked": "2026-12-16",
   "employer_name": "Strategic Systems, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35698,7 +35136,6 @@
   "checked": "2026-12-16",
   "employer_name": "Stryker Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35725,7 +35162,6 @@
   "checked": "2026-12-16",
   "employer_name": "STV Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35794,7 +35230,6 @@
   "checked": "2026-12-16",
   "employer_name": "SUMERU TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35809,7 +35244,6 @@
   "checked": "2026-12-16",
   "employer_name": "SUMITOMO MITSUI BANKING CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35868,7 +35302,6 @@
   "checked": "2026-12-16",
   "employer_name": "Super Micro Computer, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35911,7 +35344,6 @@
   "checked": "2026-12-16",
   "employer_name": "Susquehanna International Group, LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -35982,7 +35414,6 @@
   "checked": "2026-12-16",
   "employer_name": "SWANKTEK INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36008,7 +35439,6 @@
   "checked": "2026-12-16",
   "employer_name": "Symbotic LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36080,7 +35510,6 @@
   "checked": "2026-12-16",
   "employer_name": "SYNAPSIQ LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36093,7 +35522,6 @@
   "checked": "2026-12-16",
   "employer_name": "Synchrony Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36103,14 +35531,18 @@
   ]
  },
  "synechron": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Synechron",
+    "confidence": "high",
+    "job_count": 3,
+    "slug": "synechron"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Synechron Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "synechron"
   ]
@@ -36120,7 +35552,6 @@
   "checked": "2026-12-16",
   "employer_name": "Synergyassure, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36133,7 +35564,6 @@
   "checked": "2026-12-16",
   "employer_name": "Synopsys, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36186,7 +35616,6 @@
   "checked": "2026-12-16",
   "employer_name": "Sysintelli Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36212,7 +35641,6 @@
   "checked": "2026-12-16",
   "employer_name": "SYSTEM SOFT TECHNOLOGIES, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36228,7 +35656,6 @@
   "checked": "2026-12-16",
   "employer_name": "Systems Technology Group Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36242,7 +35669,6 @@
   "checked": "2026-12-16",
   "employer_name": "T-Mobile USA, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36286,7 +35712,6 @@
   "checked": "2026-12-16",
   "employer_name": "TABNER INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36299,7 +35724,6 @@
   "checked": "2026-12-16",
   "employer_name": "Takeda Development Center Americas, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36340,14 +35764,18 @@
   ]
  },
  "tanisha systems": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Tanisha Systems",
+    "confidence": "high",
+    "job_count": 35,
+    "slug": "tanishasystems"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "TANISHA SYSTEMS INC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "tanishasystems",
    "tanisha-systems",
@@ -36401,7 +35829,6 @@
   "checked": "2026-12-16",
   "employer_name": "Target Enterprise, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36415,7 +35842,6 @@
   "checked": "2026-12-16",
   "employer_name": "TATA CONSULTANCY SERVICES LIMITED",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36445,7 +35871,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tata Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36475,7 +35900,6 @@
   "checked": "2026-12-16",
   "employer_name": "TAVANT TECHNOLOGIES, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36490,7 +35914,6 @@
   "checked": "2026-12-16",
   "employer_name": "TD Bank, National Association",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36520,7 +35943,6 @@
   "checked": "2026-12-16",
   "employer_name": "TE Connectivity Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36569,7 +35991,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tecaholic LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36616,7 +36037,6 @@
   "checked": "2026-12-16",
   "employer_name": "TECH MAHINDRA (AMERICAS), INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36660,7 +36080,6 @@
   "checked": "2026-12-16",
   "employer_name": "TechData Service Company LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36731,7 +36150,6 @@
   "checked": "2026-12-16",
   "employer_name": "TECHNOSOFT CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36758,7 +36176,6 @@
   "checked": "2026-12-16",
   "employer_name": "Technumen, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36786,7 +36203,6 @@
   "checked": "2026-12-16",
   "employer_name": "TECHPRO SOLUTIONS, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36873,7 +36289,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tek Labs, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36888,7 +36303,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tek Leaders Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -36948,7 +36362,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tekaccel Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37026,7 +36439,6 @@
   "checked": "2026-12-16",
   "employer_name": "TekInvaderZ LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37123,7 +36535,6 @@
   "checked": "2026-12-16",
   "employer_name": "TEKsystems Global Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37134,14 +36545,18 @@
   ]
  },
  "teladoc health": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Teladoc Health",
+    "confidence": "high",
+    "job_count": 2,
+    "slug": "teladochealth"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Teladoc Health Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "teladochealth",
    "teladoc-health",
@@ -37201,7 +36616,6 @@
   "checked": "2026-12-16",
   "employer_name": "Temple University--A Commonwealth University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37217,7 +36631,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tempus AI",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37232,7 +36645,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tenarai Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37259,7 +36671,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tencent America LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37333,7 +36744,6 @@
   "checked": "2026-12-16",
   "employer_name": "Teradyne, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37346,7 +36756,6 @@
   "checked": "2026-12-16",
   "employer_name": "Terracon Consultants, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37359,11 +36768,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tesla, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tesla"
   ]
@@ -37416,7 +36821,6 @@
   "checked": "2026-12-16",
   "employer_name": "Texas A&M University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37430,7 +36834,6 @@
   "checked": "2026-12-16",
   "employer_name": "Texas Instruments Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37458,7 +36861,6 @@
   "checked": "2026-12-16",
   "employer_name": "Texas Tech University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37547,7 +36949,6 @@
   "checked": "2026-12-16",
   "employer_name": "Thermo Fisher Scientific Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37610,7 +37011,6 @@
   "checked": "2026-12-16",
   "employer_name": "Thomas Jefferson University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37713,7 +37113,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tiger Analytics, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37727,7 +37126,6 @@
   "checked": "2026-12-16",
   "employer_name": "TikTok Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37756,7 +37154,6 @@
   "checked": "2026-12-16",
   "employer_name": "TikTok USDS Joint Venture LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -37800,7 +37197,6 @@
   "checked": "2026-12-16",
   "employer_name": "Together Computer, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38000,7 +37396,6 @@
   "checked": "2026-12-16",
   "employer_name": "TRANSCEND IT SOLUTIONS LLC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38016,7 +37411,6 @@
   "checked": "2026-12-16",
   "employer_name": "TransUnion LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38057,7 +37451,6 @@
   "checked": "2026-12-16",
   "employer_name": "Tredence Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38070,7 +37463,6 @@
   "checked": "2026-12-16",
   "employer_name": "Trenmor LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38130,7 +37522,6 @@
   "checked": "2026-12-16",
   "employer_name": "Trimble Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38223,7 +37614,6 @@
   "checked": "2026-12-16",
   "employer_name": "Truist Bank",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38252,7 +37642,6 @@
   "checked": "2026-12-16",
   "employer_name": "TRUSTEES OF BOSTON UNIVERSITY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38302,7 +37691,6 @@
   "checked": "2026-12-16",
   "employer_name": "TRUSTEES OF THE UNIVERSITY OF PENNSYLVANIA",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38318,7 +37706,6 @@
   "checked": "2026-12-16",
   "employer_name": "TSMC Arizona Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38332,7 +37719,6 @@
   "checked": "2026-12-16",
   "employer_name": "TSMC Technology, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38362,7 +37748,6 @@
   "checked": "2026-12-16",
   "employer_name": "TT Commerce & Global Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38436,28 +37821,36 @@
   ]
  },
  "turner and townsend": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Turner & Townsend",
+    "confidence": "high",
+    "job_count": 3610,
+    "slug": "turnertownsend"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Turner & Townsend, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "turnertownsend",
    "turner-townsend"
   ]
  },
  "turner construction": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Turner Construction",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "turnerconstruction"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Turner Construction Company",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "turnerconstruction",
    "turner-construction"
@@ -38546,7 +37939,6 @@
   "checked": "2026-12-16",
   "employer_name": "Two Sigma Investments, LP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38604,7 +37996,6 @@
   "checked": "2026-12-16",
   "employer_name": "U.S. Bank National Association",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38638,7 +38029,6 @@
   "checked": "2026-12-16",
   "employer_name": "Uber Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38653,7 +38043,6 @@
   "checked": "2026-12-16",
   "employer_name": "UBS Business Solutions US LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38669,7 +38058,6 @@
   "checked": "2026-12-16",
   "employer_name": "UBS SECURITIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38683,7 +38071,6 @@
   "checked": "2026-12-16",
   "employer_name": "UChicago Argonne, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38952,7 +38339,6 @@
   "checked": "2026-12-16",
   "employer_name": "United Parcel Service General Services, Co.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -38964,14 +38350,18 @@
   ]
  },
  "united pharma technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "United Pharma",
+    "confidence": "medium",
+    "job_count": 4,
+    "slug": "unitedpharma"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "UNITED PHARMA TECHNOLOGIES, INC.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "unitedpharmatechnologies",
    "united-pharma-technologies",
@@ -38998,7 +38388,6 @@
   "checked": "2026-12-16",
   "employer_name": "United Services Automobile Association",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39014,7 +38403,6 @@
   "checked": "2026-12-16",
   "employer_name": "United Wholesale Mortgage, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39042,7 +38430,6 @@
   "checked": "2026-12-16",
   "employer_name": "Unity Technologies SF",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39058,7 +38445,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIUNI LOGISTICS INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39133,7 +38519,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Alabama",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39147,7 +38532,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Alabama at Birmingham",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39161,7 +38545,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Alabama Health Services Foundation, PC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39191,7 +38574,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Arizona",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39219,7 +38601,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Arkansas for Medical Sciences",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39247,7 +38628,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of California at Santa Barbara",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39261,7 +38641,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of California, Berkeley",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39275,7 +38654,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of California, Davis",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39289,7 +38667,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF CALIFORNIA, IRVINE",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39303,7 +38680,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of California, Los Angeles",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39317,7 +38693,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF CALIFORNIA, SAN DIEGO",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39331,7 +38706,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of California, San Francisco",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39374,7 +38748,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Chicago",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39403,7 +38776,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF CINCINNATI",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39417,7 +38789,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Colorado",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39433,7 +38804,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Colorado Denver / Anschutz",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39447,7 +38817,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Connecticut",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39491,7 +38860,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF FLORIDA",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39505,7 +38873,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Georgia",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39519,7 +38886,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Georgia; OGE",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39547,7 +38913,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Houston",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39575,7 +38940,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Illinois",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39589,7 +38953,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Illinois Chicago",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39603,7 +38966,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Iowa",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39631,7 +38993,6 @@
   "checked": "2026-12-16",
   "employer_name": "THE UNIVERSITY OF KANSAS MEDICAL CENTER",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39659,7 +39020,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF KENTUCKY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39673,7 +39033,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Louisville",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39701,7 +39060,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Maryland Baltimore",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39729,7 +39087,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Maryland College Park",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39757,7 +39114,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Massachusetts Chan Medical School",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39787,7 +39143,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF MIAMI",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39801,7 +39156,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Michigan",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39815,7 +39169,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Minnesota",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39858,7 +39211,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Mississippi Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39914,7 +39266,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of New Mexico",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39928,7 +39279,6 @@
   "checked": "2026-12-16",
   "employer_name": "UNIVERSITY OF NORTH CAROLINA AT CHAPEL HILL",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39970,7 +39320,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Notre Dame du Lac",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39984,7 +39333,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Oklahoma",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -39998,7 +39346,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Oklahoma Health Sciences Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40029,7 +39376,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Pittsburgh",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40043,7 +39389,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Pittsburgh Physicians",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40071,7 +39416,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Rochester",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40085,7 +39429,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of South Carolina",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40095,14 +39438,18 @@
   ]
  },
  "university of south florida": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "University of South Florida",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "universityofsouthflorida"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "University of South Florida",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "universityofsouthflorida",
    "university-of-south-florida"
@@ -40113,7 +39460,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Southern California",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40127,7 +39473,6 @@
   "checked": "2026-12-16",
   "employer_name": "THE UNIVERSITY OF TENNESSEE",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40143,7 +39488,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Tennessee Health Science Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40173,7 +39517,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Texas at Austin",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40187,7 +39530,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Texas at Dallas",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40232,7 +39574,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Texas Health Science Center at San Antonio",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40248,7 +39589,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Texas M.D. Anderson Cancer Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40264,7 +39604,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Texas Medical Branch",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40280,7 +39619,6 @@
   "checked": "2026-12-16",
   "employer_name": "THE UNIVERSITY OF TEXAS RIO GRANDE VALLEY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40308,7 +39646,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Utah",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40352,7 +39689,6 @@
   "checked": "2026-12-16",
   "employer_name": "The University of Virginia",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40366,7 +39702,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Washington",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40382,7 +39717,6 @@
   "checked": "2026-12-16",
   "employer_name": "University of Wisconsin System",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40461,7 +39795,6 @@
   "checked": "2026-12-16",
   "employer_name": "UPMC Medical Education",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40508,7 +39841,6 @@
   "checked": "2026-12-16",
   "employer_name": "Upstart Network, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40522,7 +39854,6 @@
   "checked": "2026-12-16",
   "employer_name": "UPSTATE CEREBRAL PALSY, INC.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40580,7 +39911,6 @@
   "checked": "2026-12-16",
   "employer_name": "USACS Medical Group Ltd.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40608,7 +39938,6 @@
   "checked": "2026-12-16",
   "employer_name": "UST Global Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40637,7 +39966,6 @@
   "checked": "2026-12-16",
   "employer_name": "UT-BATTELLE, LLC (OAK RIDGE NATIONAL LABORATORY)",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40651,7 +39979,6 @@
   "checked": "2026-12-16",
   "employer_name": "UT Southwestern Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40679,7 +40006,6 @@
   "checked": "2026-12-16",
   "employer_name": "V-Soft Consulting Group, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40826,7 +40152,6 @@
   "checked": "2026-12-16",
   "employer_name": "ValueMomentum, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40855,7 +40180,6 @@
   "checked": "2026-12-16",
   "employer_name": "Vanderbilt University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40869,7 +40193,6 @@
   "checked": "2026-12-16",
   "employer_name": "Vanderbilt University Medical Center",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40898,7 +40221,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Vanguard Group, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -40954,7 +40276,6 @@
   "checked": "2026-12-16",
   "employer_name": "Varian Medical Systems, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41014,7 +40335,6 @@
   "checked": "2026-12-16",
   "employer_name": "Vastek Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41091,7 +40411,6 @@
   "checked": "2026-12-16",
   "employer_name": "Veenus Infotechs Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41139,7 +40458,6 @@
   "checked": "2026-12-16",
   "employer_name": "VEN SOLUTIONS LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41154,7 +40472,6 @@
   "checked": "2026-12-16",
   "employer_name": "Ventois Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41198,7 +40515,6 @@
   "checked": "2026-12-16",
   "employer_name": "Veridic Solutions LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41228,7 +40544,6 @@
   "checked": "2026-12-16",
   "employer_name": "The Veritas Healthcare Solutions LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41271,7 +40586,6 @@
   "checked": "2026-12-16",
   "employer_name": "Verizon Data Services LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41331,7 +40645,6 @@
   "checked": "2026-12-16",
   "employer_name": "Vertex Pharmaceuticals Incorporated",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41403,7 +40716,6 @@
   "checked": "2026-12-16",
   "employer_name": "VIACORE TECHNOLOGIES INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41509,7 +40821,6 @@
   "checked": "2026-12-16",
   "employer_name": "Virginia Commonwealth University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41523,7 +40834,6 @@
   "checked": "2026-12-16",
   "employer_name": "Virginia Polytechnic Institute & State University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41567,7 +40877,6 @@
   "checked": "2026-12-16",
   "employer_name": "VIRTUAL REALITY TECHNOLOGIES LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41596,7 +40905,6 @@
   "checked": "2026-12-16",
   "employer_name": "VIRTUSA CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41609,7 +40917,6 @@
   "checked": "2026-12-16",
   "employer_name": "VIRTUSA CONSULTING SERVICES PVT., LTD",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41639,7 +40946,6 @@
   "checked": "2026-12-16",
   "employer_name": "Visa Technology & Operations LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41655,7 +40961,6 @@
   "checked": "2026-12-16",
   "employer_name": "Visa U.S.A. Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41713,7 +41018,6 @@
   "checked": "2026-12-16",
   "employer_name": "VISTA APPLIED SOLUTIONS GROUP INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41729,7 +41033,6 @@
   "checked": "2026-12-16",
   "employer_name": "VISTALTECH INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41812,7 +41115,6 @@
   "checked": "2026-12-16",
   "employer_name": "VMware LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41825,7 +41127,6 @@
   "checked": "2026-12-16",
   "employer_name": "VOLVO GROUP NORTH AMERICA, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41903,7 +41204,6 @@
   "checked": "2026-12-16",
   "employer_name": "VSION TECHNOLOGIES INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -41989,7 +41289,6 @@
   "checked": "2026-12-16",
   "employer_name": "W.M. RICE UNIVERSITY",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42061,11 +41360,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "WAL-MART ASSOCIATES, INC.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "walmartassociates",
    "wal-mart-associates"
@@ -42076,7 +41371,6 @@
   "checked": "2026-12-16",
   "employer_name": "Walgreen Co.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42135,7 +41429,6 @@
   "checked": "2026-12-16",
   "employer_name": "WarnerMedia Services, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42164,7 +41457,6 @@
   "checked": "2026-12-16",
   "employer_name": "Washington University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42206,14 +41498,18 @@
   ]
  },
  "wayfair": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Wayfair",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "wayfair"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Wayfair LLC",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "wayfair"
   ]
@@ -42336,7 +41632,6 @@
   "checked": "2026-12-16",
   "employer_name": "Weill Cornell Medical College",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42366,7 +41661,6 @@
   "checked": "2026-12-16",
   "employer_name": "WELLS FARGO BANK, N.A.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42471,7 +41765,6 @@
   "checked": "2026-12-16",
   "employer_name": "West Virginia University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42487,7 +41780,6 @@
   "checked": "2026-12-16",
   "employer_name": "West Virginia University Medical Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42530,14 +41822,18 @@
   ]
  },
  "western digital technologies": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "smartrecruiters",
+    "board_name": "Western Digital",
+    "confidence": "medium",
+    "job_count": 349,
+    "slug": "westerndigital"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Western Digital Technologies, Inc.",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "westerndigitaltechnologies",
    "western-digital-technologies",
@@ -42598,7 +41894,6 @@
   "checked": "2026-12-16",
   "employer_name": "WGU Corporation",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42611,7 +41906,6 @@
   "checked": "2026-12-16",
   "employer_name": "Whatnot Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42637,7 +41931,6 @@
   "checked": "2026-12-16",
   "employer_name": "White & Case LLP",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42783,11 +42076,7 @@
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "WIPRO LIMITED",
-  "failed_ats": [
-   "smartrecruiters",
-   "workable"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "wipro"
   ]
@@ -42859,7 +42148,6 @@
   "checked": "2026-12-16",
   "employer_name": "Wolters Kluwer DXG U.S., Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42887,7 +42175,6 @@
   "checked": "2026-12-16",
   "employer_name": "Workday, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42916,7 +42203,6 @@
   "checked": "2026-12-16",
   "employer_name": "Worldpay, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42942,7 +42228,6 @@
   "checked": "2026-12-16",
   "employer_name": "Woven by Toyota, U.S., Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42956,7 +42241,6 @@
   "checked": "2026-12-16",
   "employer_name": "WSP USA Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -42983,7 +42267,6 @@
   "checked": "2026-12-16",
   "employer_name": "WuXi Biologics USA, LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43019,7 +42302,6 @@
   "checked": "2026-12-16",
   "employer_name": "X.AI LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43074,7 +42356,6 @@
   "checked": "2026-12-16",
   "employer_name": "Xilinx, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43120,7 +42401,6 @@
   "checked": "2026-12-16",
   "employer_name": "XORIANT CORPORATION",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43133,7 +42413,6 @@
   "checked": "2026-12-16",
   "employer_name": "Xylo Consulting LLC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43148,7 +42427,6 @@
   "checked": "2026-12-16",
   "employer_name": "Yahoo Holdings Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43175,7 +42453,6 @@
   "checked": "2026-12-16",
   "employer_name": "Yale University",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43220,7 +42497,6 @@
   "checked": "2026-12-16",
   "employer_name": "Yash Technologies, Inc",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43263,7 +42539,6 @@
   "checked": "2026-12-16",
   "employer_name": "Yoh, A Day & Zimmermann Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43443,7 +42718,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zensar Technologies, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43566,7 +42840,6 @@
   "checked": "2026-12-16",
   "employer_name": "ZIFO TECHNOLOGIES, INC",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43596,7 +42869,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zillow, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43609,7 +42881,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zimmer, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43622,7 +42893,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zions Bancorporation, N.A.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43649,7 +42919,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zipline International Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43677,7 +42946,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zoom Communications, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43727,7 +42995,6 @@
   "checked": "2026-12-16",
   "employer_name": "ZS Associates, Inc.",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
@@ -43805,7 +43072,6 @@
   "checked": "2026-12-16",
   "employer_name": "Zurich American Insurance Company",
   "failed_ats": [
-   "smartrecruiters",
    "workable"
   ],
   "status": "error",
