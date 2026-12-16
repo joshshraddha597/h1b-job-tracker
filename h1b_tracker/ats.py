@@ -85,10 +85,10 @@ class Lever:
     base = "https://api.lever.co/v0/postings"
 
     def probe(self, session, slug):
-        data = _get_json(session, f"{self.base}/{slug}", params={"mode": "json", "limit": 5})
+        data = _get_json(session, f"{self.base}/{slug}", params={"mode": "json"})
         if not isinstance(data, list) or not data:
             return None
-        return {"ats": self.name, "slug": slug, "board_name": "", "job_count": None}
+        return {"ats": self.name, "slug": slug, "board_name": "", "job_count": len(data)}
 
     def fetch(self, session, board):
         data = _get_json(session, f"{self.base}/{board['slug']}", params={"mode": "json"}) or []

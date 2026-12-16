@@ -24,8 +24,11 @@ def save_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+_BOARD_NOISE = {"job", "jobs", "board", "careers", "career", "hiring", "openings", "and"}
+
+
 def _core(name: str) -> set[str]:
-    words = [w for w in tokens(name) if w != "and"]
+    words = [w for w in tokens(name) if w not in _BOARD_NOISE]
     return set(w for w in words if w not in _SOFT_WORDS) or set(words)
 
 
@@ -39,32 +42,51 @@ def _confidence(company: dict, slug: str, cands: list[str], board_name: str) -> 
             mine = _core(n) if n else set()
             if not mine:
                 continue
-            if mine == board:
+            if mine == board or "".join(sorted(mine)) == "".join(sorted(board)) \
+                    or "".join(w for w in tokens(n) if w not in _BOARD_NOISE) == "".join(
+                        w for w in tokens(board_name) if w not in _BOARD_NOISE):
                 best = conf
             elif (mine <= board or board <= mine) and abs(len(mine) - len(board)) <= 1 and best == "low":
                 best = "medium"
         conf = best
+    elif conf == "high":
+        conf = "medium"  # Lever/Ashby expose no company name to verify the slug against
     return conf
 
 
-def discover_company(session, company: dict, max_candidates: int = 4) -> dict:
+def discover_company(session, company: dict, max_candidates: int = 4,
+                     only: list[str] | None = None) -> dict:
     extra = tuple(n for n in (company.get("trade_name", ""),) if n)
     cands = slug_candidates(company["employer_name"], extra)[:max_candidates]
+    failed: set[str] = set()
     for slug in cands:
-        for ats in DISCOVERABLE:
+        hits = []
+        for ats in (only or DISCOVERABLE):
+            if ats in failed:
+                continue
             try:
                 hit = CLIENTS[ats].probe(session, slug)
-            except Exception as exc:  # network hiccup: don't mark as not-found
+            except Exception as exc:  # this ATS is down/unreachable: skip it, keep searching others
                 log.debug("probe %s %s failed: %s", ats, slug, exc)
-                return {"status": "error", "boards": [], "tried": cands}
+                failed.add(ats)
+                continue
             if hit:
                 hit["confidence"] = _confidence(company, slug, cands, hit.get("board_name", ""))
-                return {"status": "found", "boards": [hit], "tried": cands}
-    return {"status": "not_found", "boards": [], "tried": cands}
+                hits.append(hit)
+        if hits:
+            # Same slug can exist on several ATSes (e.g. a stale 1-job Greenhouse board vs the
+            # real Ashby one): prefer the better name match, then the busier board.
+            rank = {"low": 0, "medium": 1, "search": 1, "high": 2}
+            best = max(hits, key=lambda h: (rank[h["confidence"]], h.get("job_count") or 0))
+            return {"status": "found", "boards": [best], "tried": cands}
+    # If some ATS couldn't be reached we can't be sure it isn't there: retry next run.
+    return {"status": "error" if failed else "not_found", "boards": [], "tried": cands,
+            **({"failed_ats": sorted(failed)} if failed else {})}
 
 
 def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None = None,
-                  recheck_days: int = 30, workers: int = 16, today: date | None = None) -> dict:
+                  recheck_days: int = 30, workers: int = 16, today: date | None = None,
+                  search_limit: int = 0, search_provider=None, research_days: int = 90) -> dict:
     """Probe job boards for companies not yet in boards.json (or stale not-found entries)."""
     today = today or date.today()
     boards = load_json(boards_path, {})
@@ -83,11 +105,20 @@ def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None
     session = make_session()
     done = 0
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(discover_company, session, c): c for c in todo}
+        def job(c):
+            prev = boards.get(c["company_key"]) or {}
+            # After a partial failure, only re-probe the job boards that were unreachable.
+            only = prev.get("failed_ats") if prev.get("status") == "error" else None
+            return discover_company(session, c, only=only)
+        futures = {pool.submit(job, c): c for c in todo}
         for fut in as_completed(futures):
             c = futures[fut]
             result = fut.result()
             result.update(employer_name=c["employer_name"], checked=today.isoformat())
+            prev = boards.get(c["company_key"]) or {}
+            for keep in ("searched", "careers_url"):  # don't forget earlier search results
+                if keep in prev and keep not in result:
+                    result[keep] = prev[keep]
             boards[c["company_key"]] = result
             done += 1
             if done % 100 == 0:
@@ -96,13 +127,48 @@ def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None
     save_json(boards_path, boards)
     found = sum(1 for k in (c["company_key"] for c in todo) if boards[k]["status"] == "found")
     log.info("Found boards for %d of %d companies probed", found, len(todo))
+    if search_limit and search_provider:
+        run_search(companies, boards, boards_path, search_provider, search_limit,
+                   today, research_days, workers=min(workers, 8))
     return boards
+
+
+def run_search(companies, boards, boards_path, provider, search_limit, today, research_days, workers=8):
+    """Google-search companies that name-guessing couldn't place, biggest sponsors first."""
+    from .search import search_company
+    cutoff = (today - timedelta(days=research_days)).isoformat()
+    todo = [c for c in companies
+            if (boards.get(c["company_key"]) or {}).get("status") == "not_found"
+            and (boards[c["company_key"]].get("searched") or "") < cutoff][:search_limit]
+    if not todo:
+        return
+    log.info("Searching %s for %d companies with no board yet", provider.name, len(todo))
+    session = make_session()
+    found = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(search_company, session, provider, c): c for c in todo}
+        for fut in as_completed(futures):
+            c = futures[fut]
+            entry = boards[c["company_key"]]
+            try:
+                result = fut.result()
+            except Exception as exc:  # quota exhausted, bad key, network: try again another day
+                log.warning("Search failed for %s: %s", c["employer_name"], exc)
+                continue
+            entry["searched"] = today.isoformat()
+            if result.get("careers_url"):
+                entry["careers_url"] = result["careers_url"]
+            if result["status"] == "found":
+                entry.update(status="found", boards=result["boards"])
+                found += 1
+    save_json(boards_path, boards)
+    log.info("Search found boards for %d of %d companies", found, len(todo))
 
 
 def resolve_boards(companies: list[dict], boards: dict, overrides: dict,
                    min_confidence: str = "medium") -> list[tuple[dict, dict]]:
     """(company, board) pairs to check. Overrides win; `null` in overrides disables a company."""
-    rank = {"low": 0, "medium": 1, "high": 2, "manual": 3}
+    rank = {"low": 0, "medium": 1, "search": 1, "high": 2, "manual": 3}
     by_key = {c["company_key"]: c for c in companies}
     norm_overrides = {normalize(k): v for k, v in overrides.items() if not k.startswith("_")}
     pairs = []

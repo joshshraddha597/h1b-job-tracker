@@ -27,6 +27,8 @@ def tokens(name: str) -> list[str]:
     """Lower-case word tokens with punctuation and legal suffixes removed."""
     text = _ascii(name or "").lower().replace("&", " and ")
     text = re.sub(r"\bl\.?\s?l\.?\s?c\b\.?", " llc ", text)
+    text = re.sub(r"\bl\.?\s?l\.?\s?p\b\.?", " llp ", text)
+    text = re.sub(r"\bl\.\s?p\b\.?", " lp ", text)
     text = re.sub(r"[^a-z0-9]+", " ", text)
     words = text.split()
     # Strip legal suffixes only from the end, so "The Home Depot" keeps "home depot".

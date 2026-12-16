@@ -27,8 +27,24 @@ python -m h1b_tracker extract
 ```
 
 By default this keeps **Certified H-1B** LCAs, merges spelling variants such as `STRIPE INC` and
-`Stripe, Inc.`, and writes `data/companies.csv` sorted by number of LCAs. The file includes
-each company's most common H-1B job titles, its HQ, and its FEIN.
+`Stripe, Inc.`, and writes two files:
+
+- **`data/companies.csv`**: one row per employer, sorted by number of LCAs. Columns:
+  - LCA count
+  - median, min and max offered salary (annualized from `WAGE_RATE_OF_PAY_FROM`)
+  - wage-level mix, e.g. `I:2501 II:6458 III:1839 IV:2136`
+  - top sponsored job titles with counts
+  - top worksites, HQ, NAICS code and FEIN
+- **`data/company_roles.csv`**: one row per employer and job title. Columns:
+  - LCA count
+  - median, min and max salary
+  - most common wage level and the full level mix
+  - top worksite cities
+
+  Use this file to see which roles a company actually sponsors, and at what level and pay.
+
+Wage levels come from `PW_WAGE_LEVEL`: **I** = entry, **II** = qualified, **III** = experienced, **IV** = fully competent.
+Salaries are the offered wage at the primary worksite. Implausible values (under $15k or over $2M a year) are dropped.
 
 A full year has roughly 60k employers, and most of them are small. Narrow the list to the ones you care about:
 
@@ -60,6 +76,26 @@ each with a `confidence`:
 
 Companies with no board found are probed again after 30 days.
 
+### Google search step (optional, recommended)
+
+Name-guessing can't find **Workday** sites, or boards whose slug differs from the legal name.
+With a search API key set, discovery also searches Google for `"<company>" careers jobs` for
+companies still unplaced, biggest sponsors first. From the results it picks out links to
+Greenhouse, Lever, Ashby, SmartRecruiters, Workable or **Workday** boards and verifies each
+one before using it. When none turns up, the company's own careers page is saved as
+`careers_url` in `boards.json` for reference.
+
+Set **one** of these, locally as environment variables or as GitHub Actions secrets:
+
+| Provider | Variables | Notes |
+|---|---|---|
+| [Serper.dev](https://serper.dev) | `SERPER_API_KEY` | Real Google results; has a free tier |
+| Google Programmable Search | `GOOGLE_CSE_KEY`, `GOOGLE_CSE_ID` | Google has been restricting this API for new sign-ups. Use it if you already have access |
+
+The daily run makes at most 80 searches (`--search-limit`), and doesn't search the same company again for 90 days.
+The step uses a search API rather than driving a browser on google.com. Scripted Google browsing gets
+CAPTCHAs within a few queries, always from cloud and CI machines, and it is against Google's terms.
+
 **Fix or add matches by hand** in `config/overrides.json`. This is the only way to add
 **Workday** sites, and you can also use it to switch off a wrong match:
 
@@ -73,6 +109,8 @@ Companies with no board found are probed again after 30 days.
 
 ### Coverage, honestly
 
+From the FY2026 data, name-guessing alone found boards for 209 of the top 3,000 sponsors,
+with about 24,000 open jobs between them. That was with only Greenhouse, Lever and Ashby reachable; the full run also tries SmartRecruiters and Workable.
 Startups and mid-size tech companies are mostly on Greenhouse, Lever or Ashby, and discovery finds them well.
 The biggest H-1B filers (Amazon, Google, Microsoft, Meta, Apple, and the IT consultancies like
 Infosys, TCS and Cognizant) run their own career sites. Those aren't covered automatically. Workday
@@ -109,7 +147,7 @@ won't flood you with old postings.
 ## 5. Run it daily on GitHub Actions
 
 `.github/workflows/daily.yml` runs `python -m h1b_tracker daily` at 13:17 UTC every day. It
-probes up to 300 more not-yet-discovered companies, checks all known boards, and commits
+probes up to 1000 more not-yet-discovered companies, checks all known boards, and commits
 the report and state back to the repo. You can also start it from the **Actions** tab
 (workflow_dispatch) with a bigger discovery batch.
 
@@ -120,6 +158,7 @@ Setup:
 3. Optional notifications go in **Settings → Secrets and variables → Actions**:
    - Slack: `SLACK_WEBHOOK_URL`
    - Email: `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_TO`. For Gmail, use an App Password and set `SMTP_HOST=smtp.gmail.com`.
+   - Google search step: `SERPER_API_KEY`, or `GOOGLE_CSE_KEY` + `GOOGLE_CSE_ID`.
 
 You can also skip the notifications and **Watch** the repo, or read `reports/latest.md`.
 
@@ -128,7 +167,7 @@ You can also skip the notifications and **Watch** the repo, or read `reports/lat
 | Command | What it does |
 |---|---|
 | `extract [files…]` | Excel/CSV → `data/companies.csv` |
-| `discover [--top N] [--limit N]` | Find boards → `data/boards.json` |
+| `discover [--top N] [--limit N] [--search-limit N]` | Find boards → `data/boards.json` |
 | `check [--no-notify]` | Fetch jobs, diff, write the report, notify |
 | `daily [--discover-batch N]` | `discover` a batch, then `check` (used by CI) |
 

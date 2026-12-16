@@ -26,11 +26,14 @@ def _lca_rows():
     base = dict(CASE_STATUS="Certified", VISA_CLASS="H-1B", DECISION_DATE="2026-03-01",
                 SOC_CODE="15-1252.00", SOC_TITLE="Software Developers", TOTAL_WORKER_POSITIONS="1",
                 TRADE_NAME_DBA=None, EMPLOYER_CITY="SAN FRANCISCO", EMPLOYER_STATE="CA",
-                EMPLOYER_FEIN="12-3456789", NAICS_CODE="541511", RECEIVED_DATE="2026-02-01")
+                EMPLOYER_FEIN="12-3456789", NAICS_CODE="541511", RECEIVED_DATE="2026-02-01",
+                WORKSITE_CITY="SEATTLE", WORKSITE_STATE="WA", WAGE_RATE_OF_PAY_FROM="150000",
+                WAGE_RATE_OF_PAY_TO="", WAGE_UNIT_OF_PAY="Year", PW_WAGE_LEVEL="II")
     return [
         {**base, "CASE_NUMBER": "I-1", "EMPLOYER_NAME": "Stripe, Inc.", "JOB_TITLE": "Software Engineer"},
         {**base, "CASE_NUMBER": "I-2", "EMPLOYER_NAME": "STRIPE INC", "JOB_TITLE": "Data Scientist",
-         "SOC_CODE": "15-2051.00", "DECISION_DATE": "2026-05-02"},
+         "SOC_CODE": "15-2051.00", "DECISION_DATE": "2026-05-02", "WAGE_RATE_OF_PAY_FROM": "60.00",
+         "WAGE_UNIT_OF_PAY": "Hour", "PW_WAGE_LEVEL": "III"},
         {**base, "CASE_NUMBER": "I-3", "EMPLOYER_NAME": "Stripe, Inc.", "JOB_TITLE": "x", "CASE_STATUS": "Denied"},
         {**base, "CASE_NUMBER": "I-4", "EMPLOYER_NAME": "Mate Pty", "JOB_TITLE": "x", "VISA_CLASS": "E-3 Australian"},
         {**base, "CASE_NUMBER": "I-5", "EMPLOYER_NAME": "Clinic LLC", "JOB_TITLE": "Physician",
@@ -55,6 +58,16 @@ def test_extract_from_xlsx(tmp_path):
     assert by_key["stripe"]["lca_count"] == 2
     assert by_key["stripe"]["last_decision_date"] == "2026-05-02"
     assert companies[0]["company_key"] == "stripe"
+
+    s = by_key["stripe"]
+    assert (s["median_salary"], s["min_salary"], s["max_salary"]) == ("137400", "124800", "150000")
+    assert s["wage_levels"] == "II:1 III:1" and s["top_worksites"] == "Seattle, WA"
+    assert set(s["top_job_titles"].split(" | ")) == {"Data Scientist (1)", "Software Engineer (1)"}
+
+    _, roles = extract.build_companies(frames, with_roles=True)
+    ds = next(r for r in roles if r["job_title"] == "Data Scientist")
+    assert ds["median_salary"] == "124800" and ds["common_wage_level"] == "III"
+    assert [r["company_key"] for r in roles] == ["stripe", "stripe", "clinic"]
 
     only_tech = extract.build_companies(frames, soc_prefixes=("15-",))
     assert [c["company_key"] for c in only_tech] == ["stripe"]
@@ -163,7 +176,10 @@ def test_diff_baseline_then_new_jobs():
 @pytest.mark.parametrize("loc,ok", [
     ("San Francisco, CA", True), ("Austin, Texas", True), ("Remote", True), ("Remote - US", True),
     ("Remote, Canada", False), ("Toronto, Canada", False), ("Bengaluru, India", False),
-    ("London, UK", False), ("", True), ("New York City", True),
+    ("London, UK", False), ("", True), ("New York City", True), ("Chicago", True),
+    ("San Francisco", True), ("Dublin", False), ("Singapore", False), ("Remote - India", False),
+    ("N/A", True), ("US / Canada", True), ("New York; London", True), ("Toronto, ON", False),
+    ("Washington, D.C.", True), ("Indianapolis", True),
 ])
 def test_us_only(loc, ok):
     assert check.is_us_location(loc) is ok
@@ -204,5 +220,118 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
 
     report = (tmp_path / "reports" / "2026-12-16.md").read_text()
     assert "[Data Engineer](u2) · Seattle, WA" in report and "SRE" not in report
+    assert "median H-1B salary $137,400" in report and "wage levels II:1 III:1" in report
+    assert (tmp_path / "data" / "company_roles.csv").exists()
     assert "New since last run: **2**, matching your filters: **1**" in report
     assert (tmp_path / "data" / "new_jobs_latest.csv").read_text().count("\n") == 2
+
+
+def test_discovery_survives_one_ats_failing():
+    class Flaky(FakeSession):
+        def get(self, url, params=None, timeout=None):
+            if "smartrecruiters" in url:
+                raise ConnectionError("down")
+            return super().get(url, params, timeout)
+
+    s = Flaky({"https://api.lever.co/v0/postings/palantir": [{"id": "x"}]})
+    r = discover.discover_company(s, {"employer_name": "Palantir Technologies Inc.", "trade_name": ""})
+    assert r["status"] == "found" and r["boards"][0]["slug"] == "palantir"
+    r = discover.discover_company(s, {"employer_name": "Nobody LLC", "trade_name": ""})
+    assert r["status"] == "error" and r["failed_ats"] == ["smartrecruiters"]
+    # Retry only probes the ATS that failed.
+    s.calls.clear()
+    discover.discover_company(FakeSession({}), {"employer_name": "Nobody LLC", "trade_name": ""},
+                              only=["smartrecruiters"])
+
+
+def test_board_name_noise_and_unverifiable_boards():
+    c = {"employer_name": "Rubrik, Inc.", "trade_name": ""}
+    assert discover._confidence(c, "rubrik", ["rubrik"], "Rubrik Job Board") == "high"
+    assert discover._confidence(c, "rubrik", ["rubrik"], "") == "medium"
+    assert discover._confidence({"employer_name": "Boomi L.P."}, "boomi", ["boomi"], "Boomi ") == "high"
+    c2 = {"employer_name": "Cannon Design, Inc."}
+    assert discover._confidence(c2, "cannondesign", ["cannondesign"], "CannonDesign") == "high"
+    assert discover._confidence({"employer_name": "CC Services"}, "cc", ["ccservices", "cc-services", "cc"],
+                                "Climate Corps") == "low"
+
+
+def test_discovery_prefers_busier_board_for_same_slug():
+    s = FakeSession({f"{GH}/ramp/jobs": {"jobs": [{"id": 1}]}, f"{GH}/ramp": {"name": "RAMP"},
+                     "https://api.ashbyhq.com/posting-api/job-board/ramp": {"jobs": [{"id": i} for i in range(50)]}})
+    r = discover.discover_company(s, {"employer_name": "Ramp Business Corporation", "trade_name": "Ramp"})
+    assert r["boards"][0]["ats"] == "ashby"
+
+
+# ---------------------------------------------------------------- Google search step
+from h1b_tracker import search
+
+
+@pytest.mark.parametrize("url,board", [
+    ("https://boards.greenhouse.io/stripe/jobs/123", {"ats": "greenhouse", "slug": "stripe"}),
+    ("https://job-boards.greenhouse.io/databricks", {"ats": "greenhouse", "slug": "databricks"}),
+    ("https://boards.greenhouse.io/embed/job_board?for=acme", {"ats": "greenhouse", "slug": "acme"}),
+    ("https://jobs.lever.co/palantir/abc-123", {"ats": "lever", "slug": "palantir"}),
+    ("https://jobs.ashbyhq.com/ramp", {"ats": "ashby", "slug": "ramp"}),
+    ("https://jobs.smartrecruiters.com/Visa1/7438", {"ats": "smartrecruiters", "slug": "Visa1"}),
+    ("https://apply.workable.com/acme-co/j/ABC/", {"ats": "workable", "slug": "acme-co"}),
+    ("https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One/job/Plano/Engineer_R1",
+     {"ats": "workday", "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One"}),
+    ("https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+     {"ats": "workday", "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"}),
+    ("https://www.linkedin.com/company/stripe/jobs", None),
+    ("https://www.amazon.jobs/en/", None),
+])
+def test_parse_board_url(url, board):
+    assert search.parse_board_url(url) == board
+
+
+class FakeProvider:
+    name = "fake"
+
+    def __init__(self, results):
+        self.results, self.queries = results, []
+
+    def search(self, session, query):
+        self.queries.append(query)
+        for name, urls in self.results.items():
+            if name in query:
+                return urls
+        return []
+
+
+def test_search_finds_workday_and_records_careers_page(tmp_path):
+    wd_api = "https://acme.wd1.myworkdayjobs.com/wday/cxs/acme/External/jobs"
+    session = FakeSession({wd_api: lambda body: {"total": 1, "jobPostings": [
+        {"title": "Dev", "externalPath": "/job/x", "locationsText": "Plano, TX", "bulletFields": ["R1"]}]}})
+    provider = FakeProvider({
+        "Acme Bank": ["https://www.linkedin.com/company/acme/jobs",
+                      "https://acme.wd1.myworkdayjobs.com/en-US/External/job/Plano/Dev_R1"],
+        "Bigco": ["https://www.indeed.com/cmp/bigco", "https://www.bigco.jobs/en/search"],
+    })
+    acme = {"company_key": "acme bank", "employer_name": "Acme Bank, N.A.", "trade_name": ""}
+    big = {"company_key": "bigco", "employer_name": "Bigco Services LLC", "trade_name": ""}
+
+    r = search.search_company(session, provider, acme)
+    assert r["status"] == "found" and r["boards"][0]["ats"] == "workday"
+    assert r["boards"][0]["confidence"] == "search"
+    r = search.search_company(session, provider, big)
+    assert r == {"status": "not_found", "boards": [], "careers_url": "https://www.bigco.jobs/en/search"}
+
+    # Integrated: only companies that name-guessing couldn't place are searched, once.
+    path = tmp_path / "boards.json"
+    boards = {"acme bank": {"status": "not_found", "boards": [], "checked": "2026-12-16"},
+              "bigco": {"status": "not_found", "boards": [], "checked": "2026-12-16"},
+              "stripe": {"status": "found", "boards": [{"ats": "greenhouse", "slug": "stripe"}]}}
+    discover.make_session, orig = (lambda: session), discover.make_session
+    try:
+        discover.run_search([acme, big, {"company_key": "stripe", "employer_name": "Stripe"}], boards, path,
+                            provider, 10, date(2026, 12, 16), 90)
+        assert boards["acme bank"]["status"] == "found" and boards["acme bank"]["searched"] == "2026-12-16"
+        assert boards["bigco"]["careers_url"].startswith("https://www.bigco.jobs")
+        n = len(provider.queries)
+        discover.run_search([acme, big], boards, path, provider, 10, date(2026, 12, 17), 90)
+        assert len(provider.queries) == n  # bigco not searched again within 90 days
+    finally:
+        discover.make_session = orig
+    pairs = discover.resolve_boards([acme], boards, {})
+    assert pairs[0][1]["ats"] == "workday"

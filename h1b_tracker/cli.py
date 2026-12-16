@@ -9,8 +9,10 @@ from pathlib import Path
 
 from . import check as chk
 from .discover import load_json, resolve_boards, run_discovery, save_json
-from .extract import build_companies, find_input_files, read_companies, read_file, write_companies
+from .extract import (ROLE_FIELDS, build_companies, find_input_files, read_companies, read_file,
+                      write_companies)
 from .notify import send_all
+from .search import provider_from_env
 
 ROOT = Path.cwd()
 DATA, CONFIG, REPORTS = ROOT / "data", ROOT / "config", ROOT / "reports"
@@ -39,19 +41,31 @@ def cmd_extract(a):
         frames.append(df)
     if not frames:
         sys.exit("None of the files had an EMPLOYER_NAME column.")
-    companies = build_companies(frames, statuses=_csv(a.status), visa_classes=_csv(a.visa),
-                                soc_prefixes=_csv(a.soc), states=_csv(a.states), min_lcas=a.min_lcas)
+    companies, roles = build_companies(
+        frames, statuses=_csv(a.status), visa_classes=_csv(a.visa), soc_prefixes=_csv(a.soc),
+        states=_csv(a.states), min_lcas=a.min_lcas, with_roles=True)
     write_companies(companies, Path(a.out))
-    log.info("Wrote %d companies to %s", len(companies), a.out)
+    roles_path = Path(a.out).with_name("company_roles.csv")
+    write_companies(roles, roles_path, ROLE_FIELDS)
+    log.info("Wrote %d companies to %s and %d roles to %s", len(companies), a.out, len(roles), roles_path)
     for c in companies[:15]:
-        log.info("  %5s  %s", c["lca_count"], c["employer_name"])
+        log.info("  %5s LCAs  median $%-7s  %-16s %s", c["lca_count"], c["median_salary"],
+                 c["wage_levels"], c["employer_name"])
 
 
 def cmd_discover(a):
     companies = read_companies(COMPANIES)
     if a.top:
         companies = companies[:a.top]
-    run_discovery(companies, BOARDS, limit=a.limit, recheck_days=a.recheck_days, workers=a.workers)
+    run_discovery(companies, BOARDS, limit=a.limit, recheck_days=a.recheck_days, workers=a.workers,
+                  **_search_args(a))
+
+
+def _search_args(a) -> dict:
+    provider = provider_from_env()
+    if a.search_limit and not provider:
+        log.info("Google search step skipped: set SERPER_API_KEY (or GOOGLE_CSE_KEY + GOOGLE_CSE_ID)")
+    return {"search_limit": a.search_limit, "search_provider": provider}
 
 
 def cmd_check(a):
@@ -82,7 +96,7 @@ def cmd_daily(a):
     """Discover a small batch of not-yet-probed companies, then run the check."""
     if a.discover_batch and COMPANIES.exists():
         companies = read_companies(COMPANIES)
-        run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers)
+        run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
     cmd_check(a)
 
 
@@ -107,6 +121,8 @@ def main(argv=None):
     d.add_argument("--limit", type=int, help="Probe at most N companies this run")
     d.add_argument("--recheck-days", type=int, default=30)
     d.add_argument("--workers", type=int, default=16)
+    d.add_argument("--search-limit", type=int, default=100,
+                   help="Max Google searches this run for companies with no board found (needs an API key)")
     d.set_defaults(func=cmd_discover)
 
     for name, func, helptext in (("check", cmd_check, "Fetch jobs and report new postings"),
@@ -116,8 +132,10 @@ def main(argv=None):
         c.add_argument("--workers", type=int, default=16)
         c.add_argument("--no-notify", action="store_true")
         if name == "daily":
-            c.add_argument("--discover-batch", type=int, default=300,
+            c.add_argument("--discover-batch", type=int, default=1000,
                            help="How many un-probed companies to discover per run")
+            c.add_argument("--search-limit", type=int, default=80,
+                           help="Max Google searches per run (80/day stays inside free tiers)")
         c.set_defaults(func=func)
 
     a = p.parse_args(argv)

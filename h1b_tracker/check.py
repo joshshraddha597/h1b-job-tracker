@@ -27,21 +27,38 @@ US_STATES = {
     "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
 }
 # State codes must be upper-case to count ("IN", "OR", "ME" are also English words).
-_US_CODES = re.compile(r"\b(" + "|".join(US_STATES) + r"|US|USA|U\.S\.A?\.?)\b")
+_US_CODES = re.compile(r"\b(" + "|".join(US_STATES) + r"|US|USA|SF|SEA|NYC|U\.S\.A?\.?)\b")
+_US_CITIES = (  # regex fragments
+    "San Francisco|Chicago|Seattle|Boston|Austin|NYC|Los Angeles|San Jose|Atlanta|Denver|Dallas|"
+    "Houston|Miami|Pittsburgh|Philadelphia|Portland|San Diego|Palo Alto|Mountain View|Sunnyvale|"
+    "Menlo Park|Redmond|Bellevue|Phoenix|Salt Lake City|Raleigh|Detroit|Minneapolis|Nashville|"
+    r"Columbus|Charlotte|St\.? Louis|Kansas City|Irvine|Santa Clara|Cupertino|Oakland|Brooklyn|"
+    r"Jersey City|Washington,? D\.?C\.?|Bay Area|Silicon Valley|South San Francisco|Boulder|"
+    "Durham|Ann Arbor|Baltimore|Cleveland|Cincinnati|Indianapolis|Orlando|Tampa|Plano|Irving"
+)
 _US_WORDS = re.compile(r"\b(" + "|".join(map(re.escape, US_STATES.values()))
-                       + r"|United States|America|Bay Area|NYC|Silicon Valley)\b", re.I)
-_NON_US = re.compile(r"\b(Canada|India|UK|United Kingdom|Mexico|Brazil|Germany|Ireland|Poland|"
-                     r"Netherlands|Spain|France|Singapore|Australia|Japan|Philippines|Argentina|"
-                     r"Colombia|Israel|China|Portugal|Romania|Ukraine|EMEA|APAC|LATAM|Europe)\b", re.I)
+                       + r"|United States|America|" + _US_CITIES + r")\b", re.I)
+_NON_US = re.compile(
+    r"\b(Canada|India|UK|United Kingdom|England|Scotland|Mexico|Brazil|Germany|Ireland|Poland|"
+    r"Netherlands|Spain|France|Singapore|Australia|Japan|Korea|Philippines|Argentina|Colombia|"
+    r"Israel|China|Hong Kong|Taiwan|Portugal|Romania|Ukraine|Serbia|Sweden|Denmark|Norway|Finland|"
+    r"Switzerland|Italy|Austria|Belgium|Czech|Estonia|New Zealand|Chile|Peru|Costa Rica|Vietnam|"
+    r"Indonesia|Malaysia|Thailand|UAE|United Arab Emirates|Dubai|Abu Dhabi|Saudi|Qatar|Luxembourg|Lithuania|Latvia|Hungary|Greece|Bulgaria|Croatia|Slovakia|Pakistan|Bangladesh|Sri Lanka|Egypt|Nigeria|Kenya|South Africa|Turkey|"
+    r"EMEA|APAC|LATAM|Europe|"
+    r"London|Dublin|Bengaluru|Bangalore|Hyderabad|Pune|Chennai|Mumbai|Gurgaon|Gurugram|Noida|"
+    r"Delhi|Tokyo|Toronto|Vancouver|Montreal|Ottawa|Waterloo|Paris|Amsterdam|Berlin|Munich|"
+    r"Sydney|Melbourne|Seoul|Tel Aviv|Zurich|Zürich|Stockholm|Barcelona|Madrid|Milan|Lisbon|"
+    r"Sao Paulo|São Paulo|Belgrade|Warsaw|Krakow|Kraków|Copenhagen|Aarhus|Auckland|Shanghai|"
+    r"Beijing|Shenzhen|Manila|Brussels|Bucharest|Vilnius|Riga|Budapest|Prague|Vienna|Oslo|Helsinki|Athens|Cluj|CDMX|Guadalajara|Monterrey|Calgary|Edinburgh|Manchester|Mexico City|Bogota|Bogotá|Buenos Aires)\b", re.I)
 
 
 def is_us_location(loc: str) -> bool:
-    if not loc:
-        return True  # unknown: keep rather than miss a job
-    if _US_CODES.search(loc) or _US_WORDS.search(loc):
+    """US/Remote/unknown -> True; clearly non-US -> False. Errs on the side of keeping a job."""
+    if not loc or not loc.strip():
         return True
-    # Plain "Remote" with no other country named.
-    return bool(re.search(r"\bremote\b", loc, re.I)) and not _NON_US.search(loc)
+    if _US_CODES.search(loc) or _US_WORDS.search(loc):
+        return True   # also covers mixed "New York; London"
+    return not _NON_US.search(loc)
 
 
 def _matches(text: str, needles: list[str]) -> bool:
@@ -97,6 +114,8 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
                 new_jobs.append({**job.to_dict(), "company": company["employer_name"],
                                  "company_key": company["company_key"], "ats": board["ats"],
                                  "lca_count": company.get("lca_count", ""),
+                                 "median_salary": company.get("median_salary", ""),
+                                 "wage_levels": company.get("wage_levels", ""),
                                  "h1b_titles": company.get("top_job_titles", "")})
         # Keep recently-closed ids for a while so a briefly-hidden posting isn't "new" again.
         for jid, first in known.items():
@@ -108,7 +127,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
 
 
 CSV_FIELDS = ["date", "company", "title", "location", "url", "posted", "department", "ats",
-              "lca_count", "h1b_titles", "company_key", "id"]
+              "lca_count", "median_salary", "wage_levels", "h1b_titles", "company_key", "id"]
 
 
 def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, today: str):
@@ -136,6 +155,15 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
             current = j["company"]
             lca = f" — {j['lca_count']} H-1B LCAs" if j["lca_count"] else ""
             lines += ["", f"## {current}{lca}", ""]
+            facts = []
+            if j.get("median_salary"):
+                facts.append(f"median H-1B salary ${int(j['median_salary']):,}")
+            if j.get("wage_levels"):
+                facts.append(f"wage levels {j['wage_levels']}")
+            if j.get("h1b_titles"):
+                facts.append(f"sponsored roles: {j['h1b_titles']}")
+            if facts:
+                lines += ["_" + " · ".join(facts) + "_", ""]
         loc = f" · {j['location']}" if j["location"] else ""
         lines.append(f"- [{j['title']}]({j['url']}){loc}")
     if not new_jobs:
