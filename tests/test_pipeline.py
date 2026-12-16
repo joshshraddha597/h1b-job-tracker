@@ -422,3 +422,16 @@ def test_google_and_apple_parsers(monkeypatch):
     assert g[0].url.endswith("/123-software-engineer-iii")
     a = ats.CLIENTS["apple"].fetch(Sess(), {"ats": "apple"})
     assert (a[0].id, a[0].url) == ("200-1", "https://jobs.apple.com/en-us/details/200/ml-engineer")
+
+
+def test_get_json_retries_429(monkeypatch):
+    monkeypatch.setattr("time.sleep", lambda s: None)
+
+    class S:
+        n = 0
+
+        def get(self, url, timeout=None, **kw):
+            S.n += 1
+            return FakeResp(429 if S.n == 1 else 200, {"ok": 1}) if S.n > 1 else type(
+                "R", (), {"status_code": 429, "headers": {"Retry-After": "1"}})()
+    assert ats._get_json(S(), "https://example.com/x") == {"ok": 1} and S.n == 2

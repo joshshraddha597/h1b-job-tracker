@@ -39,8 +39,44 @@ def make_session() -> requests.Session:
     return s
 
 
+class _HostThrottle:
+    """At most one request per `interval` seconds to each host, across all threads."""
+
+    def __init__(self, interval: float = 0.25):
+        import threading
+        self.interval, self.lock, self.next_at = interval, threading.Lock(), {}
+
+    def wait(self, url: str) -> None:
+        import time
+        host = urlparse(url).hostname or ""
+        with self.lock:
+            now = time.monotonic()
+            at = max(now, self.next_at.get(host, 0.0))
+            self.next_at[host] = at + self.interval
+        if at > now:
+            time.sleep(at - now)
+
+
+THROTTLE = _HostThrottle()
+
+
+def _request(session, method, url, retries=3, **kw):
+    """Throttled request that waits and retries when the site answers 429."""
+    import time
+    for attempt in range(retries):
+        THROTTLE.wait(url)
+        r = getattr(session, method)(url, timeout=TIMEOUT, **kw)
+        if r.status_code != 429 or attempt == retries - 1:
+            return r
+        wait = float(r.headers.get("Retry-After") or 0) or 15 * (attempt + 1)
+        if wait > 120:
+            return r
+        time.sleep(wait)
+    return r
+
+
 def _get_json(session, url, **kw):
-    r = session.get(url, timeout=TIMEOUT, **kw)
+    r = _request(session, "get", url, **kw)
     if r.status_code in (400, 401, 403, 404, 410, 422):
         return None  # no such board (some ATSes answer 401/403 for unknown accounts)
     r.raise_for_status()
@@ -208,10 +244,7 @@ class Workday:
         jobs, offset = [], 0
         while offset < max_jobs:
             body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
-            r = session.post(api, json=body, timeout=TIMEOUT)
-            if r.status_code == 429 and float(r.headers.get("Retry-After") or 30) <= 120:
-                _time.sleep(float(r.headers.get("Retry-After") or 30))
-                r = session.post(api, json=body, timeout=TIMEOUT)
+            r = _request(session, "post", api, json=body)
             r.raise_for_status()
             data = r.json()
             postings = data.get("jobPostings") or []
@@ -240,6 +273,7 @@ def _browser_get(session, url, *, retries=2, pause=1.0, **kw):
     """GET with our own honest User-Agent, a pause between pages, and Retry-After on 429."""
     headers = {"Accept-Language": "en-US,en;q=0.9", **kw.pop("headers", {})}
     for attempt in range(retries):
+        THROTTLE.wait(url)
         r = session.get(url, headers=headers, timeout=TIMEOUT, **kw)
         if r.status_code == 429 and attempt < retries - 1:
             wait = float(r.headers.get("Retry-After") or 30)

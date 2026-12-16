@@ -7,7 +7,7 @@ on:
     inputs:
       discover_batch:
         description: "Companies to probe for job boards this run"
-        default: "1000"
+        default: "500"
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
           GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
-        run: python -m h1b_tracker daily --discover-batch "${{ github.event.inputs.discover_batch || '1000' }}"
+        run: python -m h1b_tracker daily --discover-batch "${{ github.event.inputs.discover_batch || '500' }}"
       - name: Commit state and report
         run: |
           git config user.name "github-actions[bot]"

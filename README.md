@@ -166,7 +166,7 @@ won't flood you with old postings.
 ## 5. Run it daily on GitHub Actions
 
 `.github/workflows/daily.yml` runs `python -m h1b_tracker daily` at 13:17 UTC every day. It
-probes up to 1000 more not-yet-discovered companies, checks all known boards, and commits
+checks all known boards, then probes up to 500 more not-yet-discovered companies, and commits
 the report and state back to the repo. You can also start it from the **Actions** tab
 (workflow_dispatch) with a bigger discovery batch.
 

@@ -104,14 +104,14 @@ def cmd_verify_big(a):
 
 
 def cmd_daily(a):
-    """Re-verify big employers weekly, discover a batch of companies, then run the check."""
+    """Check known boards first (the point of the run), then extend coverage for tomorrow."""
     if needs_verify(BIG_CONFIG, BIG_STATE, date.today()):
         log.info("Verifying big-employer career sites ...")
         verify_big(BIG_CONFIG, BIG_STATE)
+    cmd_check(a)
     if a.discover_batch and COMPANIES.exists():
         companies = read_companies(COMPANIES)
         run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
-    cmd_check(a)
 
 
 def main(argv=None):
@@ -150,7 +150,7 @@ def main(argv=None):
         c.add_argument("--workers", type=int, default=16)
         c.add_argument("--no-notify", action="store_true")
         if name == "daily":
-            c.add_argument("--discover-batch", type=int, default=1000,
+            c.add_argument("--discover-batch", type=int, default=500,
                            help="How many un-probed companies to discover per run")
             c.add_argument("--search-limit", type=int, default=80,
                            help="Max Google searches per run (80/day stays inside free tiers)")
