@@ -204,10 +204,14 @@ class Workday:
     def fetch(self, session, board, max_jobs=2000):
         host, tenant, site = self.parse_url(board["url"])
         api = f"{host}/wday/cxs/{tenant}/{site}/jobs"
+        max_jobs = board.get("max_jobs", max_jobs)
         jobs, offset = [], 0
         while offset < max_jobs:
-            r = session.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""},
-                             timeout=TIMEOUT)
+            body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
+            r = session.post(api, json=body, timeout=TIMEOUT)
+            if r.status_code == 429 and float(r.headers.get("Retry-After") or 30) <= 120:
+                _time.sleep(float(r.headers.get("Retry-After") or 30))
+                r = session.post(api, json=body, timeout=TIMEOUT)
             r.raise_for_status()
             data = r.json()
             postings = data.get("jobPostings") or []
@@ -223,7 +227,197 @@ class Workday:
         return jobs
 
 
-CLIENTS = {c.name: c for c in (Greenhouse(), Lever(), Ashby(), SmartRecruiters(), Workable(), Workday())}
+# --------------------------------------------------------------------------- Big employers
+# These run their own career sites. Their APIs are unofficial and can change without notice;
+# config/big_employers.json lists them and `verify-big` re-tests them weekly.
+# They hold thousands of jobs, so we read only the newest `max_jobs` (sorted newest first),
+# which is plenty to catch postings that appeared since yesterday.
+import json as _json
+import re as _re
+import time as _time
+
+def _browser_get(session, url, *, retries=2, pause=1.0, **kw):
+    """GET with our own honest User-Agent, a pause between pages, and Retry-After on 429."""
+    headers = {"Accept-Language": "en-US,en;q=0.9", **kw.pop("headers", {})}
+    for attempt in range(retries):
+        r = session.get(url, headers=headers, timeout=TIMEOUT, **kw)
+        if r.status_code == 429 and attempt < retries - 1:
+            wait = float(r.headers.get("Retry-After") or 30)
+            if wait > 120:  # the site wants us gone for a while: give up until tomorrow
+                break
+            _time.sleep(wait)
+            continue
+        r.raise_for_status()
+        _time.sleep(pause)  # be polite: these are single big sites
+        return r
+    r.raise_for_status()
+
+
+class Amazon:
+    """amazon.jobs: one board for every Amazon entity (Amazon.com Services, AWS, ...)."""
+    name = "amazon"
+    url = "https://www.amazon.jobs/en/search.json"
+
+    def probe(self, session, slug):
+        return None
+
+    def fetch(self, session, board, max_jobs=None):
+        max_jobs = max_jobs or board.get("max_jobs", 3000)
+        jobs, offset = [], 0
+        while offset < max_jobs:
+            data = _browser_get(session, self.url, pause=0.3, headers={"Accept": "application/json"},
+                                params={"result_limit": 100, "offset": offset, "sort": "recent",
+                                        "country[]": board.get("country", "USA")}).json()
+            page = data.get("jobs") or []
+            for j in page:
+                try:
+                    posted = datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").date().isoformat()
+                except ValueError:
+                    posted = ""
+                jobs.append(Job(id=str(j.get("id_icims") or j["id"]), title=j.get("title", ""),
+                                location=j.get("normalized_location") or j.get("location", ""),
+                                url="https://www.amazon.jobs" + j.get("job_path", ""), posted=posted,
+                                department=j.get("company_name") or j.get("job_category") or ""))
+            offset += 100
+            if len(page) < 100:
+                break
+        return jobs
+
+
+class Apple:
+    name = "apple"
+    url = "https://jobs.apple.com/en-us/search"
+    _DATA = _re.compile(r"window\.__staticRouterHydrationData\s*=\s*JSON\.parse\((\".*?\")\);", _re.S)
+
+    def probe(self, session, slug):
+        return None
+
+    def fetch(self, session, board, max_jobs=None):
+        max_jobs = max_jobs or board.get("max_jobs", 600)
+        jobs, page, seen = [], 1, set()
+        while len(jobs) < max_jobs:
+            html = _browser_get(session, self.url, pause=0.5,
+                                params={"sort": "newest", "location": board.get("location", "united-states-USA"),
+                                        "page": page}).text
+            m = self._DATA.search(html)
+            if not m:
+                raise ValueError("Apple page layout changed: job data not found")
+            search = _json.loads(_json.loads(m.group(1)))["loaderData"]["search"]
+            results = search.get("searchResults") or []
+            for j in results:
+                locs = "; ".join(l.get("name", "") for l in j.get("locations") or [] if l.get("name"))
+                if j["id"] in seen:
+                    continue
+                seen.add(j["id"])
+                jobs.append(Job(id=j["id"], title=j.get("postingTitle", ""), location=locs,
+                                url=f"https://jobs.apple.com/en-us/details/{j.get('positionId')}/{j.get('transformedPostingTitle', '')}",
+                                posted=(j.get("postDateInGMT") or "")[:10],
+                                department=(j.get("team") or {}).get("teamName", "")))
+            page += 1
+            if not results or page > int(search.get("totalRecords") or 0) / 20 + 1:
+                break
+        return jobs
+
+
+class Google:
+    """google.com/about/careers: job data is embedded as a positional array in the page."""
+    name = "google"
+    url = "https://www.google.com/about/careers/applications/jobs/results"
+    _CB = _re.compile(r"AF_initDataCallback\(\{key: 'ds:1'.*?data:(.*?), sideChannel", _re.S)
+
+    def probe(self, session, slug):
+        return None
+
+    def fetch(self, session, board, max_jobs=None):
+        max_jobs = max_jobs or board.get("max_jobs", 600)
+        jobs, page = [], 1
+        while len(jobs) < max_jobs:
+            html = _browser_get(session, self.url, pause=0.5,
+                                params={"sort_by": "date", "location": board.get("location", "United States"),
+                                        "page": page}).text
+            m = self._CB.search(html)
+            if not m:
+                raise ValueError("Google page layout changed: job data not found")
+            data = _json.loads(m.group(1))
+            rows, total = data[0] or [], data[2] or 0
+            for j in rows:
+                title = j[1] or ""
+                locs = "; ".join(l[0] for l in (j[9] or []) if l and l[0])
+                slug = _re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+                ts = (j[12] or [None])[0] if len(j) > 12 else None
+                posted = datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat() if ts else ""
+                jobs.append(Job(id=str(j[0]), title=title, location=locs, posted=posted,
+                                url=f"https://www.google.com/about/careers/applications/jobs/results/{j[0]}-{slug}",
+                                department=j[7] or ""))
+            page += 1
+            if not rows or len(jobs) >= total:
+                break
+        return jobs
+
+
+class Eightfold:
+    """Eightfold 'PCS' career sites, e.g. Microsoft: {"ats": "eightfold", "host": ..., "slug": domain}."""
+    name = "eightfold"
+
+    def probe(self, session, slug):
+        return None
+
+    def fetch(self, session, board, max_jobs=None):
+        max_jobs = max_jobs or board.get("max_jobs", 300)
+        host, domain = board["host"], board["slug"]
+        jobs, start = [], 0
+        while start < max_jobs:
+            data = _browser_get(session, f"https://{host}/api/pcsx/search", pause=2.0,
+                                headers={"Accept": "application/json"},
+                                params={"domain": domain, "query": "", "location": board.get("location", ""),
+                                        "start": start, "sort_by": "timestamp"}).json()
+            positions = ((data.get("data") or {}).get("positions")) or []
+            for j in positions:
+                locs = j.get("standardizedLocations") or j.get("locations") or []
+                ts = j.get("postedTs") or j.get("creationTs")
+                jobs.append(Job(id=str(j.get("displayJobId") or j["id"]), title=j.get("name", ""),
+                                location="; ".join(locs) if isinstance(locs, list) else str(locs),
+                                url=f"https://{host}/careers/job/{j['id']}",
+                                posted=datetime.fromtimestamp(int(ts), tz=timezone.utc).date().isoformat() if ts else "",
+                                department=j.get("department") or ""))
+            start += len(positions)
+            if not positions or start >= int((data.get("data") or {}).get("count") or 0):
+                break
+        return jobs
+
+
+class OracleHCM:
+    """Oracle Recruiting Cloud: {"ats": "oraclehcm", "host": "xxx.fa.us2.oraclecloud.com", "slug": siteNumber}."""
+    name = "oraclehcm"
+
+    def probe(self, session, slug):
+        return None
+
+    def fetch(self, session, board, max_jobs=None):
+        max_jobs = max_jobs or board.get("max_jobs", 2000)
+        host, site = board["host"], board["slug"]
+        jobs, offset = [], 0
+        while offset < max_jobs:
+            data = _browser_get(session, f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions",
+                                pause=0.3, headers={"Accept": "application/json"},
+                                params={"onlyData": "true", "expand": "requisitionList.secondaryLocations",
+                                        "finder": f"findReqs;siteNumber={site},sortBy=POSTING_DATES_DESC,"
+                                                  f"limit=200,offset={offset}"}).json()
+            item = (data.get("items") or [{}])[0]
+            reqs = item.get("requisitionList") or []
+            for j in reqs:
+                jobs.append(Job(id=str(j["Id"]), title=j.get("Title", ""), location=j.get("PrimaryLocation", ""),
+                                url=board.get("job_url", f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{{id}}")
+                                .format(id=j["Id"]),
+                                posted=(j.get("PostedDate") or "")[:10], department=j.get("JobFamily") or ""))
+            offset += 200
+            if len(reqs) < 200 or offset >= int(item.get("TotalJobsCount") or 0):
+                break
+        return jobs
+
+
+CLIENTS = {c.name: c for c in (Greenhouse(), Lever(), Ashby(), SmartRecruiters(), Workable(), Workday(),
+                                Amazon(), Apple(), Google(), Eightfold(), OracleHCM())}
 # Order matters: discovery tries these in turn for each slug guess. Workable is left out:
 # it answers bulk probing with HTTP 429, so Workable boards are found via the search step.
 DISCOVERABLE = ["greenhouse", "lever", "ashby", "smartrecruiters"]
@@ -231,3 +425,7 @@ DISCOVERABLE = ["greenhouse", "lever", "ashby", "smartrecruiters"]
 
 def board_id(board: dict) -> str:
     return f"{board['ats']}:{board.get('slug') or board.get('url')}"
+
+
+def fetch_board(session, board: dict) -> list[Job]:
+    return CLIENTS[board["ats"]].fetch(session, board)

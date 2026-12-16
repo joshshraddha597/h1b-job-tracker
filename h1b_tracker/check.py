@@ -168,6 +168,9 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
         lines.append(f"- [{j['title']}]({j['url']}){loc}")
     if not new_jobs:
         lines.append("No new matching jobs today.")
+    if stats.get("not_covered"):
+        lines += ["", f"_Big H-1B filers not covered (own career sites without a usable feed): "
+                      f"{', '.join(stats['not_covered'])}. See config/big_employers.json._"]
     if errors:
         lines += ["", "<details><summary>Boards that failed</summary>", ""]
         lines += [f"- {c['employer_name']} (`{bid}`): {msg}" for bid, (c, msg) in sorted(errors.items())]

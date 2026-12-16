@@ -352,3 +352,72 @@ def test_unreachable_ats_gives_up_after_max_attempts(tmp_path, monkeypatch):
         assert b["nobody"]["status"] == "error" and b["nobody"]["attempts"] == day
     b = discover.run_discovery(c, path, workers=1, today=date(2026, 12, 3))
     assert b["nobody"]["status"] == "not_found" and b["nobody"]["unreachable_ats"] == ["smartrecruiters"]
+
+
+# ---------------------------------------------------------------- big employers
+from h1b_tracker import big
+
+
+def test_big_employers_verify_and_pairs(tmp_path, monkeypatch):
+    cfg = tmp_path / "big.json"
+    cfg.write_text(json.dumps({"employers": [
+        {"name": "Amazon", "employers": ["Amazon.com Services LLC", "Amazon Web Services, Inc."],
+         "boards": [{"ats": "amazon", "slug": "amazon"}]},
+        {"name": "Acme", "employers": ["Acme Corp"],
+         "boards": [{"ats": "workday", "url": "https://acme.wd1.myworkdayjobs.com/Bad"},
+                    {"ats": "workday", "url": "https://acme.wd5.myworkdayjobs.com/Good"}]},
+        {"name": "Meta", "employers": ["Meta Platforms, Inc"], "boards": []},
+    ]}))
+    state = tmp_path / "state.json"
+
+    def fake_fetch(self, session, board, max_jobs=None):
+        if board["ats"] == "amazon" or board["url"].endswith("Good"):
+            return [Job("1", "SDE", "Seattle, WA", "u")]
+        raise RuntimeError("404")
+    monkeypatch.setattr(ats.Amazon, "fetch", fake_fetch)
+    monkeypatch.setattr(ats.Workday, "fetch", fake_fetch)
+    monkeypatch.setattr(big, "make_session", lambda: None)
+
+    s = big.verify_big(cfg, state, today=date(2026, 12, 16))
+    assert s["Amazon"]["status"] == "ok" and s["Acme"]["board"]["url"].endswith("Good")
+    assert s["Meta"]["status"] == "not_covered"
+    assert big.not_covered(cfg, state) == ["Meta"]
+    assert not big.needs_verify(cfg, state, date(2026, 12, 20))
+    assert big.needs_verify(cfg, state, date(2026, 12, 24))
+
+    companies = [{"company_key": "amazon com services", "employer_name": "Amazon.com Services LLC", "lca_count": "100", "top_job_titles": ""},
+                 {"company_key": "amazon web services", "employer_name": "Amazon Web Services, Inc.", "lca_count": "50", "top_job_titles": ""}]
+    pairs = big.big_pairs(companies, cfg, state)
+    amazon = next(c for c, b in pairs if b["ats"] == "amazon")
+    assert amazon["employer_name"] == "Amazon" and amazon["lca_count"] == "150"
+
+    # A board that worked before is kept through a bad week, marked failing.
+    monkeypatch.setattr(ats.Amazon, "fetch", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("429")))
+    s = big.verify_big(cfg, state, today=date(2026, 12, 30))
+    assert s["Amazon"]["status"] == "failing" and s["Amazon"]["board"]["ats"] == "amazon"
+
+
+def test_google_and_apple_parsers(monkeypatch):
+    google_html = ("<script>AF_initDataCallback({key: 'ds:1', hash: '2', data:"
+                   + json.dumps([[["123", "Software Engineer III", "x", None, None, None, None, "Google", "en-US",
+                                   [["Mountain View, CA, USA"]], None, None, [1797264391, 0]]], None, 1, 20])
+                   + ", sideChannel: {}});</script>")
+    apple_data = {"loaderData": {"search": {"totalRecords": 1, "searchResults": [
+        {"id": "200-1", "positionId": "200", "postingTitle": "ML Engineer", "transformedPostingTitle": "ml-engineer",
+         "postDateInGMT": "2026-12-16T00:00:00Z", "locations": [{"name": "Cupertino"}], "team": {"teamName": "AI"}}]}}}
+    apple_html = "<script>window.__staticRouterHydrationData = JSON.parse(" + json.dumps(json.dumps(apple_data)) + ");</script>"
+
+    class R:
+        def __init__(self, text): self.text, self.status_code, self.headers = text, 200, {}
+        def raise_for_status(self): pass
+
+    class Sess:
+        def get(self, url, **kw):
+            return R(google_html if "google" in url else apple_html)
+
+    monkeypatch.setattr(ats._time, "sleep", lambda s: None)
+    g = ats.CLIENTS["google"].fetch(Sess(), {"ats": "google"})
+    assert (g[0].id, g[0].location, g[0].posted) == ("123", "Mountain View, CA, USA", "2026-12-14")
+    assert g[0].url.endswith("/123-software-engineer-iii")
+    a = ats.CLIENTS["apple"].fetch(Sess(), {"ats": "apple"})
+    assert (a[0].id, a[0].url) == ("200-1", "https://jobs.apple.com/en-us/details/200/ml-engineer")

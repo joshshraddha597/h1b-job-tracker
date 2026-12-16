@@ -11,6 +11,7 @@ from . import check as chk
 from .discover import load_json, resolve_boards, run_discovery, save_json
 from .extract import (ROLE_FIELDS, build_companies, find_input_files, read_companies, read_file,
                       write_companies)
+from .big import big_pairs, needs_verify, not_covered, verify_big
 from .notify import send_all
 from .search import provider_from_env
 
@@ -19,6 +20,8 @@ DATA, CONFIG, REPORTS = ROOT / "data", ROOT / "config", ROOT / "reports"
 COMPANIES = DATA / "companies.csv"
 BOARDS = DATA / "boards.json"
 SEEN = DATA / "seen_jobs.json"
+BIG_CONFIG = CONFIG / "big_employers.json"
+BIG_STATE = DATA / "big_boards.json"
 log = logging.getLogger("h1b_tracker")
 
 
@@ -74,6 +77,9 @@ def cmd_check(a):
     settings = load_json(CONFIG / "settings.json", {})
     pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
                            min_confidence=settings.get("min_confidence", "medium"))
+    from .ats import board_id
+    have = {board_id(b) for _, b in pairs}
+    pairs += [(c, b) for c, b in big_pairs(companies, BIG_CONFIG, BIG_STATE) if board_id(b) not in have]
     if not pairs:
         sys.exit("No job boards to check. Run `discover` first or add entries to config/overrides.json.")
     log.info("Checking %d job boards ...", len(pairs))
@@ -84,7 +90,8 @@ def cmd_check(a):
     filters = settings.get("filters", {})
     new_jobs = [j for j in new_all if chk.job_passes(j, filters)]
     stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline,
-             "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all)}
+             "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all),
+             "not_covered": not_covered(BIG_CONFIG, BIG_STATE)}
     report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
     save_json(SEEN, seen)
     log.info("%d new jobs (%d match filters). Report: reports/%s.md", len(new_all), len(new_jobs), today)
@@ -92,8 +99,15 @@ def cmd_check(a):
         send_all(new_jobs, report, today)
 
 
+def cmd_verify_big(a):
+    verify_big(BIG_CONFIG, BIG_STATE, force=a.force)
+
+
 def cmd_daily(a):
-    """Discover a small batch of not-yet-probed companies, then run the check."""
+    """Re-verify big employers weekly, discover a batch of companies, then run the check."""
+    if needs_verify(BIG_CONFIG, BIG_STATE, date.today()):
+        log.info("Verifying big-employer career sites ...")
+        verify_big(BIG_CONFIG, BIG_STATE)
     if a.discover_batch and COMPANIES.exists():
         companies = read_companies(COMPANIES)
         run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
@@ -124,6 +138,10 @@ def main(argv=None):
     d.add_argument("--search-limit", type=int, default=100,
                    help="Max Google searches this run for companies with no board found (needs an API key)")
     d.set_defaults(func=cmd_discover)
+
+    v = sub.add_parser("verify-big", help="Test the big employers' career sites (config/big_employers.json)")
+    v.add_argument("--force", action="store_true", help="Re-test even if verified in the last 7 days")
+    v.set_defaults(func=cmd_verify_big)
 
     for name, func, helptext in (("check", cmd_check, "Fetch jobs and report new postings"),
                                  ("daily", cmd_daily, "discover (small batch) + check; used by CI")):

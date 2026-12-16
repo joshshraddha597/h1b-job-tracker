@@ -107,6 +107,25 @@ CAPTCHAs within a few queries, always from cloud and CI machines, and it is agai
 }
 ```
 
+### Big H-1B filers with their own career sites
+
+`config/big_employers.json` lists the biggest filers and how to read their career sites:
+
+| Platform | Companies |
+|---|---|
+| Custom fetchers | **Amazon** (all Amazon entities), **Google**, **Apple** |
+| Eightfold | **Microsoft**, **Qualcomm** |
+| Oracle Recruiting Cloud | **Oracle** |
+| Workday | NVIDIA, Walmart, Fidelity, Salesforce, Intel, Adobe, Capital One, Citi, PayPal, HPE, GM, CVS, Accenture, PwC, Morgan Stanley, Cisco, Intuit, Cummins |
+
+- Once a week, `verify-big` tests each candidate site and keeps the first one that returns jobs (in `data/big_boards.json`).
+- A site that worked before stays in use, but is marked `failing` if its check fails, instead of quietly going silent.
+- These sites hold thousands of jobs, so each day only the newest postings are read (`max_jobs`). That's enough to catch anything posted since yesterday.
+
+Not covered: Meta, Cognizant, EY, Infosys, TCS, Deloitte, Tesla, Goldman Sachs, IBM, Wipro, HCL, Capgemini, Uber and JPMorgan. Their career sites have no feed this tool can read without disguising itself as a browser, which it doesn't do. Every report lists them so the gap stays visible.
+
+The custom fetchers use the same public endpoints each career site's own pages call, at low volume. They identify themselves honestly (`h1b-job-tracker` user agent) and back off when a site answers 429. These endpoints are unofficial and can change. When one does, verification marks it failing, and the fetcher in `h1b_tracker/ats.py` needs an update.
+
 ### Coverage, honestly
 
 From the FY2026 data, name-guessing alone found boards for 209 of the top 3,000 sponsors,
@@ -168,6 +187,7 @@ You can also skip the notifications and **Watch** the repo, or read `reports/lat
 |---|---|
 | `extract [files…]` | Excel/CSV → `data/companies.csv` |
 | `discover [--top N] [--limit N] [--search-limit N]` | Find boards → `data/boards.json` |
+| `verify-big [--force]` | Test the big employers' career sites |
 | `check [--no-notify]` | Fetch jobs, diff, write the report, notify |
 | `daily [--discover-batch N]` | `discover` a batch, then `check` (used by CI) |
 

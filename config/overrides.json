@@ -1,8 +1,20 @@
 {
   "_help": "Keys are employer names (any spelling; they are normalised). Value = list of boards, or null to stop checking a company. Workday URLs are the public careers page URL.",
   "_examples": {
-    "Example Corp, Inc.": [{"ats": "greenhouse", "slug": "examplecorp"}],
-    "Some Bank N.A.": [{"ats": "workday", "url": "https://somebank.wd1.myworkdayjobs.com/en-US/External"}],
+    "Example Corp, Inc.": [
+      {
+        "ats": "greenhouse",
+        "slug": "examplecorp"
+      }
+    ],
+    "Some Bank N.A.": [
+      {
+        "ats": "workday",
+        "url": "https://somebank.wd1.myworkdayjobs.com/en-US/External"
+      }
+    ],
     "Wrong Match LLC": null
-  }
+  },
+  "Genesis Corp": null,
+  "Insight Global, LLC": null
 }
