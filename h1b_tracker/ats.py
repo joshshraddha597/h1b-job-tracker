@@ -224,8 +224,9 @@ class Workday:
 
 
 CLIENTS = {c.name: c for c in (Greenhouse(), Lever(), Ashby(), SmartRecruiters(), Workable(), Workday())}
-# Order matters: discovery tries these in turn for each slug guess.
-DISCOVERABLE = ["greenhouse", "lever", "ashby", "smartrecruiters", "workable"]
+# Order matters: discovery tries these in turn for each slug guess. Workable is left out:
+# it answers bulk probing with HTTP 429, so Workable boards are found via the search step.
+DISCOVERABLE = ["greenhouse", "lever", "ashby", "smartrecruiters"]
 
 
 def board_id(board: dict) -> str:

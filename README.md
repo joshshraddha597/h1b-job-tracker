@@ -67,7 +67,7 @@ python -m h1b_tracker discover --top 2000      # top 2000 sponsors by LCA count
 
 For each company, `discover` guesses board slugs from the name (`Scale AI, Inc.` →
 `scaleai`, `scale-ai`, `scale`) and probes these public APIs, which need no keys:
-**Greenhouse, Lever, Ashby, SmartRecruiters, Workable**. Results go to `data/boards.json`,
+**Greenhouse, Lever, Ashby, SmartRecruiters**. Workable rate-limits bulk lookups, so Workable boards are found only through the Google search step. Results go to `data/boards.json`,
 each with a `confidence`:
 
 - `high`: the slug matches the full name and the board's own name agrees.
@@ -110,7 +110,7 @@ CAPTCHAs within a few queries, always from cloud and CI machines, and it is agai
 ### Coverage, honestly
 
 From the FY2026 data, name-guessing alone found boards for 209 of the top 3,000 sponsors,
-with about 24,000 open jobs between them. That was with only Greenhouse, Lever and Ashby reachable; the full run also tries SmartRecruiters and Workable.
+with about 24,000 open jobs between them. That was with only Greenhouse, Lever and Ashby reachable; the full run also tries SmartRecruiters.
 Startups and mid-size tech companies are mostly on Greenhouse, Lever or Ashby, and discovery finds them well.
 The biggest H-1B filers (Amazon, Google, Microsoft, Meta, Apple, and the IT consultancies like
 Infosys, TCS and Cognizant) run their own career sites. Those aren't covered automatically. Workday

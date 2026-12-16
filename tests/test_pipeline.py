@@ -340,7 +340,7 @@ def test_search_finds_workday_and_records_careers_page(tmp_path):
 def test_unreachable_ats_gives_up_after_max_attempts(tmp_path, monkeypatch):
     class Down(FakeSession):
         def get(self, url, params=None, timeout=None):
-            if "workable" in url:
+            if "smartrecruiters" in url:
                 raise ConnectionError("blocked")
             return super().get(url, params, timeout)
 
@@ -351,4 +351,4 @@ def test_unreachable_ats_gives_up_after_max_attempts(tmp_path, monkeypatch):
         b = discover.run_discovery(c, path, workers=1, today=date(2026, 12, day))
         assert b["nobody"]["status"] == "error" and b["nobody"]["attempts"] == day
     b = discover.run_discovery(c, path, workers=1, today=date(2026, 12, 3))
-    assert b["nobody"]["status"] == "not_found" and b["nobody"]["unreachable_ats"] == ["workable"]
+    assert b["nobody"]["status"] == "not_found" and b["nobody"]["unreachable_ats"] == ["smartrecruiters"]
