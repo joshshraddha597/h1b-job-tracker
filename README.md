@@ -163,6 +163,16 @@ python -m h1b_tracker check
 The filters only decide what gets reported. Every job is still recorded, so widening a filter later
 won't flood you with old postings.
 
+### Personal role filter (`config/profile.json`)
+
+When the profile is enabled, the daily report and alerts only show jobs that pass both checks:
+
+1. **The title fits.** It matches `title_include`: software, backend, full-stack, data, integration and ML/GenAI engineering titles. It also avoids `title_exclude`: interns and new grads, principal and director roles, managers, security-clearance roles, and hardware/firmware.
+2. **The company sponsored roles like it.** It filed at least `min_relevant_lcas` H-1B LCAs for similar roles: a matching SOC occupation (Software Developers, Data Scientists, and so on) plus a matching job title, taken from `data/company_roles.csv`. About 15,000 FY2026 employers qualify.
+
+Each company in the report shows how many similar roles it sponsored, with their median salary and wage levels. Discovery also probes these companies first.
+Set `"enabled": false` to fall back to the plain filters in `settings.json`.
+
 ## 5. Run it daily on GitHub Actions
 
 `.github/workflows/daily.yml` runs `python -m h1b_tracker daily` at 13:17 UTC every day. It

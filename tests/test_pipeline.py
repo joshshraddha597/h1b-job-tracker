@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 from datetime import date
 
@@ -435,3 +436,30 @@ def test_get_json_retries_429(monkeypatch):
             return FakeResp(429 if S.n == 1 else 200, {"ok": 1}) if S.n > 1 else type(
                 "R", (), {"status_code": 429, "headers": {"Retry-After": "1"}})()
     assert ats._get_json(S(), "https://example.com/x") == {"ok": 1} and S.n == 2
+
+
+# ---------------------------------------------------------------- profile
+from h1b_tracker.profile import Profile, relevant_sponsors
+
+
+def test_profile_titles_and_sponsors(tmp_path):
+    prof = Profile.load(Path(__file__).resolve().parents[1] / "config" / "profile.json")
+    yes = ["Senior Software Engineer, Backend", "Full Stack Engineer", "Software Development Engineer II",
+           "Machine Learning Engineer - LLM", "Data Engineer III", "Senior Python Developer", "Applied AI Engineer",
+           "Senior Software Engineer - Access Management", "Sr Software Dev Engineer, AWS Fintech"]
+    no = ["Software Engineering Intern", "Principal Software Engineer", "Engineering Manager, Backend",
+          "Account Executive", "Firmware Engineer", "Software Engineer (TS/SCI Clearance)", "Registered Nurse",
+          "New Grad Software Engineer"]
+    assert all(prof.title_fits(t) for t in yes), [t for t in yes if not prof.title_fits(t)]
+    assert not any(prof.title_fits(t) for t in no), [t for t in no if prof.title_fits(t)]
+
+    roles = tmp_path / "roles.csv"
+    roles.write_text(
+        "company_key,employer_name,job_title,soc_title,lca_count,median_salary,min_salary,max_salary,"
+        "common_wage_level,wage_levels,top_worksites,last_decision_date\n"
+        "acme,Acme,Software Engineer,Software Developers,3,150000,,,II,II:3,,\n"
+        "acme,Acme,Data Engineer,Data Scientists,1,130000,,,II,II:1,,\n"
+        "clinic,Clinic,Physician,Family Medicine Physicians,9,250000,,,IV,IV:9,,\n")
+    rel = relevant_sponsors(roles, prof)
+    assert set(rel) == {"acme"} and rel["acme"]["relevant_lcas"] == 4
+    assert rel["acme"]["relevant_levels"] == "II:4"

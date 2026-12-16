@@ -13,6 +13,7 @@ from .extract import (ROLE_FIELDS, build_companies, find_input_files, read_compa
                       write_companies)
 from .big import big_pairs, needs_verify, not_covered, verify_big
 from .notify import send_all
+from .profile import Profile, relevant_sponsors
 from .search import provider_from_env
 
 ROOT = Path.cwd()
@@ -56,8 +57,18 @@ def cmd_extract(a):
                  c["wage_levels"], c["employer_name"])
 
 
-def cmd_discover(a):
+def _companies_by_relevance() -> list[dict]:
+    """Companies that sponsored roles like the profile's first (most similar LCAs first)."""
     companies = read_companies(COMPANIES)
+    profile = Profile.load(CONFIG / "profile.json")
+    if not profile.enabled:
+        return companies
+    rel = relevant_sponsors(DATA / "company_roles.csv", profile)
+    return sorted(companies, key=lambda c: -(rel.get(c["company_key"]) or {}).get("relevant_lcas", 0))
+
+
+def cmd_discover(a):
+    companies = _companies_by_relevance()
     if a.top:
         companies = companies[:a.top]
     run_discovery(companies, BOARDS, limit=a.limit, recheck_days=a.recheck_days, workers=a.workers,
@@ -88,7 +99,11 @@ def cmd_check(a):
     baseline = sum(1 for bid in results if bid not in seen)
     new_all, seen = chk.diff_jobs(results, seen, today, prune_days=settings.get("prune_days", 60))
     filters = settings.get("filters", {})
-    new_jobs = [j for j in new_all if chk.job_passes(j, filters)]
+    profile = Profile.load(CONFIG / "profile.json")
+    if profile.enabled:
+        new_jobs = _profile_filter(new_all, pairs, profile, filters)
+    else:
+        new_jobs = [j for j in new_all if chk.job_passes(j, filters)]
     stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline,
              "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all),
              "not_covered": not_covered(BIG_CONFIG, BIG_STATE)}
@@ -97,6 +112,26 @@ def cmd_check(a):
     log.info("%d new jobs (%d match filters). Report: reports/%s.md", len(new_all), len(new_jobs), today)
     if not a.no_notify:
         send_all(new_jobs, report, today)
+
+
+def _profile_filter(new_all, pairs, profile, filters):
+    """Keep jobs whose title fits the profile, at companies that sponsored similar roles."""
+    rel = relevant_sponsors(DATA / "company_roles.csv", profile)
+    members = {c["company_key"]: c.get("member_keys") or [c["company_key"]] for c, _ in pairs}
+    loc_only = {k: v for k, v in filters.items() if not k.startswith("title_")}
+    kept = []
+    for j in new_all:
+        if not profile.title_fits(j["title"]) or not chk.job_passes(j, loc_only):
+            continue
+        stats = [rel[k] for k in members.get(j["company_key"], [j["company_key"]]) if k in rel]
+        if profile.require_sponsor and not stats:
+            continue
+        if stats:
+            best = max(stats, key=lambda s: s["relevant_lcas"])
+            j.update(best, relevant_lcas=sum(s["relevant_lcas"] for s in stats))
+        kept.append(j)
+    kept.sort(key=lambda j: (-int(j.get("relevant_lcas") or 0), j["company"], j["title"]))
+    return kept
 
 
 def cmd_verify_big(a):
@@ -110,7 +145,7 @@ def cmd_daily(a):
         verify_big(BIG_CONFIG, BIG_STATE)
     cmd_check(a)
     if a.discover_batch and COMPANIES.exists():
-        companies = read_companies(COMPANIES)
+        companies = _companies_by_relevance()
         run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
 
 

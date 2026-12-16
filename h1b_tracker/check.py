@@ -127,6 +127,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
 
 
 CSV_FIELDS = ["date", "company", "title", "location", "url", "posted", "department", "ats",
+              "relevant_lcas", "relevant_median_salary", "relevant_levels", "relevant_titles",
               "lca_count", "median_salary", "wage_levels", "h1b_titles", "company_key", "id"]
 
 
@@ -153,14 +154,20 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
     for j in new_jobs:
         if j["company"] != current:
             current = j["company"]
-            lca = f" — {j['lca_count']} H-1B LCAs" if j["lca_count"] else ""
+            lca = f" — {j['lca_count']} H-1B LCAs" if j.get("lca_count") else ""
             lines += ["", f"## {current}{lca}", ""]
             facts = []
-            if j.get("median_salary"):
+            if j.get("relevant_lcas"):
+                facts.append(f"sponsored **{j['relevant_lcas']} roles like yours**"
+                             + (f" (median ${int(j['relevant_median_salary']):,}" if j.get("relevant_median_salary") else "")
+                             + (f", levels {j['relevant_levels']})" if j.get("relevant_levels") else ")" if j.get("relevant_median_salary") else ""))
+                if j.get("relevant_titles"):
+                    facts.append(f"e.g. {j['relevant_titles']}")
+            elif j.get("median_salary"):
                 facts.append(f"median H-1B salary ${int(j['median_salary']):,}")
-            if j.get("wage_levels"):
+            if j.get("wage_levels") and not j.get("relevant_lcas"):
                 facts.append(f"wage levels {j['wage_levels']}")
-            if j.get("h1b_titles"):
+            if j.get("h1b_titles") and not j.get("relevant_lcas"):
                 facts.append(f"sponsored roles: {j['h1b_titles']}")
             if facts:
                 lines += ["_" + " · ".join(facts) + "_", ""]

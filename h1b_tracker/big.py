@@ -87,6 +87,7 @@ def big_pairs(companies: list[dict], config_path: Path, state_path: Path) -> lis
         company = dict(matched[0]) if matched else {"company_key": normalize(emp["name"]), "lca_count": "",
                                                     "top_job_titles": ""}
         company["employer_name"] = emp["name"]
+        company["member_keys"] = [c["company_key"] for c in matched]
         if len(matched) > 1:  # e.g. all Amazon entities: report their combined LCA count
             company["lca_count"] = str(sum(int(c["lca_count"] or 0) for c in matched))
         pairs.append((company, {**board, "confidence": "manual"}))
