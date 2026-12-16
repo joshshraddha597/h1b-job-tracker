@@ -1,0 +1,311 @@
+{
+ "Accenture": {
+  "board": {
+   "ats": "workday",
+   "max_jobs": 1000,
+   "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Workday Financials Project Manager",
+  "status": "ok"
+ },
+ "Adobe": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://adobe.wd5.myworkdayjobs.com/external_experienced": "HTTPError: 429 Client Error: Too Many Requests for url: https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs"
+  },
+  "status": "unverified"
+ },
+ "Amazon": {
+  "board": {
+   "ats": "amazon",
+   "max_jobs": 3000,
+   "slug": "amazon"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Transportation Area Manager",
+  "status": "ok"
+ },
+ "Apple": {
+  "board": {
+   "ats": "apple",
+   "max_jobs": 600,
+   "slug": "apple"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "US - Specialist",
+  "status": "ok"
+ },
+ "CVS Health": {
+  "board": {
+   "ats": "workday",
+   "max_jobs": 1000,
+   "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Principal Application Security Engineer – AI & Agentic Systems",
+  "status": "ok"
+ },
+ "Capgemini": {
+  "board": null,
+  "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Capital One": {
+  "board": {
+   "ats": "workday",
+   "max_jobs": 1000,
+   "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Data Engineer 4 (Manager, IC)",
+  "status": "ok"
+ },
+ "Cisco": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://cisco.wd5.myworkdayjobs.com/Cisco_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs"
+  },
+  "status": "unverified"
+ },
+ "Citi": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://citi.wd5.myworkdayjobs.com/2": "HTTPError: 429 Client Error: Too Many Requests for url: https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs"
+  },
+  "status": "unverified"
+ },
+ "Cognizant": {
+  "board": null,
+  "careers_url": "https://careers.cognizant.com/global-en/jobs/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Cummins": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
+  },
+  "status": "unverified"
+ },
+ "Deloitte": {
+  "board": null,
+  "careers_url": "https://apply.deloitte.com/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Ernst & Young": {
+  "board": null,
+  "careers_url": "https://careers.ey.com/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Fidelity": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://fmr.wd1.myworkdayjobs.com/FidelityCareers": "HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs"
+  },
+  "status": "unverified"
+ },
+ "General Motors": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://generalmotors.wd5.myworkdayjobs.com/Careers_GM": "HTTPError: 429 Client Error: Too Many Requests for url: https://generalmotors.wd5.myworkdayjobs.com/wday/cxs/generalmotors/Careers_GM/jobs"
+  },
+  "status": "unverified"
+ },
+ "Goldman Sachs": {
+  "board": null,
+  "careers_url": "https://higher.gs.com/results",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Google": {
+  "board": {
+   "ats": "google",
+   "max_jobs": 600,
+   "slug": "google"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Senior Technical Program Manager I, Regional Power Planning, Google Cloud",
+  "status": "ok"
+ },
+ "HCL": {
+  "board": null,
+  "careers_url": "https://careers.hcltech.com/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Hewlett Packard Enterprise": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://hpe.wd5.myworkdayjobs.com/ACJobSite": "HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/ACJobSite/jobs",
+   "workday:https://hpe.wd5.myworkdayjobs.com/Jobsathpe": "HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/Jobsathpe/jobs"
+  },
+  "status": "unverified"
+ },
+ "IBM": {
+  "board": null,
+  "careers_url": "https://www.ibm.com/careers/search",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Infosys": {
+  "board": null,
+  "careers_url": "https://career.infosys.com/joblist",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Intel": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://intel.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"
+  },
+  "status": "unverified"
+ },
+ "Intuit": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 429 Client Error: Too Many Requests for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
+  },
+  "status": "unverified"
+ },
+ "JPMorgan Chase": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "oraclehcm:jpmc.fa.oraclecloud.com/CX_1001": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  },
+  "status": "unverified"
+ },
+ "Meta": {
+  "board": null,
+  "careers_url": "https://www.metacareers.com/jobs",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Microsoft": {
+  "board": {
+   "ats": "eightfold",
+   "host": "apply.careers.microsoft.com",
+   "location": "United States",
+   "max_jobs": 300,
+   "slug": "microsoft.com"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Senior Quantum Systems Operations Engineer",
+  "status": "ok"
+ },
+ "Morgan Stanley": {
+  "board": {
+   "ats": "eightfold",
+   "host": "morganstanley.eightfold.ai",
+   "max_jobs": 300,
+   "slug": "morganstanley.com"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "GFC Transaction Monitoring, Associate/Director, Oversight, Monitoring and Testing",
+  "status": "ok"
+ },
+ "NVIDIA": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite": "HTTPError: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
+  },
+  "status": "unverified"
+ },
+ "Oracle": {
+  "board": {
+   "ats": "oraclehcm",
+   "host": "eeho.fa.us2.oraclecloud.com",
+   "job_url": "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/{id}",
+   "max_jobs": 2000,
+   "slug": "CX_45001"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Integrated Planning & Scheduling – Data Center Development",
+  "status": "ok"
+ },
+ "PayPal": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://paypal.wd1.myworkdayjobs.com/jobs": "HTTPError: 429 Client Error: Too Many Requests for url: https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs"
+  },
+  "status": "unverified"
+ },
+ "PwC": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/Global_Experienced_Careers/jobs",
+   "workday:https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/US_Experienced_Careers/jobs"
+  },
+  "status": "unverified"
+ },
+ "Qualcomm": {
+  "board": {
+   "ats": "eightfold",
+   "host": "careers.qualcomm.com",
+   "location": "United States",
+   "max_jobs": 300,
+   "slug": "qualcomm.com"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Modem Systems Engineer",
+  "status": "ok"
+ },
+ "Salesforce": {
+  "board": {
+   "ats": "workday",
+   "max_jobs": 1000,
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
+  },
+  "checked": "2026-12-16",
+  "sample_job": "Specialist Solution Engineer 7 (NE) AMER",
+  "status": "ok"
+ },
+ "Tata Consultancy Services": {
+  "board": null,
+  "careers_url": "https://ibegin.tcs.com/iBegin/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Tesla": {
+  "board": null,
+  "careers_url": "https://www.tesla.com/careers/search",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Uber": {
+  "board": null,
+  "careers_url": "https://www.uber.com/us/en/careers/list/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ },
+ "Walmart": {
+  "board": null,
+  "checked": "2026-12-16",
+  "errors": {
+   "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 429 Client Error: Too Many Requests for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
+  },
+  "status": "unverified"
+ },
+ "Wipro": {
+  "board": null,
+  "careers_url": "https://careers.wipro.com/",
+  "checked": "2026-12-16",
+  "status": "not_covered"
+ }
+}
