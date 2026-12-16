@@ -378,7 +378,7 @@ def test_big_employers_verify_and_pairs(tmp_path, monkeypatch):
     monkeypatch.setattr(ats.Workday, "fetch", fake_fetch)
     monkeypatch.setattr(big, "make_session", lambda: None)
 
-    s = big.verify_big(cfg, state, today=date(2026, 12, 16))
+    s = big.verify_big(cfg, state, today=date(2026, 12, 16), pause=0)
     assert s["Amazon"]["status"] == "ok" and s["Acme"]["board"]["url"].endswith("Good")
     assert s["Meta"]["status"] == "not_covered"
     assert big.not_covered(cfg, state) == ["Meta"]
@@ -393,8 +393,9 @@ def test_big_employers_verify_and_pairs(tmp_path, monkeypatch):
 
     # A board that worked before is kept through a bad week, marked failing.
     monkeypatch.setattr(ats.Amazon, "fetch", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("429")))
-    s = big.verify_big(cfg, state, today=date(2026, 12, 30))
+    s = big.verify_big(cfg, state, today=date(2026, 12, 30), pause=0)
     assert s["Amazon"]["status"] == "failing" and s["Amazon"]["board"]["ats"] == "amazon"
+    assert big.needs_verify(cfg, state, date(2026, 12, 31))  # failing: retried the next day
 
 
 def test_google_and_apple_parsers(monkeypatch):

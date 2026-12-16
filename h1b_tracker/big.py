@@ -7,6 +7,7 @@ moves its careers site shows up as a failure instead of silently going quiet.
 from __future__ import annotations
 
 import logging
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -18,7 +19,7 @@ log = logging.getLogger(__name__)
 
 
 def verify_big(config_path: Path, state_path: Path, today: date | None = None,
-               max_age_days: int = 7, force: bool = False) -> dict:
+               max_age_days: int = 7, force: bool = False, pause: float = 5.0) -> dict:
     today = today or date.today()
     config = load_json(config_path, {}).get("employers", [])
     state = load_json(state_path, {})
@@ -33,8 +34,12 @@ def verify_big(config_path: Path, state_path: Path, today: date | None = None,
             continue
         if not force and prev.get("checked", "") >= cutoff and prev.get("status") == "ok":
             continue
+        if not force and prev.get("status") in ("failing", "unverified") and prev.get("checked") == today.isoformat():
+            continue  # already retried today
         errors = {}
         for cand in emp["boards"]:
+            if cand["ats"] == "workday":
+                time.sleep(pause)  # Workday rate-limits shared CI IPs: space tenants out
             probe = {**cand, "max_jobs": 20}  # one or two pages is enough to verify
             try:
                 jobs = CLIENTS[cand["ats"]].fetch(session, probe)
@@ -60,7 +65,13 @@ def needs_verify(config_path: Path, state_path: Path, today: date, max_age_days:
     config = load_json(config_path, {}).get("employers", [])
     state = load_json(state_path, {})
     cutoff = (today - timedelta(days=max_age_days)).isoformat()
-    return any((state.get(e["name"]) or {}).get("checked", "") < cutoff for e in config)
+    for e in config:
+        st = state.get(e["name"]) or {}
+        if st.get("checked", "") < cutoff:
+            return True
+        if st.get("status") in ("failing", "unverified") and st.get("checked") != today.isoformat():
+            return True  # sites that haven't worked yet are retried daily, not weekly
+    return False
 
 
 def big_pairs(companies: list[dict], config_path: Path, state_path: Path) -> list[tuple[dict, dict]]:
