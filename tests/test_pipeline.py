@@ -1,0 +1,208 @@
+import json
+from datetime import date
+
+import pandas as pd
+import pytest
+
+from h1b_tracker import ats, check, discover, extract, names
+from h1b_tracker.ats import Job
+
+
+# ---------------------------------------------------------------- names
+def test_normalize_merges_variants():
+    assert names.normalize("Stripe, Inc.") == names.normalize("STRIPE INC") == "stripe"
+    assert names.normalize("Acme Software L.L.C.") == "acme software"
+    assert names.normalize("The Home Depot, Inc.") == "home depot"
+
+
+def test_slug_candidates():
+    c = names.slug_candidates("Scale AI, Inc.")
+    assert c[:2] == ["scaleai", "scale-ai"] and "scale" in c
+    assert names.slug_candidates("Databricks Inc")[0] == "databricks"
+
+
+# ---------------------------------------------------------------- extract
+def _lca_rows():
+    base = dict(CASE_STATUS="Certified", VISA_CLASS="H-1B", DECISION_DATE="2026-03-01",
+                SOC_CODE="15-1252.00", SOC_TITLE="Software Developers", TOTAL_WORKER_POSITIONS="1",
+                TRADE_NAME_DBA=None, EMPLOYER_CITY="SAN FRANCISCO", EMPLOYER_STATE="CA",
+                EMPLOYER_FEIN="12-3456789", NAICS_CODE="541511", RECEIVED_DATE="2026-02-01")
+    return [
+        {**base, "CASE_NUMBER": "I-1", "EMPLOYER_NAME": "Stripe, Inc.", "JOB_TITLE": "Software Engineer"},
+        {**base, "CASE_NUMBER": "I-2", "EMPLOYER_NAME": "STRIPE INC", "JOB_TITLE": "Data Scientist",
+         "SOC_CODE": "15-2051.00", "DECISION_DATE": "2026-05-02"},
+        {**base, "CASE_NUMBER": "I-3", "EMPLOYER_NAME": "Stripe, Inc.", "JOB_TITLE": "x", "CASE_STATUS": "Denied"},
+        {**base, "CASE_NUMBER": "I-4", "EMPLOYER_NAME": "Mate Pty", "JOB_TITLE": "x", "VISA_CLASS": "E-3 Australian"},
+        {**base, "CASE_NUMBER": "I-5", "EMPLOYER_NAME": "Clinic LLC", "JOB_TITLE": "Physician",
+         "SOC_CODE": "29-1215.00", "EMPLOYER_STATE": "TX"},
+        {**base, "CASE_NUMBER": "I-1", "EMPLOYER_NAME": "Stripe, Inc.", "JOB_TITLE": "Software Engineer"},  # dup
+    ]
+
+
+def test_extract_from_xlsx(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    pd.DataFrame(_lca_rows()).to_excel(raw / "LCA_Disclosure_Data_FY2026_Q4.xlsx", index=False)
+    pd.DataFrame([{"CASE_NUMBER": "I-1", "WORKSITE_CITY": "SF"}]).to_excel(
+        raw / "LCA_Worksites_FY2026_Q4.xlsx", index=False)
+
+    frames = [df for f in extract.find_input_files(raw) if (df := extract.read_file(f)) is not None]
+    assert len(frames) == 1  # worksites file skipped
+
+    companies = extract.build_companies(frames)
+    by_key = {c["company_key"]: c for c in companies}
+    assert set(by_key) == {"stripe", "clinic"}  # denied + E-3 rows dropped, dup merged
+    assert by_key["stripe"]["lca_count"] == 2
+    assert by_key["stripe"]["last_decision_date"] == "2026-05-02"
+    assert companies[0]["company_key"] == "stripe"
+
+    only_tech = extract.build_companies(frames, soc_prefixes=("15-",))
+    assert [c["company_key"] for c in only_tech] == ["stripe"]
+
+    out = tmp_path / "companies.csv"
+    extract.write_companies(companies, out)
+    assert extract.read_companies(out)[0]["employer_name"] == "Stripe, Inc."
+
+
+# ---------------------------------------------------------------- fake HTTP
+class FakeResp:
+    def __init__(self, status, payload=None):
+        self.status_code, self._payload = status, payload
+
+    def json(self):
+        return self._payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+
+class FakeSession:
+    def __init__(self, routes):
+        self.routes, self.calls = routes, []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append(url)
+        for prefix, payload in self.routes.items():
+            if url == prefix:
+                return FakeResp(200, payload)
+        return FakeResp(404)
+
+    def post(self, url, json=None, timeout=None):
+        return FakeResp(200, self.routes[url](json))
+
+
+GH = "https://boards-api.greenhouse.io/v1/boards"
+
+
+def test_discovery_finds_greenhouse_and_checks_name(tmp_path, monkeypatch):
+    routes = {
+        f"{GH}/stripe/jobs": {"jobs": [{"id": 1}]},
+        f"{GH}/stripe": {"name": "Stripe"},
+        f"{GH}/apple/jobs": {"jobs": [{"id": 1}]},
+        f"{GH}/apple": {"name": "Apple Hospitality REIT"},
+    }
+    monkeypatch.setattr(discover, "make_session", lambda: FakeSession(routes))
+    companies = [
+        {"company_key": "stripe", "employer_name": "Stripe, Inc.", "trade_name": ""},
+        {"company_key": "apple", "employer_name": "Apple Inc.", "trade_name": ""},
+        {"company_key": "nowhere consulting", "employer_name": "Nowhere Consulting LLC", "trade_name": ""},
+    ]
+    path = tmp_path / "boards.json"
+    boards = discover.run_discovery(companies, path, workers=2, today=date(2026, 12, 16))
+    assert boards["stripe"]["boards"][0] == {"ats": "greenhouse", "slug": "stripe", "board_name": "Stripe",
+                                             "job_count": 1, "confidence": "high"}
+    assert boards["apple"]["boards"][0]["confidence"] == "low"  # board name doesn't match
+    assert boards["nowhere consulting"]["status"] == "not_found"
+
+    pairs = discover.resolve_boards(companies, boards, {"Nowhere Consulting": [{"ats": "lever", "slug": "nw"}]})
+    got = {(c["company_key"], b["slug"]) for c, b in pairs}
+    assert got == {("stripe", "stripe"), ("nowhere consulting", "nw")}  # low-confidence apple excluded
+
+    # Second run skips companies already probed.
+    discover.run_discovery(companies, path, workers=2, today=date(2026, 12, 17))
+
+
+def test_lever_ashby_smartrecruiters_workday_parsing():
+    s = FakeSession({
+        "https://api.lever.co/v0/postings/acme": [
+            {"id": "L1", "text": "SWE", "hostedUrl": "u", "createdAt": 1765843200000,
+             "categories": {"location": "New York, NY", "team": "Eng"}}],
+        "https://api.ashbyhq.com/posting-api/job-board/acme": {"jobs": [
+            {"id": "A1", "title": "ML Eng", "location": "Remote", "jobUrl": "u", "publishedAt": "2026-12-01T00:00Z"},
+            {"id": "A2", "title": "hidden", "isListed": False}]},
+        "https://api.smartrecruiters.com/v1/companies/acme/postings": {"totalFound": 1, "content": [
+            {"id": "S1", "name": "Analyst", "location": {"city": "Austin", "region": "TX", "country": "us"}}]},
+        "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/jobs": lambda body: {
+            "total": 1, "jobPostings": [{"title": "Dev", "externalPath": "/job/x/Dev_R1",
+                                         "locationsText": "Seattle, WA", "bulletFields": ["R1"]}]},
+    })
+    assert ats.CLIENTS["lever"].fetch(s, {"slug": "acme"})[0].posted == "2025-12-16"
+    assert [j.id for j in ats.CLIENTS["ashby"].fetch(s, {"slug": "acme"})] == ["A1"]
+    assert ats.CLIENTS["smartrecruiters"].fetch(s, {"slug": "acme"})[0].location == "Austin, TX, US"
+    wd = ats.CLIENTS["workday"].fetch(s, {"url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers"})
+    assert wd[0].id == "R1" and wd[0].url == "https://acme.wd5.myworkdayjobs.com/Careers/job/x/Dev_R1"
+
+
+# ---------------------------------------------------------------- check
+def test_diff_baseline_then_new_jobs():
+    company = {"company_key": "stripe", "employer_name": "Stripe, Inc.", "lca_count": "2", "top_job_titles": ""}
+    board = {"ats": "greenhouse", "slug": "stripe"}
+    j1, j2 = Job("1", "SWE", "SF, CA", "u1"), Job("2", "PM", "NYC", "u2")
+
+    new, seen = check.diff_jobs({"greenhouse:stripe": (company, board, [j1])}, {}, "2026-12-15")
+    assert new == []  # first sighting of a board = baseline only
+    new, seen = check.diff_jobs({"greenhouse:stripe": (company, board, [j1, j2])}, seen, "2026-12-16")
+    assert [j["id"] for j in new] == ["2"]
+    # j2 disappears briefly then returns: not new again
+    _, seen = check.diff_jobs({"greenhouse:stripe": (company, board, [j1])}, seen, "2026-12-17")
+    new, _ = check.diff_jobs({"greenhouse:stripe": (company, board, [j1, j2])}, seen, "2026-12-18")
+    assert new == []
+
+
+@pytest.mark.parametrize("loc,ok", [
+    ("San Francisco, CA", True), ("Austin, Texas", True), ("Remote", True), ("Remote - US", True),
+    ("Remote, Canada", False), ("Toronto, Canada", False), ("Bengaluru, India", False),
+    ("London, UK", False), ("", True), ("New York City", True),
+])
+def test_us_only(loc, ok):
+    assert check.is_us_location(loc) is ok
+
+
+def test_title_filters_are_whole_word():
+    f = {"title_include": ["engineer", "data"], "title_exclude": ["intern"]}
+    assert check.job_passes({"title": "Data Engineer", "location": ""}, f)
+    assert not check.job_passes({"title": "Software Engineer Intern", "location": ""}, f)
+    assert check.job_passes({"title": "Internal Tools Data Analyst", "location": ""}, f)
+    assert not check.job_passes({"title": "Sales Manager", "location": ""}, f)
+
+
+def test_cli_end_to_end(tmp_path, monkeypatch):
+    from h1b_tracker import cli
+    (tmp_path / "data" / "raw").mkdir(parents=True)
+    (tmp_path / "config").mkdir()
+    pd.DataFrame(_lca_rows()).to_excel(tmp_path / "data" / "raw" / "lca.xlsx", index=False)
+    (tmp_path / "config" / "settings.json").write_text(json.dumps({"filters": {"us_only": True}}))
+    monkeypatch.chdir(tmp_path)
+    for name, sub in (("DATA", "data"), ("CONFIG", "config"), ("REPORTS", "reports")):
+        monkeypatch.setattr(cli, name, tmp_path / sub)
+    monkeypatch.setattr(cli, "COMPANIES", tmp_path / "data" / "companies.csv")
+    monkeypatch.setattr(cli, "BOARDS", tmp_path / "data" / "boards.json")
+    monkeypatch.setattr(cli, "SEEN", tmp_path / "data" / "seen_jobs.json")
+
+    jobs = {"jobs": [{"id": 1, "title": "SWE", "absolute_url": "u1", "location": {"name": "SF, CA"}}]}
+    routes = {f"{GH}/stripe/jobs": jobs, f"{GH}/stripe": {"name": "Stripe"}}
+    monkeypatch.setattr(discover, "make_session", lambda: FakeSession(routes))
+    monkeypatch.setattr(check, "make_session", lambda: FakeSession(routes))
+
+    cli.main(["extract"])
+    cli.main(["discover"])
+    cli.main(["check", "--date", "2026-12-15", "--no-notify"])
+    jobs["jobs"] += [{"id": 2, "title": "Data Engineer", "absolute_url": "u2", "location": {"name": "Seattle, WA"}},
+                     {"id": 3, "title": "SRE", "absolute_url": "u3", "location": {"name": "Dublin, Ireland"}}]
+    cli.main(["check", "--date", "2026-12-16", "--no-notify"])
+
+    report = (tmp_path / "reports" / "2026-12-16.md").read_text()
+    assert "[Data Engineer](u2) · Seattle, WA" in report and "SRE" not in report
+    assert "New since last run: **2**, matching your filters: **1**" in report
+    assert (tmp_path / "data" / "new_jobs_latest.csv").read_text().count("\n") == 2

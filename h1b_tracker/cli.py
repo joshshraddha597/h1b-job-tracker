@@ -1,0 +1,130 @@
+"""Command line: python -m h1b_tracker {extract,discover,check,daily}"""
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from datetime import date
+from pathlib import Path
+
+from . import check as chk
+from .discover import load_json, resolve_boards, run_discovery, save_json
+from .extract import build_companies, find_input_files, read_companies, read_file, write_companies
+from .notify import send_all
+
+ROOT = Path.cwd()
+DATA, CONFIG, REPORTS = ROOT / "data", ROOT / "config", ROOT / "reports"
+COMPANIES = DATA / "companies.csv"
+BOARDS = DATA / "boards.json"
+SEEN = DATA / "seen_jobs.json"
+log = logging.getLogger("h1b_tracker")
+
+
+def _csv(value: str) -> tuple[str, ...]:
+    return tuple(v.strip() for v in value.split(",") if v.strip()) if value else ()
+
+
+def cmd_extract(a):
+    files = [Path(p) for p in a.files] or find_input_files(Path(a.raw_dir))
+    if not files:
+        sys.exit(f"No .xlsx/.csv files found in {a.raw_dir}. Put the DOL LCA disclosure files there.")
+    frames = []
+    for f in files:
+        log.info("Reading %s ...", f.name)
+        df = read_file(f)
+        if df is None:
+            log.info("  skipped (no EMPLOYER_NAME column: worksites/appendix file)")
+            continue
+        log.info("  %d rows", len(df))
+        frames.append(df)
+    if not frames:
+        sys.exit("None of the files had an EMPLOYER_NAME column.")
+    companies = build_companies(frames, statuses=_csv(a.status), visa_classes=_csv(a.visa),
+                                soc_prefixes=_csv(a.soc), states=_csv(a.states), min_lcas=a.min_lcas)
+    write_companies(companies, Path(a.out))
+    log.info("Wrote %d companies to %s", len(companies), a.out)
+    for c in companies[:15]:
+        log.info("  %5s  %s", c["lca_count"], c["employer_name"])
+
+
+def cmd_discover(a):
+    companies = read_companies(COMPANIES)
+    if a.top:
+        companies = companies[:a.top]
+    run_discovery(companies, BOARDS, limit=a.limit, recheck_days=a.recheck_days, workers=a.workers)
+
+
+def cmd_check(a):
+    today = a.date or date.today().isoformat()
+    companies = read_companies(COMPANIES) if COMPANIES.exists() else []
+    settings = load_json(CONFIG / "settings.json", {})
+    pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
+                           min_confidence=settings.get("min_confidence", "medium"))
+    if not pairs:
+        sys.exit("No job boards to check. Run `discover` first or add entries to config/overrides.json.")
+    log.info("Checking %d job boards ...", len(pairs))
+    results, errors = chk.fetch_all(pairs, workers=a.workers)
+    seen = load_json(SEEN, {})
+    baseline = sum(1 for bid in results if bid not in seen)
+    new_all, seen = chk.diff_jobs(results, seen, today, prune_days=settings.get("prune_days", 60))
+    filters = settings.get("filters", {})
+    new_jobs = [j for j in new_all if chk.job_passes(j, filters)]
+    stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline,
+             "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all)}
+    report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
+    save_json(SEEN, seen)
+    log.info("%d new jobs (%d match filters). Report: reports/%s.md", len(new_all), len(new_jobs), today)
+    if not a.no_notify:
+        send_all(new_jobs, report, today)
+
+
+def cmd_daily(a):
+    """Discover a small batch of not-yet-probed companies, then run the check."""
+    if a.discover_batch and COMPANIES.exists():
+        companies = read_companies(COMPANIES)
+        run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers)
+    cmd_check(a)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="h1b_tracker", description=__doc__)
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    e = sub.add_parser("extract", help="Build data/companies.csv from the DOL LCA Excel files")
+    e.add_argument("files", nargs="*", help="Files to read (default: everything in --raw-dir)")
+    e.add_argument("--raw-dir", default=str(DATA / "raw"))
+    e.add_argument("--out", default=str(COMPANIES))
+    e.add_argument("--status", default="Certified", help="CASE_STATUS values to keep, comma-separated ('' = all)")
+    e.add_argument("--visa", default="H-1B", help="VISA_CLASS values to keep ('' = all, incl. E-3/H-1B1)")
+    e.add_argument("--soc", default="", help="SOC code prefixes, e.g. '15-' for computer/math jobs")
+    e.add_argument("--states", default="", help="Employer states, e.g. 'CA,WA,NY'")
+    e.add_argument("--min-lcas", type=int, default=1, help="Drop employers with fewer LCAs than this")
+    e.set_defaults(func=cmd_extract)
+
+    d = sub.add_parser("discover", help="Find each company's public job board")
+    d.add_argument("--top", type=int, help="Only consider the N companies with most LCAs")
+    d.add_argument("--limit", type=int, help="Probe at most N companies this run")
+    d.add_argument("--recheck-days", type=int, default=30)
+    d.add_argument("--workers", type=int, default=16)
+    d.set_defaults(func=cmd_discover)
+
+    for name, func, helptext in (("check", cmd_check, "Fetch jobs and report new postings"),
+                                 ("daily", cmd_daily, "discover (small batch) + check; used by CI")):
+        c = sub.add_parser(name, help=helptext)
+        c.add_argument("--date", help="Override today's date (YYYY-MM-DD)")
+        c.add_argument("--workers", type=int, default=16)
+        c.add_argument("--no-notify", action="store_true")
+        if name == "daily":
+            c.add_argument("--discover-batch", type=int, default=300,
+                           help="How many un-probed companies to discover per run")
+        c.set_defaults(func=func)
+
+    a = p.parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO, format="%(message)s")
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+    a.func(a)
+
+
+if __name__ == "__main__":
+    main()

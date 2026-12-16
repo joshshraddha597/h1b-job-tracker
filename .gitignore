@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# DOL files are hundreds of MB: keep them local
+data/raw/*
+!data/raw/.gitkeep

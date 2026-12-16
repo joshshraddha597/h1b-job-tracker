@@ -1,0 +1,12 @@
+{
+  "_help": "Filters decide what is reported/notified; every job is still recorded as seen. Matching is case-insensitive whole-word. Empty list = no filter. us_only keeps US states/cities, 'United States', and plain 'Remote'.",
+  "filters": {
+    "us_only": true,
+    "title_include": [],
+    "title_exclude": ["intern", "internship"],
+    "location_include": [],
+    "location_exclude": []
+  },
+  "min_confidence": "medium",
+  "prune_days": 60
+}
