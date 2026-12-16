@@ -335,3 +335,20 @@ def test_search_finds_workday_and_records_careers_page(tmp_path):
         discover.make_session = orig
     pairs = discover.resolve_boards([acme], boards, {})
     assert pairs[0][1]["ats"] == "workday"
+
+
+def test_unreachable_ats_gives_up_after_max_attempts(tmp_path, monkeypatch):
+    class Down(FakeSession):
+        def get(self, url, params=None, timeout=None):
+            if "workable" in url:
+                raise ConnectionError("blocked")
+            return super().get(url, params, timeout)
+
+    monkeypatch.setattr(discover, "make_session", lambda: Down({}))
+    c = [{"company_key": "nobody", "employer_name": "Nobody LLC", "trade_name": ""}]
+    path = tmp_path / "b.json"
+    for day in (1, 2):
+        b = discover.run_discovery(c, path, workers=1, today=date(2026, 12, day))
+        assert b["nobody"]["status"] == "error" and b["nobody"]["attempts"] == day
+    b = discover.run_discovery(c, path, workers=1, today=date(2026, 12, 3))
+    assert b["nobody"]["status"] == "not_found" and b["nobody"]["unreachable_ats"] == ["workable"]

@@ -11,6 +11,8 @@ from .ats import CLIENTS, DISCOVERABLE, make_session
 from .names import _SOFT_WORDS, normalize, slug_candidates, tokens
 
 log = logging.getLogger(__name__)
+_warned: set[str] = set()
+MAX_ATTEMPTS = 3  # runs in a row an ATS may fail for a company before we stop waiting for it
 
 
 def load_json(path: Path, default):
@@ -67,7 +69,10 @@ def discover_company(session, company: dict, max_candidates: int = 4,
             try:
                 hit = CLIENTS[ats].probe(session, slug)
             except Exception as exc:  # this ATS is down/unreachable: skip it, keep searching others
-                log.debug("probe %s %s failed: %s", ats, slug, exc)
+                if ats not in _warned:
+                    _warned.add(ats)
+                    log.warning("%s probe failed (%s: %s); will retry next run",
+                                ats, type(exc).__name__, str(exc)[:200])
                 failed.add(ats)
                 continue
             if hit:
@@ -116,6 +121,12 @@ def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None
             result = fut.result()
             result.update(employer_name=c["employer_name"], checked=today.isoformat())
             prev = boards.get(c["company_key"]) or {}
+            if result["status"] == "error":
+                result["attempts"] = prev.get("attempts", 0) + 1 if prev.get("status") == "error" else 1
+                if result["attempts"] >= MAX_ATTEMPTS:
+                    # Give up on the unreachable ATS; the rest were probed with no hit.
+                    result["status"] = "not_found"
+                    result["unreachable_ats"] = result.pop("failed_ats", [])
             for keep in ("searched", "careers_url"):  # don't forget earlier search results
                 if keep in prev and keep not in result:
                     result[keep] = prev[keep]

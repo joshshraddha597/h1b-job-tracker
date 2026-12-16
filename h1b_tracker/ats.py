@@ -41,8 +41,8 @@ def make_session() -> requests.Session:
 
 def _get_json(session, url, **kw):
     r = session.get(url, timeout=TIMEOUT, **kw)
-    if r.status_code in (404, 410, 400):
-        return None
+    if r.status_code in (400, 401, 403, 404, 410, 422):
+        return None  # no such board (some ATSes answer 401/403 for unknown accounts)
     r.raise_for_status()
     try:
         return r.json()
