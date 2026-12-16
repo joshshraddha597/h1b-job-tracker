@@ -65,14 +65,10 @@
   ]
  },
  "2k games": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "2K Games, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "2kgames",
    "2k-games"
@@ -234,14 +230,10 @@
   ]
  },
  "a10 networks": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "A10 Networks, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "a10networks",
    "a10-networks",
@@ -265,14 +257,10 @@
   ]
  },
  "a9 com": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "A9.com LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "a9com",
    "a9-com"
@@ -492,14 +480,10 @@
   ]
  },
  "abnormal ai": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Abnormal AI, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "abnormalai",
    "abnormal-ai",
@@ -526,14 +510,10 @@
   ]
  },
  "academie lafayette": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Academie Lafayette",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "academielafayette",
    "academie-lafayette"
@@ -657,14 +637,10 @@
   ]
  },
  "acequest": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ACEQUEST CORPORATION",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "acequest"
   ]
@@ -792,14 +768,10 @@
   ]
  },
  "adi worldlink": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Adi Worldlink, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "adiworldlink",
    "adi-worldlink",
@@ -938,14 +910,10 @@
   ]
  },
  "advanced knowledge tech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Advanced Knowledge Tech LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "advancedknowledgetech",
    "advanced-knowledge-tech",
@@ -1404,14 +1372,10 @@
   ]
  },
  "ahs hospital": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "AHS Hospital Corp.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ahshospital",
    "ahs-hospital"
@@ -1505,14 +1469,10 @@
   ]
  },
  "aig employee services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "AIG Employee Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "aigemployeeservices",
    "aig-employee-services",
@@ -1657,14 +1617,10 @@
   ]
  },
  "aktra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Aktra, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "aktra"
   ]
@@ -1688,14 +1644,10 @@
   ]
  },
  "alamo nex construction": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Alamo NEX Construction, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "alamonexconstruction",
    "alamo-nex-construction"
@@ -1916,14 +1868,10 @@
   ]
  },
  "allegro microsystems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Allegro MicroSystems, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "allegromicrosystems",
    "allegro-microsystems"
@@ -2069,14 +2017,18 @@
   ]
  },
  "alphasense": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "AlphaSense",
+    "confidence": "high",
+    "job_count": 159,
+    "slug": "alphasense"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "AlphaSense Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "alphasense"
   ]
@@ -2114,14 +2066,10 @@
   ]
  },
  "altair productdesign": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Altair ProductDesign, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "altairproductdesign",
    "altair-productdesign"
@@ -2201,14 +2149,10 @@
   ]
  },
  "altplus": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ALTPLUS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "altplus"
   ]
@@ -2253,14 +2197,10 @@
   ]
  },
  "alvarez and marsal private equity performance improvement": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Alvarez & Marsal Private Equity Performance Improvement Group, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "alvarezmarsalprivateequityperformanceimprovement",
    "alvarez-marsal-private-equity-performance-improvement"
@@ -2542,14 +2482,10 @@
   ]
  },
  "american specialty health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "American Specialty Health Incorporated",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "americanspecialtyhealth",
    "american-specialty-health",
@@ -3003,14 +2939,10 @@
   ]
  },
  "anjs technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ANJS Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "anjstechnologies",
    "anjs-technologies",
@@ -3263,27 +3195,19 @@
   ]
  },
  "apic": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "APIC US INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "apic"
   ]
  },
  "aplomb solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Aplomb Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "aplombsolutions",
    "aplomb-solutions",
@@ -3322,14 +3246,10 @@
   ]
  },
  "appalachian regional healthcare": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Appalachian Regional Healthcare, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "appalachianregionalhealthcare",
    "appalachian-regional-healthcare"
@@ -3412,14 +3332,10 @@
   ]
  },
  "applexus technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Applexus Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "applexustechnologies",
    "applexus-technologies",
@@ -3642,14 +3558,10 @@
   ]
  },
  "ar it software solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "AR IT Software Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "aritsoftwaresolutions",
    "ar-it-software-solutions",
@@ -3658,14 +3570,10 @@
   ]
  },
  "araxis systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Araxis Systems Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "araxissystems",
    "araxis-systems",
@@ -3748,14 +3656,10 @@
   ]
  },
  "arch capital services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Arch Capital Services LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "archcapitalservices",
    "arch-capital-services",
@@ -3774,14 +3678,10 @@
   ]
  },
  "arch us mi services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Arch US MI Services Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "archusmiservices",
    "arch-us-mi-services",
@@ -3873,14 +3773,10 @@
   ]
  },
  "arevon energy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Arevon Energy, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "arevonenergy",
    "arevon-energy"
@@ -3908,14 +3804,10 @@
   ]
  },
  "ari": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ARi Holdings LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ari"
   ]
@@ -4200,14 +4092,10 @@
   ]
  },
  "asarco": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ASARCO LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "asarco"
   ]
@@ -4294,14 +4182,10 @@
   ]
  },
  "ashley furniture industries": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ashley Furniture Industries, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ashleyfurnitureindustries",
    "ashley-furniture-industries"
@@ -4632,28 +4516,20 @@
   ]
  },
  "atlantis intelligence": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Atlantis Intelligence US Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "atlantisintelligence",
    "atlantis-intelligence"
   ]
  },
  "atlas securitized products partners": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Atlas Securitized Products Partners, L.P.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "atlassecuritizedproductspartners",
    "atlas-securitized-products-partners"
@@ -4669,14 +4545,10 @@
   ]
  },
  "atmanica technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ATMANICA Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "atmanicatechnologies",
    "atmanica-technologies",
@@ -4684,14 +4556,10 @@
   ]
  },
  "atmus filtration": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Atmus Filtration Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "atmusfiltration",
    "atmus-filtration"
@@ -4933,14 +4801,10 @@
   ]
  },
  "avalara": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Avalara, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "avalara"
   ]
@@ -5230,14 +5094,10 @@
   ]
  },
  "ayar labs": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ayar Labs, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ayarlabs",
    "ayar-labs",
@@ -5614,14 +5474,10 @@
   ]
  },
  "bauer foundation": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BAUER Foundation Corp.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "bauerfoundation",
    "bauer-foundation"
@@ -5918,14 +5774,10 @@
   ]
  },
  "benefis health system": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Benefis Health System, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "benefishealthsystem",
    "benefis-health-system",
@@ -6581,14 +6433,10 @@
   ]
  },
  "bmc helix": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BMC HELIX, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "bmchelix",
    "bmc-helix"
@@ -6718,14 +6566,10 @@
   ]
  },
  "boise state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BOISE STATE UNIVERSITY",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "boisestateuniversity",
    "boise-state-university"
@@ -6741,14 +6585,10 @@
   ]
  },
  "bop": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Bop LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "bop",
    "shopbop"
@@ -6843,28 +6683,20 @@
   ]
  },
  "bot auto ca": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BOT AUTO CA INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "botautoca",
    "bot-auto-ca"
   ]
  },
  "bot auto tx": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BOT AUTO TX INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "botautotx",
    "bot-auto-tx"
@@ -6932,14 +6764,10 @@
   ]
  },
  "brattle": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Brattle Group",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "brattle",
    "onebeaconstreet",
@@ -6987,14 +6815,10 @@
   ]
  },
  "bridgenext digital engineering": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Bridgenext Digital Engineering Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "bridgenextdigitalengineering",
    "bridgenext-digital-engineering"
@@ -7108,14 +6932,10 @@
   ]
  },
  "brillius technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Brillius Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "brilliustechnologies",
    "brillius-technologies",
@@ -7335,14 +7155,10 @@
   ]
  },
  "byteminds it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "BYTEMINDS IT INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "bytemindsit",
    "byteminds-it"
@@ -7550,14 +7366,10 @@
   ]
  },
  "california state university northridge": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "California State University, Northridge",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "californiastateuniversitynorthridge",
    "california-state-university-northridge",
@@ -7906,14 +7718,10 @@
   ]
  },
  "carmax enterprise services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CarMax Enterprise Services, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "carmaxenterpriseservices",
    "carmax-enterprise-services",
@@ -7922,14 +7730,10 @@
   ]
  },
  "carnegie health and life sciences": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CARNEGIE HEALTH AND LIFE SCIENCES INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "carnegiehealthlifesciences",
    "carnegie-health-life-sciences",
@@ -7994,14 +7798,10 @@
   ]
  },
  "catalent indiana": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CATALENT INDIANA, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "catalentindiana",
    "catalent-indiana"
@@ -8136,14 +7936,10 @@
   ]
  },
  "cci corporate services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CCI Corporate Services LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ccicorporateservices",
    "cci-corporate-services",
@@ -8207,14 +8003,10 @@
   ]
  },
  "cdw": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CDW LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cdw"
   ]
@@ -8412,14 +8204,10 @@
   ]
  },
  "cervello": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cervello, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cervello"
   ]
@@ -8437,14 +8225,10 @@
   ]
  },
  "cgi federal": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CGI Federal Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cgifederal",
    "cgi-federal"
@@ -8604,14 +8388,10 @@
   ]
  },
  "chartercare physicians": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CharterCARE Physicians, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "chartercarephysicians",
    "chartercare-physicians"
@@ -8641,14 +8421,10 @@
   ]
  },
  "chevron": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Chevron Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "chevron"
   ]
@@ -8745,27 +8521,19 @@
   ]
  },
  "chobani": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Chobani, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "chobani"
   ]
  },
  "choctaw nation of oklahoma": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Choctaw Nation of Oklahoma",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "choctawnationofoklahoma",
    "choctaw-nation-of-oklahoma",
@@ -8957,14 +8725,10 @@
   ]
  },
  "circle internet financial": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Circle Internet Financial, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "circleinternetfinancial",
    "circle-internet-financial"
@@ -8993,14 +8757,10 @@
   ]
  },
  "circular edge": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Circular Edge, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "circularedge",
    "circular-edge"
@@ -9467,14 +9227,10 @@
   ]
  },
  "cloud it tec": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CLOUD IT TEC, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cloudittec",
    "cloud-it-tec"
@@ -9605,14 +9361,10 @@
   ]
  },
  "cloudinfo": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cloudinfo Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cloudinfo"
   ]
@@ -9645,14 +9397,10 @@
   ]
  },
  "cloudquest it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CloudQuest IT LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cloudquestit",
    "cloudquest-it"
@@ -9710,14 +9458,10 @@
   ]
  },
  "coastal carolina university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Coastal Carolina University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "coastalcarolinauniversity",
    "coastal-carolina-university"
@@ -9827,14 +9571,10 @@
   ]
  },
  "cognitus consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cognitus Consulting, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cognitusconsulting",
    "cognitus-consulting",
@@ -10108,14 +9848,10 @@
   ]
  },
  "compass health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Compass Health, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "compasshealth",
    "compass-health",
@@ -10134,14 +9870,10 @@
   ]
  },
  "compass management": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "COMPASS MANAGEMENT HOLDINGS, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "compassmanagement",
    "compass-management"
@@ -10178,14 +9910,10 @@
   ]
  },
  "comprobase": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "COMPROBASE INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "comprobase"
   ]
@@ -10517,14 +10245,10 @@
   ]
  },
  "conversant solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Conversant Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "conversantsolutions",
    "conversant-solutions",
@@ -10583,14 +10307,10 @@
   ]
  },
  "coopervision": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CooperVision, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "coopervision"
   ]
@@ -10710,14 +10430,10 @@
   ]
  },
  "cornerstone ondemand": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cornerstone OnDemand, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cornerstoneondemand",
    "cornerstone-ondemand"
@@ -10765,14 +10481,10 @@
   ]
  },
  "corporate computer services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CORPORATE COMPUTER SERVICES",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "corporatecomputerservices",
    "corporate-computer-services",
@@ -10849,14 +10561,10 @@
   ]
  },
  "couloir technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Couloir Technology Group, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "couloirtechnology",
    "couloir-technology",
@@ -11004,14 +10712,10 @@
   ]
  },
  "crawford murphy and tilly": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Crawford, Murphy & Tilly, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "crawfordmurphytilly",
    "crawford-murphy-tilly"
@@ -11158,14 +10862,10 @@
   ]
  },
  "crusade technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CRUSADE TECHNOLOGIES USA LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "crusadetechnologies",
    "crusade-technologies",
@@ -11245,14 +10945,10 @@
   ]
  },
  "cscs": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CSCS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cscs"
   ]
@@ -11482,14 +11178,10 @@
   ]
  },
  "cwc travel": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CWC Travel, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cwctravel",
    "cwc-travel",
@@ -11529,14 +11221,10 @@
   ]
  },
  "cyber 1 armor": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CYBER 1 ARMOR INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cyber1armor",
    "cyber-1-armor"
@@ -11575,14 +11263,10 @@
   ]
  },
  "cyberbridge international inc d b a creospan": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cyberbridge International, Inc. d/b/a Creospan, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cyberbridgeinternationalincdbacreospan",
    "cyberbridge-international-inc-d-b-a-creospan",
@@ -11639,14 +11323,10 @@
   ]
  },
  "cymer": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Cymer, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "cymer"
   ]
@@ -11672,14 +11352,10 @@
   ]
  },
  "cz biohub sf": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "CZ Biohub SF, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "czbiohubsf",
    "cz-biohub-sf"
@@ -11840,28 +11516,20 @@
   ]
  },
  "dassault systemes solidworks": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Dassault Systemes SolidWorks Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dassaultsystemessolidworks",
    "dassault-systemes-solidworks"
   ]
  },
  "data s solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Data S Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "datassolutions",
    "data-s-solutions"
@@ -12051,14 +11719,10 @@
   ]
  },
  "datasenseit": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DatasenseIT LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "datasenseit",
    "itservices",
@@ -12169,14 +11833,10 @@
   ]
  },
  "de lage landen financial services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "De Lage Landen Financial Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "delagelandenfinancialservices",
    "de-lage-landen-financial-services",
@@ -12402,14 +12062,10 @@
   ]
  },
  "delta dental of michigan": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Delta Dental of Michigan, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "deltadentalofmichigan",
    "delta-dental-of-michigan"
@@ -12480,14 +12136,10 @@
   ]
  },
  "dental dreams": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DENTAL DREAMS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dentaldreams",
    "dental-dreams"
@@ -12524,14 +12176,10 @@
   ]
  },
  "desimone consulting engineering d p c": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DeSimone Consulting Engineering D.P.C",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "desimoneconsultingengineeringdpc",
    "desimone-consulting-engineering-d-p-c",
@@ -12674,14 +12322,10 @@
   ]
  },
  "dexperts": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DEXPERTS INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dexperts"
   ]
@@ -12747,14 +12391,10 @@
   ]
  },
  "dice it solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DICE IT SOLUTIONS LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "diceitsolutions",
    "dice-it-solutions",
@@ -12842,14 +12482,10 @@
   ]
  },
  "digitaltree": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "DigitalTree LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "digitaltree"
   ]
@@ -13121,14 +12757,10 @@
   ]
  },
  "douglas unified school district no 27": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Douglas Unified School District No. 27",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "douglasunifiedschooldistrictno27",
    "douglas-unified-school-district-no-27"
@@ -13336,28 +12968,20 @@
   ]
  },
  "dulles engineering": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Dulles Engineering, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dullesengineering",
    "dulles-engineering"
   ]
  },
  "dun and bradstreet": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Dun & Bradstreet, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dunbradstreet",
    "dun-bradstreet"
@@ -13424,14 +13048,10 @@
   ]
  },
  "dynasticx": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Dynasticx LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "dynasticx"
   ]
@@ -13604,14 +13224,10 @@
   ]
  },
  "easy surfaces": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "EASY SURFACES CORPORATION",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "easysurfaces",
    "easy-surfaces"
@@ -13636,14 +13252,10 @@
   ]
  },
  "ebates performance marketing": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ebates Performance Marketing, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ebatesperformancemarketing",
    "ebates-performance-marketing",
@@ -13671,14 +13283,10 @@
   ]
  },
  "ebsco publishing": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "EBSCO Publishing",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ebscopublishing",
    "ebsco-publishing",
@@ -13787,14 +13395,10 @@
   ]
  },
  "ecs southwest": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ECS Southwest, LLP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ecssouthwest",
    "ecs-southwest"
@@ -13954,14 +13558,18 @@
   ]
  },
  "eikon therapeutics": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Eikon Therapeutics",
+    "confidence": "high",
+    "job_count": 13,
+    "slug": "eikontherapeutics"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Eikon Therapeutics, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "eikontherapeutics",
    "eikon-therapeutics"
@@ -13987,14 +13595,10 @@
   ]
  },
  "eisai": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Eisai Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "eisai"
   ]
@@ -14243,14 +13847,10 @@
   ]
  },
  "elxr technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ELXR Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "elxrtechnologies",
    "elxr-technologies",
@@ -14310,14 +13910,10 @@
   ]
  },
  "emmar": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "EMMAR CORP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "emmar"
   ]
@@ -14459,14 +14055,10 @@
   ]
  },
  "energyard": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Energyard LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "energyard"
   ]
@@ -14528,14 +14120,18 @@
   ]
  },
  "ensono": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Ensono",
+    "confidence": "high",
+    "job_count": 98,
+    "slug": "ensono"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Ensono, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "ensono"
   ]
@@ -14585,14 +14181,10 @@
   ]
  },
  "enterprise management systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Enterprise Management Systems Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "enterprisemanagementsystems",
    "enterprise-management-systems",
@@ -14620,14 +14212,10 @@
   ]
  },
  "entrivis technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Entrivis Technologies, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "entrivistechnologies",
    "entrivis-technologies",
@@ -14659,14 +14247,10 @@
   ]
  },
  "envogue international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Envogue International LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "envogueinternational",
    "envogue-international",
@@ -14706,14 +14290,10 @@
   ]
  },
  "epcot technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Epcot Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "epcottechnologies",
    "epcot-technologies",
@@ -14751,14 +14331,10 @@
   ]
  },
  "epic systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Epic Systems Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "epicsystems",
    "epic-systems",
@@ -14887,14 +14463,10 @@
   ]
  },
  "esolutionsfirst": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "eSolutionsFirst LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "esolutionsfirst"
   ]
@@ -14910,14 +14482,10 @@
   ]
  },
  "essen medical associates p c": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Essen Medical Associates, P.C.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "essenmedicalassociatespc",
    "essen-medical-associates-p-c"
@@ -15231,14 +14799,10 @@
   ]
  },
  "eversource energy service": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Eversource Energy Service Company",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "eversourceenergyservice",
    "eversource-energy-service"
@@ -15401,14 +14965,10 @@
   ]
  },
  "express scripts services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "EXPRESS SCRIPTS SERVICES CO.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "expressscriptsservices",
    "express-scripts-services",
@@ -15580,14 +15140,10 @@
   ]
  },
  "faxianit": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "FAXIANIT INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "faxianit"
   ]
@@ -15899,14 +15455,10 @@
   ]
  },
  "finacle soft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Finacle Soft Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "finaclesoft",
    "finacle-soft"
@@ -16089,14 +15641,10 @@
   ]
  },
  "fisher asset management": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Fisher Asset Management, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "fisherassetmanagement",
    "fisher-asset-management",
@@ -16105,28 +15653,28 @@
   ]
  },
  "fitch ratings": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Fitch Ratings, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "fitchratings",
    "fitch-ratings"
   ]
  },
  "five9": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Five9",
+    "confidence": "high",
+    "job_count": 97,
+    "slug": "five9"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Five9, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "five9"
   ]
@@ -16160,14 +15708,10 @@
   ]
  },
  "flagstar bank": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Flagstar Bank, NA",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "flagstarbank",
    "flagstar-bank"
@@ -16244,14 +15788,10 @@
   ]
  },
  "flexible architecture and simplified technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Flexible Architecture and Simplified Technology, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "flexiblearchitecturesimplifiedtechnology",
    "flexible-architecture-simplified-technology",
@@ -16354,14 +15894,10 @@
   ]
  },
  "florida hospital ocala": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Florida Hospital Ocala, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "floridahospitalocala",
    "florida-hospital-ocala",
@@ -16370,14 +15906,10 @@
   ]
  },
  "florida institute of technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Florida Institute of Technology",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "floridainstituteoftechnology",
    "florida-institute-of-technology",
@@ -16550,14 +16082,10 @@
   ]
  },
  "fordham university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Fordham University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "fordhamuniversity",
    "fordham-university"
@@ -16592,14 +16120,10 @@
   ]
  },
  "formfactor": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "FormFactor, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "formfactor"
   ]
@@ -16622,28 +16146,20 @@
   ]
  },
  "formosa plastics corporation texas": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Formosa Plastics Corporation, Texas",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "formosaplasticscorporationtexas",
    "formosa-plastics-corporation-texas"
   ]
  },
  "fort hays state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Fort Hays State University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "forthaysstateuniversity",
    "fort-hays-state-university"
@@ -16679,14 +16195,18 @@
   ]
  },
  "forvis mazars": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Forvis Mazars",
+    "confidence": "high",
+    "job_count": 83,
+    "slug": "forvismazars"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Forvis Mazars LLP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "forvismazars",
    "forvis-mazars"
@@ -16807,14 +16327,10 @@
   ]
  },
  "freedom mortgage": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Freedom Mortgage Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "freedommortgage",
    "freedom-mortgage"
@@ -16858,14 +16374,10 @@
   ]
  },
  "fridley public schools independent school district 14": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Fridley Public Schools Independent School District 14",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "fridleypublicschoolsindependentschooldistrict14",
    "fridley-public-schools-independent-school-district-14",
@@ -16904,14 +16416,10 @@
   ]
  },
  "frost bank": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Frost Bank",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "frostbank",
    "frost-bank"
@@ -16972,14 +16480,10 @@
   ]
  },
  "future promise educational services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "FUTURE PROMISE EDUCATIONAL SERVICES INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "futurepromiseeducationalservices",
    "future-promise-educational-services",
@@ -17031,14 +16535,18 @@
   ]
  },
  "galaxy digital services": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Galaxy",
+    "confidence": "medium",
+    "job_count": 61,
+    "slug": "galaxydigitalservices"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "GALAXY DIGITAL SERVICES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "galaxydigitalservices",
    "galaxy-digital-services",
@@ -17106,14 +16614,10 @@
   ]
  },
  "gamechange solar": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GameChange Solar Corp.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gamechangesolar",
    "gamechange-solar"
@@ -17219,14 +16723,10 @@
   ]
  },
  "gatik ai": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Gatik AI Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gatikai",
    "gatik-ai",
@@ -17353,14 +16853,10 @@
   ]
  },
  "gei consultants": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GEI Consultants, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "geiconsultants",
    "gei-consultants"
@@ -17387,14 +16883,10 @@
   ]
  },
  "geisinger system services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Geisinger System Services",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "geisingersystemservices",
    "geisinger-system-services",
@@ -17433,14 +16925,10 @@
   ]
  },
  "gemological institute of": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Gemological Institute of America, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gemologicalinstituteof",
    "gemological-institute-of",
@@ -17487,14 +16975,10 @@
   ]
  },
  "general dynamics information technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "General Dynamics Information Technology, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "generaldynamicsinformationtechnology",
    "general-dynamics-information-technology",
@@ -17607,14 +17091,10 @@
   ]
  },
  "genius minds": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Genius Minds LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "geniusminds",
    "genius-minds"
@@ -17728,14 +17208,10 @@
   ]
  },
  "georgia southern university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GEORGIA SOUTHERN UNIVERSITY",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "georgiasouthernuniversity",
    "georgia-southern-university"
@@ -17782,14 +17258,10 @@
   ]
  },
  "gilbane building": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Gilbane Building Company",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gilbanebuilding",
    "gilbane-building"
@@ -17912,14 +17384,10 @@
   ]
  },
  "global life sciences solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Global Life Sciences Solutions USA LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "globallifesciencessolutions",
    "global-life-sciences-solutions",
@@ -17984,14 +17452,10 @@
   ]
  },
  "global technical software services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Global Technical Software Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "globaltechnicalsoftwareservices",
    "global-technical-software-services",
@@ -18051,14 +17515,10 @@
   ]
  },
  "globus it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Globus IT Incorporated",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "globusit",
    "globus-it"
@@ -18075,14 +17535,10 @@
   ]
  },
  "go8 it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GO8 IT Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "go8it",
    "go8-it"
@@ -18108,14 +17564,18 @@
   ]
  },
  "gofundme": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "GoFundMe",
+    "confidence": "high",
+    "job_count": 32,
+    "slug": "gofundme"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "GoFundMe, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "gofundme"
   ]
@@ -18133,14 +17593,10 @@
   ]
  },
  "gokatech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GOKATECH INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gokatech"
   ]
@@ -18275,14 +17731,10 @@
   ]
  },
  "governmentjobs com": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Governmentjobs.com, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "governmentjobscom",
    "governmentjobs-com",
@@ -18432,14 +17884,10 @@
   ]
  },
  "greenbyte technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GREENBYTE TECHNOLOGIES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "greenbytetechnologies",
    "greenbyte-technologies",
@@ -18539,14 +17987,10 @@
   ]
  },
  "grove technical resources": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Grove Technical Resources Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "grovetechnicalresources",
    "grove-technical-resources"
@@ -18595,28 +18039,20 @@
   ]
  },
  "gss infotech ct": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GSS INFOTECH CT, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "gssinfotechct",
    "gss-infotech-ct"
   ]
  },
  "guarantr inc d b a theguarantors": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "GuarantR, Inc. d/b/a TheGuarantors",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "guarantrincdbatheguarantors",
    "guarantr-inc-d-b-a-theguarantors",
@@ -18636,14 +18072,10 @@
   ]
  },
  "guardian healthcare providers": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Guardian Healthcare Providers, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "guardianhealthcareproviders",
    "guardian-healthcare-providers",
@@ -18838,14 +18270,10 @@
   ]
  },
  "halliburton technology partners": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Halliburton Technology Partners, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "halliburtontechnologypartners",
    "halliburton-technology-partners",
@@ -18875,14 +18303,10 @@
   ]
  },
  "handel architects": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Handel Architects LLP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "handelarchitects",
    "handel-architects"
@@ -18909,14 +18333,10 @@
   ]
  },
  "happiest minds technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Happiest Minds Technologies Ltd.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "happiestmindstechnologies",
    "happiest-minds-technologies",
@@ -18943,14 +18363,18 @@
   ]
  },
  "hark labs": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Hark",
+    "confidence": "medium",
+    "job_count": 76,
+    "slug": "hark"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "HARK LABS INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "harklabs",
    "hark-labs",
@@ -18958,14 +18382,10 @@
   ]
  },
  "harley ellis devereaux": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Harley Ellis Devereaux Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "harleyellisdevereaux",
    "harley-ellis-devereaux"
@@ -19033,14 +18453,10 @@
   ]
  },
  "harvard medical faculty physicians at bidmc": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "HARVARD MEDICAL FACULTY PHYSICIANS AT BIDMC, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "harvardmedicalfacultyphysiciansatbidmc",
    "harvard-medical-faculty-physicians-at-bidmc"
@@ -19096,14 +18512,10 @@
   ]
  },
  "hashcode technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Hashcode Technologies, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hashcodetechnologies",
    "hashcode-technologies",
@@ -19166,14 +18578,10 @@
   ]
  },
  "hd supply": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "HD Supply, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hdsupply",
    "hd-supply"
@@ -19242,14 +18650,10 @@
   ]
  },
  "health catalyst": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Health Catalyst, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "healthcatalyst",
    "health-catalyst",
@@ -19340,14 +18744,10 @@
   ]
  },
  "hella electronics": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Hella Electronics Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hellaelectronics",
    "hella-electronics"
@@ -19741,14 +19141,10 @@
   ]
  },
  "holtec international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Holtec International",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "holtecinternational",
    "holtec-international",
@@ -19858,14 +19254,10 @@
   ]
  },
  "hospital physician services southeast professional": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Hospital Physician Services-Southeast, Professional Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hospitalphysicianservicessoutheastprofessional",
    "hospital-physician-services-southeast-professional",
@@ -19953,14 +19345,10 @@
   ]
  },
  "hps software solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "HPS SOFTWARE SOLUTIONS, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hpssoftwaresolutions",
    "hps-software-solutions",
@@ -19968,14 +19356,10 @@
   ]
  },
  "hr pundits": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "HR Pundits Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hrpundits",
    "hr-pundits"
@@ -20066,14 +19450,10 @@
   ]
  },
  "hub": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Hub Group, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "hub"
   ]
@@ -20211,14 +19591,10 @@
   ]
  },
  "i brain solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "I BRAIN SOLUTIONS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ibrainsolutions",
    "i-brain-solutions",
@@ -20268,14 +19644,10 @@
   ]
  },
  "i3 verticals": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "i3 Verticals LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "i3verticals",
    "i3-verticals"
@@ -20398,14 +19770,10 @@
   ]
  },
  "icloudteq": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ICLOUDTEQ LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "icloudteq"
   ]
@@ -20462,14 +19830,10 @@
   ]
  },
  "idaho state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Idaho State University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "idahostateuniversity",
    "idaho-state-university"
@@ -20504,14 +19868,10 @@
   ]
  },
  "ifs north": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "IFS North America, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ifsnorth",
    "ifs-north"
@@ -20584,14 +19944,10 @@
   ]
  },
  "illinois institute of technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Illinois Institute of Technology",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "illinoisinstituteoftechnology",
    "illinois-institute-of-technology",
@@ -20667,14 +20023,18 @@
   ]
  },
  "imanage": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "iManage",
+    "confidence": "high",
+    "job_count": 20,
+    "slug": "imanage"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "iManage LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "imanage"
   ]
@@ -20690,14 +20050,10 @@
   ]
  },
  "imclone systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ImClone Systems LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "imclonesystems",
    "imclone-systems",
@@ -20705,27 +20061,19 @@
   ]
  },
  "imetris": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Imetris Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "imetris"
   ]
  },
  "immense brains": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Immense Brains",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "immensebrains",
    "immense-brains"
@@ -20774,14 +20122,10 @@
   ]
  },
  "incept data solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Incept Data Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "inceptdatasolutions",
    "incept-data-solutions",
@@ -20997,14 +20341,10 @@
   ]
  },
  "infobahn softworld": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Infobahn Softworld Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "infobahnsoftworld",
    "infobahn-softworld"
@@ -21022,14 +20362,10 @@
   ]
  },
  "infocepts": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "InfoCepts, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "infocepts"
   ]
@@ -21055,14 +20391,10 @@
   ]
  },
  "infodrive systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "InfoDrive Systems, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "infodrivesystems",
    "infodrive-systems",
@@ -21126,14 +20458,10 @@
   ]
  },
  "information data systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Information Data Systems Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "informationdatasystems",
    "information-data-systems",
@@ -21272,14 +20600,10 @@
   ]
  },
  "infraly technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INFRALY TECHNOLOGIES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "infralytechnologies",
    "infraly-technologies",
@@ -21328,14 +20652,10 @@
   ]
  },
  "inmar": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INMAR, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "inmar"
   ]
@@ -21417,14 +20737,10 @@
   ]
  },
  "inova health care services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INOVA HEALTH CARE SERVICES",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "inovahealthcareservices",
    "inova-health-care-services",
@@ -21564,14 +20880,10 @@
   ]
  },
  "integration appliance inc dba intapp": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Integration Appliance, Inc. (DBA Intapp, Inc.)",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "integrationapplianceincdbaintapp",
    "integration-appliance-inc-dba-intapp",
@@ -21599,14 +20911,10 @@
   ]
  },
  "integris health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INTEGRIS HEALTH, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "integrishealth",
    "integris-health",
@@ -21715,14 +21023,10 @@
   ]
  },
  "intellilink technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "IntelliLink Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intellilinktechnologies",
    "intellilink-technologies",
@@ -21730,27 +21034,19 @@
   ]
  },
  "intellipro": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Intellipro Group Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intellipro"
   ]
  },
  "intellipro service": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "INTELLIPRO SERVICE INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intelliproservice",
    "intellipro-service"
@@ -21780,14 +21076,10 @@
   ]
  },
  "intelliswift software": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Intelliswift Software, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intelliswiftsoftware",
    "intelliswift-software",
@@ -21804,14 +21096,10 @@
   ]
  },
  "intensify technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Intensify Technologies Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intensifytechnologies",
    "intensify-technologies",
@@ -21819,14 +21107,10 @@
   ]
  },
  "interactive brokers": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Interactive Brokers Corp.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "interactivebrokers",
    "interactive-brokers"
@@ -21883,14 +21167,10 @@
   ]
  },
  "international leadership of texas": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "International Leadership of Texas",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "internationalleadershipoftexas",
    "international-leadership-of-texas",
@@ -21899,14 +21179,10 @@
   ]
  },
  "international paper": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "International Paper",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "internationalpaper",
    "international-paper",
@@ -21992,14 +21268,10 @@
   ]
  },
  "intuitive surgical": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Intuitive Surgical, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "intuitivesurgical",
    "intuitive-surgical"
@@ -22067,14 +21339,10 @@
   ]
  },
  "invision global tech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Invision Global Tech. Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "invisionglobaltech",
    "invision-global-tech",
@@ -22162,14 +21430,10 @@
   ]
  },
  "ipsos mma": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ipsos MMA, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ipsosmma",
    "ipsos-mma"
@@ -22233,14 +21497,10 @@
   ]
  },
  "ironclad": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ironclad, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ironclad"
   ]
@@ -22276,14 +21536,10 @@
   ]
  },
  "isoftech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ISOFTECH INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "isoftech"
   ]
@@ -22330,14 +21586,10 @@
   ]
  },
  "it advanz": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "IT ADVANZ LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "itadvanz",
    "it-advanz",
@@ -22440,28 +21692,20 @@
   ]
  },
  "it trailblazers": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "IT TRAILBLAZERS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ittrailblazers",
    "it-trailblazers"
   ]
  },
  "it workforce": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "IT WORKFORCE INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "itworkforce",
    "it-workforce"
@@ -22561,14 +21805,10 @@
   ]
  },
  "itlize global": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ITLIZE GLOBAL LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "itlizeglobal",
    "itlize-global",
@@ -22615,14 +21855,18 @@
   ]
  },
  "ivalua": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Ivalua",
+    "confidence": "high",
+    "job_count": 35,
+    "slug": "ivalua"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Ivalua, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "ivalua"
   ]
@@ -22717,14 +21961,10 @@
   ]
  },
  "jackson park hospital foundation": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "JACKSON PARK HOSPITAL FOUNDATION",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "jacksonparkhospitalfoundation",
    "jackson-park-hospital-foundation"
@@ -22751,14 +21991,10 @@
   ]
  },
  "jacobs project management": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Jacobs Project Management Company",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "jacobsprojectmanagement",
    "jacobs-project-management"
@@ -22794,14 +22030,10 @@
   ]
  },
  "james r glidewell dental ceramics": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "James R. Glidewell Dental Ceramics, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "jamesrglidewelldentalceramics",
    "james-r-glidewell-dental-ceramics",
@@ -22838,14 +22070,10 @@
   ]
  },
  "javen technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "JAVEN TECHNOLOGIES INC.,",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "javentechnologies",
    "javen-technologies",
@@ -22882,14 +22110,10 @@
   ]
  },
  "jefferson science associates": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "JEFFERSON SCIENCE ASSOCIATES, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "jeffersonscienceassociates",
    "jefferson-science-associates"
@@ -22938,14 +22162,10 @@
   ]
  },
  "joblogic x": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Joblogic-X Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "joblogicx",
    "joblogic-x"
@@ -22982,14 +22202,10 @@
   ]
  },
  "johns hopkins hospital": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Johns Hopkins Hospital",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "johnshopkinshospital",
    "johns-hopkins-hospital"
@@ -23100,14 +22316,10 @@
   ]
  },
  "julia dyckman andrus memorial": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Julia Dyckman Andrus Memorial, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "juliadyckmanandrusmemorial",
    "julia-dyckman-andrus-memorial"
@@ -23238,14 +22450,10 @@
   ]
  },
  "karsun solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Karsun Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "karsunsolutions",
    "karsun-solutions",
@@ -23312,14 +22520,10 @@
   ]
  },
  "keane soft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "KEANE SOFT INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "keanesoft",
    "keane-soft"
@@ -23356,14 +22560,10 @@
   ]
  },
  "kenco management services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Kenco Management Services, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kencomanagementservices",
    "kenco-management-services",
@@ -23496,14 +22696,10 @@
   ]
  },
  "kgpco services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "KGPCo Services, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kgpcoservices",
    "kgpco-services",
@@ -23595,14 +22791,10 @@
   ]
  },
  "kimley horn and associates": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Kimley-Horn and Associates, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kimleyhornassociates",
    "kimley-horn-associates"
@@ -23694,27 +22886,19 @@
   ]
  },
  "klyrotech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "KLYROTECH LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "klyrotech"
   ]
  },
  "kmk consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "KMK CONSULTING, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kmkconsulting",
    "kmk-consulting",
@@ -23809,14 +22993,10 @@
   ]
  },
  "kovan technology solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Kovan Technology Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kovantechnologysolutions",
    "kovan-technology-solutions",
@@ -23885,28 +23065,28 @@
   ]
  },
  "kroll bond rating agency": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "KBRA",
+    "confidence": "low",
+    "job_count": 67,
+    "slug": "krollbondratingagency"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Kroll Bond Rating Agency, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "krollbondratingagency",
    "kroll-bond-rating-agency"
   ]
  },
  "kubex technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Kubex Technologies",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "kubextechnologies",
    "kubex-technologies",
@@ -24014,14 +23194,10 @@
   ]
  },
  "lamar johnson collaborative": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Lamar Johnson Collaborative, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lamarjohnsoncollaborative",
    "lamar-johnson-collaborative"
@@ -24195,14 +23371,10 @@
   ]
  },
  "lbv consulting services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "LBV CONSULTING SERVICES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lbvconsultingservices",
    "lbv-consulting-services",
@@ -24229,14 +23401,10 @@
   ]
  },
  "lee county school district": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lee County School District",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "leecountyschooldistrict",
    "lee-county-school-district"
@@ -24368,14 +23536,10 @@
   ]
  },
  "lennar": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lennar Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lennar"
   ]
@@ -24547,28 +23711,20 @@
   ]
  },
  "lg energy solution vertech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "LG Energy Solution Vertech, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lgenergysolutionvertech",
    "lg-energy-solution-vertech"
   ]
  },
  "lgc global": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "LGC Global, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lgcglobal",
    "lgc-global",
@@ -24618,14 +23774,10 @@
   ]
  },
  "lifeline nursing solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lifeline Nursing Solutions, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lifelinenursingsolutions",
    "lifeline-nursing-solutions",
@@ -24702,14 +23854,10 @@
   ]
  },
  "linde": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Linde Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "linde"
   ]
@@ -24865,14 +24013,10 @@
   ]
  },
  "logic loops": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Logic Loops, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "logicloops",
    "logic-loops"
@@ -24969,14 +24113,10 @@
   ]
  },
  "lorsiv technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lorsiv Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lorsivtechnologies",
    "lorsiv-technologies",
@@ -24996,14 +24136,10 @@
   ]
  },
  "lorvin technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lorvin Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lorvintechnologies",
    "lorvin-technologies",
@@ -25055,14 +24191,10 @@
   ]
  },
  "louisiana state university health sciences center new orleans": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "LOUISIANA STATE UNIVERSITY HEALTH SCIENCES CENTER NEW ORLEANS",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "louisianastateuniversityhealthsciencescenterneworleans",
    "louisiana-state-university-health-sciences-center-new-orleans",
@@ -25071,14 +24203,10 @@
   ]
  },
  "louisiana state university in shreveport": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Louisiana State University in Shreveport",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "louisianastateuniversityinshreveport",
    "louisiana-state-university-in-shreveport"
@@ -25117,14 +24245,10 @@
   ]
  },
  "loyola university chicago": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Loyola University Chicago",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "loyolauniversitychicago",
    "loyola-university-chicago"
@@ -25200,14 +24324,10 @@
   ]
  },
  "lucid technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Lucid Technologies, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "lucidtechnologies",
    "lucid-technologies",
@@ -25322,14 +24442,18 @@
   ]
  },
  "lynxtech": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Lynx",
+    "confidence": "low",
+    "job_count": 3,
+    "slug": "lynxtech"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "LynxTech Group LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "lynxtech"
   ]
@@ -25432,14 +24556,10 @@
   ]
  },
  "macquarie": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Macquarie Holdings (USA) Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "macquarie"
   ]
@@ -25478,14 +24598,10 @@
   ]
  },
  "maganti it resources": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Maganti IT Resources LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "magantiitresources",
    "maganti-it-resources"
@@ -25533,14 +24649,10 @@
   ]
  },
  "magtech consulting and solutions development": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MAGTECH CONSULTING AND SOLUTIONS DEVELOPMENT CORPORATION",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "magtechconsultingsolutionsdevelopment",
    "magtech-consulting-solutions-development",
@@ -25678,14 +24790,10 @@
   ]
  },
  "marelli north": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Marelli North America, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "marellinorth",
    "marelli-north"
@@ -25803,14 +24911,10 @@
   ]
  },
  "marshall wace north": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Marshall Wace North America LP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "marshallwacenorth",
    "marshall-wace-north"
@@ -25839,14 +24943,10 @@
   ]
  },
  "maruthi technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Maruthi Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "maruthitechnologies",
    "maruthi-technologies",
@@ -25995,14 +25095,10 @@
   ]
  },
  "mastec services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MASTEC SERVICES COMPANY, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mastecservices",
    "mastec-services",
@@ -26201,14 +25297,10 @@
   ]
  },
  "maxlinear": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Maxlinear, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "maxlinear"
   ]
@@ -26224,14 +25316,18 @@
   ]
  },
  "may mobility": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "May Mobility",
+    "confidence": "high",
+    "job_count": 35,
+    "slug": "maymobility"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "May Mobility, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "maymobility",
    "may-mobility"
@@ -26306,14 +25402,10 @@
   ]
  },
  "mcgraw hill": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "McGraw Hill LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mcgrawhill",
    "mcgraw-hill"
@@ -26382,14 +25474,10 @@
   ]
  },
  "medical management international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Medical Management International, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "medicalmanagementinternational",
    "medical-management-international",
@@ -26663,14 +25751,10 @@
   ]
  },
  "meritious services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Meritious Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "meritiousservices",
    "meritious-services",
@@ -26690,14 +25774,10 @@
   ]
  },
  "merkle": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Merkle Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "merkle"
   ]
@@ -26838,28 +25918,20 @@
   ]
  },
  "metropolitan state university of denver": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Metropolitan State University of Denver",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "metropolitanstateuniversityofdenver",
    "metropolitan-state-university-of-denver"
   ]
  },
  "mg cloud technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MG Cloud Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mgcloudtechnologies",
    "mg-cloud-technologies",
@@ -26868,14 +25940,10 @@
   ]
  },
  "mgm resorts satellite": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MGM Resorts Satellite, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mgmresortssatellite",
    "mgm-resorts-satellite"
@@ -27099,14 +26167,10 @@
   ]
  },
  "mind and body garden a psychological": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Mind & Body Garden, A Psychological Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mindbodygardenapsychological",
    "mind-body-garden-a-psychological"
@@ -27176,14 +26240,10 @@
   ]
  },
  "mirafra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Mirafra Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mirafra"
   ]
@@ -27331,14 +26391,10 @@
   ]
  },
  "modernizing medicine": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Modernizing Medicine, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "modernizingmedicine",
    "modernizing-medicine"
@@ -27410,14 +26466,10 @@
   ]
  },
  "molson coors beverage": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Molson Coors Beverage Company USA LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "molsoncoorsbeverage",
    "molson-coors-beverage"
@@ -27482,14 +26534,10 @@
   ]
  },
  "montana state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Montana State University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "montanastateuniversity",
    "montana-state-university"
@@ -27675,14 +26723,18 @@
   ]
  },
  "motivity labs": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Motivity",
+    "confidence": "medium",
+    "job_count": 4,
+    "slug": "motivity"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "MOTIVITY LABS INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "motivitylabs",
    "motivity-labs",
@@ -27868,14 +26920,10 @@
   ]
  },
  "mtss": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MTSS Group Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "mtss"
   ]
@@ -27922,14 +26970,10 @@
   ]
  },
  "multiplan inc dba claritev": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "MultiPlan Inc. DBA Claritev Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "multiplanincdbaclaritev",
    "multiplan-inc-dba-claritev",
@@ -27950,14 +26994,10 @@
   ]
  },
  "musarubra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Musarubra US, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "musarubra",
    "trellix"
@@ -28084,14 +27124,18 @@
   ]
  },
  "nasdaq": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Nasdaq",
+    "confidence": "high",
+    "job_count": 136,
+    "slug": "nasdaq"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Nasdaq, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "nasdaq"
   ]
@@ -28626,14 +27670,10 @@
   ]
  },
  "new beginnings creator network": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "New Beginnings Creator Network Corp",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "newbeginningscreatornetwork",
    "new-beginnings-creator-network",
@@ -28676,14 +27716,10 @@
   ]
  },
  "new mexico institute of mining and technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "New Mexico Institute of Mining and Technology",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "newmexicoinstituteofminingtechnology",
    "new-mexico-institute-of-mining-technology",
@@ -29043,14 +28079,10 @@
   ]
  },
  "nexvanta": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "NEXVANTA LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "nexvanta"
   ]
@@ -29144,14 +28176,10 @@
   ]
  },
  "niktor it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Niktor IT Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "niktorit",
    "niktor-it"
@@ -29169,14 +28197,18 @@
   ]
  },
  "nimble robotics": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Nimble Robotics",
+    "confidence": "high",
+    "job_count": 32,
+    "slug": "nimblerobotics"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Nimble Robotics, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "nimblerobotics",
    "nimble-robotics",
@@ -29213,14 +28245,10 @@
   ]
  },
  "nitya software solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "NITYA SOFTWARE SOLUTIONS INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "nityasoftwaresolutions",
    "nitya-software-solutions",
@@ -29228,14 +28256,18 @@
   ]
  },
  "nivagen pharmaceuticals": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Nivagen Pharmaceuticals",
+    "confidence": "high",
+    "job_count": 18,
+    "slug": "nivagenpharmaceuticals"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "NIVAGEN PHARMACEUTICALS, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "nivagenpharmaceuticals",
    "nivagen-pharmaceuticals"
@@ -29337,14 +28369,10 @@
   ]
  },
  "nortek consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "NORTEK CONSULTING INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "nortekconsulting",
    "nortek-consulting",
@@ -29404,14 +28432,10 @@
   ]
  },
  "northeast montana health services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Northeast Montana Health Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "northeastmontanahealthservices",
    "northeast-montana-health-services",
@@ -29430,14 +28454,10 @@
   ]
  },
  "northern arizona university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Northern Arizona University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "northernarizonauniversity",
    "northern-arizona-university"
@@ -29514,14 +28534,10 @@
   ]
  },
  "norton rose fulbright": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "NORTON ROSE FULBRIGHT US LLP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "nortonrosefulbright",
    "norton-rose-fulbright"
@@ -29547,14 +28563,10 @@
   ]
  },
  "nova measuring instruments": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Nova Measuring Instruments Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "novameasuringinstruments",
    "nova-measuring-instruments"
@@ -29619,14 +28631,10 @@
   ]
  },
  "novo nordisk": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Novo Nordisk, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "novonordisk",
    "novo-nordisk"
@@ -29857,14 +28865,10 @@
   ]
  },
  "oakland university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Oakland University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "oaklanduniversity",
    "oakland-university"
@@ -29893,14 +28897,10 @@
   ]
  },
  "objects on net": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "OBJECTS ON NET, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "objectsonnet",
    "objects-on-net",
@@ -29918,14 +28918,10 @@
   ]
  },
  "ocean avenue veterinary hospital": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ocean Avenue Veterinary Hospital Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "oceanavenueveterinaryhospital",
    "ocean-avenue-veterinary-hospital"
@@ -29961,14 +28957,10 @@
   ]
  },
  "octans": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Octans LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "octans"
   ]
@@ -30101,14 +29093,10 @@
   ]
  },
  "omd": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "OMD USA LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "omd",
    "annalect"
@@ -30135,14 +29123,10 @@
   ]
  },
  "oncorre": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ONCORRE, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "oncorre"
   ]
@@ -30179,14 +29163,10 @@
   ]
  },
  "onix networking": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Onix Networking Corp.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "onixnetworking",
    "onix-networking"
@@ -30236,14 +29216,10 @@
   ]
  },
  "open systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Open Systems, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "opensystems",
    "open-systems",
@@ -30252,14 +29228,10 @@
   ]
  },
  "open systems international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Open Systems International, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "opensystemsinternational",
    "open-systems-international",
@@ -30515,14 +29487,10 @@
   ]
  },
  "origintek solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ORIGINTEK SOLUTIONS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "originteksolutions",
    "origintek-solutions",
@@ -30572,14 +29540,10 @@
   ]
  },
  "orsted north": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Orsted North America Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "orstednorth",
    "orsted-north"
@@ -30801,14 +29765,10 @@
   ]
  },
  "palindromtech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PalindromTech LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "palindromtech"
   ]
@@ -30844,14 +29804,10 @@
   ]
  },
  "panasonic automotive systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Panasonic Automotive Systems America, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "panasonicautomotivesystems",
    "panasonic-automotive-systems",
@@ -30913,14 +29869,10 @@
   ]
  },
  "pape dawson consulting engineers": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Pape-Dawson Consulting Engineers LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "papedawsonconsultingengineers",
    "pape-dawson-consulting-engineers",
@@ -30929,14 +29881,10 @@
   ]
  },
  "param healthcare and it services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Param Healthcare & IT services, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "paramhealthcareitservices",
    "param-healthcare-it-services",
@@ -31124,14 +30072,10 @@
   ]
  },
  "paylocity": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Paylocity Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "paylocity"
   ]
@@ -31157,14 +30101,10 @@
   ]
  },
  "pc connection": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PC Connection, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pcconnection",
    "pc-connection",
@@ -31334,28 +30274,20 @@
   ]
  },
  "perennial autonomy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Perennial Autonomy LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "perennialautonomy",
    "perennial-autonomy"
   ]
  },
  "perfect solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PERFECT SOLUTIONS GROUP INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "perfectsolutions",
    "perfect-solutions",
@@ -31471,14 +30403,10 @@
   ]
  },
  "pgh tech ladder": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PGH TECH LADDER LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pghtechladder",
    "pgh-tech-ladder",
@@ -31504,14 +30432,10 @@
   ]
  },
  "phenom people": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Phenom People, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "phenompeople",
    "phenom-people"
@@ -31538,14 +30462,10 @@
   ]
  },
  "physical therapy of the city": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Physical Therapy of the City, PC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "physicaltherapyofthecity",
    "physical-therapy-of-the-city",
@@ -31677,14 +30597,10 @@
   ]
  },
  "pintegra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PINTEGRA, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pintegra",
    "cloudtechys"
@@ -31742,14 +30658,10 @@
   ]
  },
  "pioneer medical": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Pioneer Medical Group, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pioneermedical",
    "pioneer-medical"
@@ -31768,28 +30680,20 @@
   ]
  },
  "pitney bowes": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Pitney Bowes Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pitneybowes",
    "pitney-bowes"
   ]
  },
  "pizza hut of": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Pizza Hut of America, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pizzahutof",
    "pizza-hut-of"
@@ -31823,14 +30727,10 @@
   ]
  },
  "planet ai inventions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PLANET AI INVENTIONS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "planetaiinventions",
    "planet-ai-inventions",
@@ -31918,14 +30818,10 @@
   ]
  },
  "pnk connections": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PNK Connections, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pnkconnections",
    "pnk-connections"
@@ -31981,14 +30877,10 @@
   ]
  },
  "populous": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Populous Group, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "populous"
   ]
@@ -32013,27 +30905,19 @@
   ]
  },
  "positive": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "POSITIVE GROUP LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "positive"
   ]
  },
  "postman": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Postman, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "postman"
   ]
@@ -32050,14 +30934,10 @@
   ]
  },
  "power integrations": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Power Integrations Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "powerintegrations",
    "power-integrations"
@@ -32106,14 +30986,10 @@
   ]
  },
  "precess medical derivatives": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "precess medical derivatives",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "precessmedicalderivatives",
    "precess-medical-derivatives"
@@ -32275,14 +31151,10 @@
   ]
  },
  "primera analytical solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Primera Analytical Solutions Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "primeraanalyticalsolutions",
    "primera-analytical-solutions",
@@ -32291,14 +31163,10 @@
   ]
  },
  "primestack staffing": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PRIMESTACK STAFFING LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "primestackstaffing",
    "primestack-staffing"
@@ -32399,14 +31267,10 @@
   ]
  },
  "procare pharmacy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ProCare Pharmacy LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "procarepharmacy",
    "procare-pharmacy"
@@ -32492,14 +31356,10 @@
   ]
  },
  "progyny": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Progyny, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "progyny"
   ]
@@ -32515,14 +31375,10 @@
   ]
  },
  "prolifics": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Prolifics Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "prolifics"
   ]
@@ -32591,14 +31447,10 @@
   ]
  },
  "providence health and services oregon": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Providence Health & Services - Oregon",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "providencehealthservicesoregon",
    "providence-health-services-oregon",
@@ -32637,14 +31489,10 @@
   ]
  },
  "prowise solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PROWISE SOLUTIONS INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "prowisesolutions",
    "prowise-solutions",
@@ -32699,14 +31547,10 @@
   ]
  },
  "pskw": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PSKW, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pskw",
    "connectiverx"
@@ -32722,14 +31566,10 @@
   ]
  },
  "public health trust of dade county florida": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PUBLIC HEALTH TRUST OF DADE COUNTY, FLORIDA",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "publichealthtrustofdadecountyflorida",
    "public-health-trust-of-dade-county-florida",
@@ -32816,14 +31656,10 @@
   ]
  },
  "pvk": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "PVK Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "pvk"
   ]
@@ -33039,14 +31875,10 @@
   ]
  },
  "quant dynamics solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Quant Dynamics Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "quantdynamicssolutions",
    "quant-dynamics-solutions",
@@ -33104,28 +31936,20 @@
   ]
  },
  "quantumscape battery": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "QuantumScape Battery, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "quantumscapebattery",
    "quantumscape-battery"
   ]
  },
  "quartet": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "QUARTET LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "quartet",
    "quartetai",
@@ -33180,28 +32004,20 @@
   ]
  },
  "quiddity infotech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Quiddity Infotech, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "quiddityinfotech",
    "quiddity-infotech"
   ]
  },
  "quinn emanuel urquhart and sullivan": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Quinn Emanuel Urquhart & Sullivan",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "quinnemanuelurquhartsullivan",
    "quinn-emanuel-urquhart-sullivan"
@@ -33243,14 +32059,10 @@
   ]
  },
  "qwest": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Qwest Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "qwest",
    "centurylinkqc",
@@ -33267,14 +32079,10 @@
   ]
  },
  "r and l carriers shared services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "R&L Carriers Shared Services, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rlcarrierssharedservices",
    "r-l-carriers-shared-services",
@@ -33283,14 +32091,10 @@
   ]
  },
  "r r donnelley and sons": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "R.R. Donnelley & Sons Company",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rrdonnelleysons",
    "r-r-donnelley-sons"
@@ -33430,14 +32234,10 @@
   ]
  },
  "ragan consulting solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "RAGAN CONSULTING SOLUTIONS, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "raganconsultingsolutions",
    "ragan-consulting-solutions",
@@ -33455,14 +32255,10 @@
   ]
  },
  "ramboll americas engineering solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ramboll Americas Engineering Solutions, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rambollamericasengineeringsolutions",
    "ramboll-americas-engineering-solutions",
@@ -33481,14 +32277,10 @@
   ]
  },
  "ramps international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "RAMPS INTERNATIONAL, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rampsinternational",
    "ramps-international",
@@ -33518,14 +32310,10 @@
   ]
  },
  "randstad general partner": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Randstad General Partner (US) LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "randstadgeneralpartner",
    "randstad-general-partner"
@@ -33613,14 +32401,10 @@
   ]
  },
  "rayven it solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "RAYVEN IT SOLUTIONS LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rayvenitsolutions",
    "rayven-it-solutions",
@@ -33658,14 +32442,10 @@
   ]
  },
  "reaching all minds academy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Reaching All Minds Academy",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "reachingallmindsacademy",
    "reaching-all-minds-academy"
@@ -33747,14 +32527,10 @@
   ]
  },
  "reddington consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Reddington Consulting Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "reddingtonconsulting",
    "reddington-consulting",
@@ -33779,14 +32555,10 @@
   ]
  },
  "redfin": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Redfin Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "redfin"
   ]
@@ -33841,14 +32613,10 @@
   ]
  },
  "reform it solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "REFORM IT SOLUTIONS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "reformitsolutions",
    "reform-it-solutions",
@@ -34066,14 +32834,10 @@
   ]
  },
  "rent a center texas": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Rent-a-Center Texas, LP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rentacentertexas",
    "rent-a-center-texas"
@@ -34097,14 +32861,10 @@
   ]
  },
  "republic services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Republic Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "republicservices",
    "republic-services",
@@ -34122,28 +32882,20 @@
   ]
  },
  "research foundation for mental hygiene": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Research Foundation for Mental Hygiene, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "researchfoundationformentalhygiene",
    "research-foundation-for-mental-hygiene"
   ]
  },
  "research foundation for suny albany": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Research Foundation for SUNY Albany",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "researchfoundationforsunyalbany",
    "research-foundation-for-suny-albany"
@@ -34271,14 +33023,10 @@
   ]
  },
  "retail services and systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Retail Services and Systems, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "retailservicessystems",
    "retail-services-systems",
@@ -34366,14 +33114,18 @@
   ]
  },
  "rhombus power": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Rhombus Power, Inc.",
+    "confidence": "high",
+    "job_count": 13,
+    "slug": "rhombuspower"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Rhombus Power, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "rhombuspower",
    "rhombus-power"
@@ -34662,14 +33414,18 @@
   ]
  },
  "roboforce": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "RoboForce",
+    "confidence": "high",
+    "job_count": 17,
+    "slug": "roboforce"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "RoboForce Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "roboforce"
   ]
@@ -34742,14 +33498,10 @@
   ]
  },
  "rocket close": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Rocket Close, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rocketclose",
    "rocket-close"
@@ -34836,14 +33588,10 @@
   ]
  },
  "rolls royce solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Rolls-Royce Solutions America Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rollsroycesolutions",
    "rolls-royce-solutions",
@@ -34873,28 +33621,20 @@
   ]
  },
  "rowan university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Rowan University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "rowanuniversity",
    "rowan-university"
   ]
  },
  "royal bank of canada": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Royal Bank of Canada US",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "royalbankofcanada",
    "royal-bank-of-canada"
@@ -35127,14 +33867,10 @@
   ]
  },
  "s3staffingusa": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "S3STAFFINGUSA INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "s3staffingusa"
   ]
@@ -35172,14 +33908,10 @@
   ]
  },
  "saas global solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SAAS Global Solutions, LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "saasglobalsolutions",
    "saas-global-solutions",
@@ -35187,14 +33919,10 @@
   ]
  },
  "sabre glbl": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sabre GLBL Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sabreglbl",
    "sabre-glbl"
@@ -35250,14 +33978,10 @@
   ]
  },
  "saggi solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Saggi Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "saggisolutions",
    "saggi-solutions",
@@ -35288,14 +34012,10 @@
   ]
  },
  "sai advanced power solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SAI Advanced Power Solutions Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "saiadvancedpowersolutions",
    "sai-advanced-power-solutions",
@@ -35418,28 +34138,20 @@
   ]
  },
  "salk institute for biological studies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "The Salk Institute for Biological Studies",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "salkinstituteforbiologicalstudies",
    "salk-institute-for-biological-studies"
   ]
  },
  "saltzman tanis pittell levin and jacobson": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Saltzman, Tanis, Pittell, Levin and Jacobson LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "saltzmantanispittelllevinjacobson",
    "saltzman-tanis-pittell-levin-jacobson",
@@ -35448,14 +34160,10 @@
   ]
  },
  "sam houston state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sam Houston State University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "samhoustonstateuniversity",
    "sam-houston-state-university",
@@ -35548,14 +34256,10 @@
   ]
  },
  "san diego state university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "San Diego State University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sandiegostateuniversity",
    "san-diego-state-university"
@@ -35593,14 +34297,10 @@
   ]
  },
  "sanctityinternational": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SANCTITYINTERNATIONAL LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sanctityinternational"
   ]
@@ -35690,27 +34390,19 @@
   ]
  },
  "sanquest": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SanQuest, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sanquest"
   ]
  },
  "sanra solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sanra Solutions, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sanrasolutions",
    "sanra-solutions",
@@ -35847,14 +34539,10 @@
   ]
  },
  "sara software systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sara Software Systems LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sarasoftwaresystems",
    "sara-software-systems",
@@ -36025,14 +34713,10 @@
   ]
  },
  "savvyan technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Savvyan Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "savvyantechnologies",
    "savvyan-technologies",
@@ -36070,14 +34754,10 @@
   ]
  },
  "sbp consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SBP Consulting Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sbpconsulting",
    "sbp-consulting",
@@ -36173,14 +34853,10 @@
   ]
  },
  "schrodinger": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Schrodinger, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "schrodinger"
   ]
@@ -36228,14 +34904,10 @@
   ]
  },
  "scor global life americas reinsurance": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SCOR Global Life Americas Reinsurance Company",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "scorgloballifeamericasreinsurance",
    "scor-global-life-americas-reinsurance",
@@ -36354,14 +35026,18 @@
   ]
  },
  "seatgeek": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "SeatGeek",
+    "confidence": "high",
+    "job_count": 36,
+    "slug": "seatgeek"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "SeatGeek, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "seatgeek"
   ]
@@ -36552,14 +35228,10 @@
   ]
  },
  "service oriented solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Service Oriented Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "serviceorientedsolutions",
    "service-oriented-solutions",
@@ -36703,14 +35375,10 @@
   ]
  },
  "shein technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SHEIN Technology LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sheintechnology",
    "shein-technology",
@@ -36766,14 +35434,10 @@
   ]
  },
  "shoubii consulting": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Shoubii Consulting Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "shoubiiconsulting",
    "shoubii-consulting",
@@ -36781,14 +35445,10 @@
   ]
  },
  "shure": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Shure Incorporated",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "shure"
   ]
@@ -37001,14 +35661,10 @@
   ]
  },
  "sigmago solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sigmago Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sigmagosolutions",
    "sigmago-solutions",
@@ -37064,14 +35720,10 @@
   ]
  },
  "sim infotech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sim Infotech, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "siminfotech",
    "sim-infotech"
@@ -37088,14 +35740,18 @@
   ]
  },
  "simpson gumpertz and heger": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Simpson Gumpertz & Heger",
+    "confidence": "high",
+    "job_count": 106,
+    "slug": "simpsongumpertzheger"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Simpson Gumpertz & Heger Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "simpsongumpertzheger",
    "simpson-gumpertz-heger"
@@ -37122,14 +35778,10 @@
   ]
  },
  "sinfralogix": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sinfralogix LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sinfralogix"
   ]
@@ -37155,14 +35807,10 @@
   ]
  },
  "sira soft solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sira Soft Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sirasoftsolutions",
    "sira-soft-solutions",
@@ -37240,14 +35888,10 @@
   ]
  },
  "six continents hotels inc intercontinental hotels": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Six Continents Hotels, Inc. (InterContinental Hotels Group)",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sixcontinentshotelsincintercontinentalhotels",
    "six-continents-hotels-inc-intercontinental-hotels",
@@ -37417,14 +36061,10 @@
   ]
  },
  "sligo software solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sligo Software Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sligosoftwaresolutions",
    "sligo-software-solutions",
@@ -37555,14 +36195,10 @@
   ]
  },
  "smart it frame": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SMART IT FRAME LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "smartitframe",
    "smart-it-frame"
@@ -37606,14 +36242,10 @@
   ]
  },
  "smartsoft international": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Smartsoft International Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "smartsoftinternational",
    "smartsoft-international",
@@ -37865,14 +36497,10 @@
   ]
  },
  "softtune technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SOFTTUNE TECHNOLOGIES INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "softtunetechnologies",
    "softtune-technologies",
@@ -37958,27 +36586,19 @@
   ]
  },
  "solvency": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Solvency, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "solvency"
   ]
  },
  "solware it technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Solware IT Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "solwareittechnologies",
    "solware-it-technologies",
@@ -37987,14 +36607,10 @@
   ]
  },
  "somireddy law": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Somireddy Law Group PLLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "somireddylaw",
    "somireddy-law",
@@ -38120,14 +36736,10 @@
   ]
  },
  "south dakota school of mines and technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "South Dakota School of Mines and Technology",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "southdakotaschoolofminestechnology",
    "south-dakota-school-of-mines-technology",
@@ -38316,14 +36928,10 @@
   ]
  },
  "spi cloud systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SPI Cloud Systems LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "spicloudsystems",
    "spi-cloud-systems",
@@ -38343,14 +36951,10 @@
   ]
  },
  "spino": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SPINO, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "spino"
   ]
@@ -38464,14 +37068,18 @@
   ]
  },
  "squarespace": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Squarespace",
+    "confidence": "high",
+    "job_count": 24,
+    "slug": "squarespace"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "SQUARESPACE, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "squarespace"
   ]
@@ -38486,28 +37094,20 @@
   ]
  },
  "sree infotech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SREE INFOTECH LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sreeinfotech",
    "sree-infotech"
   ]
  },
  "sree infoteck": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SREE INFOTECK LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sreeinfoteck",
    "sree-infoteck"
@@ -38576,14 +37176,10 @@
   ]
  },
  "sriven technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SRIVEN TECHNOLOGIES, LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sriventechnologies",
    "sriven-technologies",
@@ -38625,14 +37221,10 @@
   ]
  },
  "ssa data solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SSA Data Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ssadatasolutions",
    "ssa-data-solutions",
@@ -38663,14 +37255,10 @@
   ]
  },
  "ssquaressoft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SSQUARESSOFT LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ssquaressoft"
   ]
@@ -38707,14 +37295,10 @@
   ]
  },
  "st luke s physician": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "St. Luke's Physician Group, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stlukesphysician",
    "st-luke-s-physician"
@@ -38753,27 +37337,19 @@
   ]
  },
  "stackintel": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "StackIntel LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stackintel"
   ]
  },
  "stacklogy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "STACKLOGY INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stacklogy"
   ]
@@ -39028,14 +37604,10 @@
   ]
  },
  "state university of new york at binghamton": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "STATE UNIVERSITY OF NEW YORK AT BINGHAMTON",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stateuniversityofnewyorkatbinghamton",
    "state-university-of-new-york-at-binghamton"
@@ -39088,14 +37660,10 @@
   ]
  },
  "steck systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "STECK SYSTEMS, INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stecksystems",
    "steck-systems",
@@ -39103,27 +37671,19 @@
   ]
  },
  "stefanini": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Stefanini, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stefanini"
   ]
  },
  "stellar it solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Stellar IT Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stellaritsolutions",
    "stellar-it-solutions",
@@ -39191,14 +37751,10 @@
   ]
  },
  "stevens institute of technology": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Stevens Institute of Technology",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stevensinstituteoftechnology",
    "stevens-institute-of-technology",
@@ -39267,28 +37823,20 @@
   ]
  },
  "stowers institute for medical research": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Stowers Institute for Medical Research",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stowersinstituteformedicalresearch",
    "stowers-institute-for-medical-research"
   ]
  },
  "strata solar": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Strata Solar, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "stratasolar",
    "strata-solar",
@@ -39309,14 +37857,10 @@
   ]
  },
  "strategic it experts": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Strategic IT Experts, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "strategicitexperts",
    "strategic-it-experts"
@@ -39358,14 +37902,10 @@
   ]
  },
  "strategy": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Strategy Incorporated",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "strategy"
   ]
@@ -39527,14 +38067,10 @@
   ]
  },
  "sumitomo pharma": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sumitomo Pharma America, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sumitomopharma",
    "sumitomo-pharma"
@@ -39551,14 +38087,10 @@
   ]
  },
  "sun life financial u s services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sun Life Financial (U.S.) Services Company, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sunlifefinancialusservices",
    "sun-life-financial-u-s-services",
@@ -39577,14 +38109,10 @@
   ]
  },
  "sunday robotics": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Sunday Robotics, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sundayrobotics",
    "sunday-robotics"
@@ -39601,14 +38129,10 @@
   ]
  },
  "suniksha technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Suniksha Technologies LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sunikshatechnologies",
    "suniksha-technologies",
@@ -39616,14 +38140,10 @@
   ]
  },
  "sunlight technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SunLight Technologies Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sunlighttechnologies",
    "sunlight-technologies",
@@ -39674,14 +38194,10 @@
   ]
  },
  "sunus": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SUNUS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "sunus"
   ]
@@ -39729,14 +38245,10 @@
   ]
  },
  "sv it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SV IT INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "svit",
    "sv-it",
@@ -39767,14 +38279,10 @@
   ]
  },
  "svastha infotech": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SVASTHA INFOTECH INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "svasthainfotech",
    "svastha-infotech"
@@ -39988,14 +38496,10 @@
   ]
  },
  "synersys technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Synersys Technologies, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "synersystechnologies",
    "synersys-technologies",
@@ -40091,14 +38595,10 @@
   ]
  },
  "systemsoft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "SYSTEMSOFT INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "systemsoft"
   ]
@@ -40145,14 +38645,10 @@
   ]
  },
  "tailstorm health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tailstorm Health, Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tailstormhealth",
    "tailstorm-health",
@@ -40181,14 +38677,10 @@
   ]
  },
  "talents r": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TALENTS R US LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "talentsr",
    "talents-r"
@@ -40247,14 +38739,10 @@
   ]
  },
  "tapestry": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tapestry, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tapestry"
   ]
@@ -40355,14 +38843,10 @@
   ]
  },
  "tcw": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TCW LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tcw"
   ]
@@ -40430,28 +38914,20 @@
   ]
  },
  "team soft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Team-Soft LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "teamsoft",
    "team-soft"
   ]
  },
  "teamitserve": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Teamitserve Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "teamitserve",
    "teamitserveusa"
@@ -40540,14 +39016,10 @@
   ]
  },
  "tech vista": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tech Vista LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "techvista",
    "tech-vista",
@@ -40583,14 +39055,10 @@
   ]
  },
  "techempo": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TechEmpo Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "techempo"
   ]
@@ -40607,14 +39075,10 @@
   ]
  },
  "techgroup": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TECHGROUP AMERICA INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "techgroup"
   ]
@@ -40720,14 +39184,10 @@
   ]
  },
  "technology square": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Technology Square inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "technologysquare",
    "technology-square",
@@ -40757,14 +39217,10 @@
   ]
  },
  "technosoft services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Technosoft Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "technosoftservices",
    "technosoft-services",
@@ -40772,14 +39228,10 @@
   ]
  },
  "technova systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Technova Systems, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "technovasystems",
    "technova-systems",
@@ -40983,14 +39435,10 @@
   ]
  },
  "tek yantra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tek Yantra Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tekyantra",
    "tek-yantra"
@@ -41015,14 +39463,10 @@
   ]
  },
  "tekbasic": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TEKBASIC, LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tekbasic"
   ]
@@ -41126,14 +39570,10 @@
   ]
  },
  "teknowleap": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TEKNOWLEAP INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "teknowleap"
   ]
@@ -41189,14 +39629,10 @@
   ]
  },
  "teksystems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TEKsystems, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "teksystems"
   ]
@@ -41423,14 +39859,10 @@
   ]
  },
  "teslac it solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Teslac IT Solutions LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "teslacitsolutions",
    "teslac-it-solutions",
@@ -41459,14 +39891,10 @@
   ]
  },
  "texans it services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Texans IT Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "texansitservices",
    "texans-it-services",
@@ -41568,14 +39996,10 @@
   ]
  },
  "thales dis cpl": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Thales DIS CPL USA, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "thalesdiscpl",
    "thales-dis-cpl"
@@ -41665,14 +40089,10 @@
   ]
  },
  "thirthasoft": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ThirthaSoft, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "thirthasoft"
   ]
@@ -41740,14 +40160,10 @@
   ]
  },
  "thoughtwave software and solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Thoughtwave Software and Solutions Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "thoughtwavesoftwaresolutions",
    "thoughtwave-software-solutions",
@@ -41755,14 +40171,10 @@
   ]
  },
  "thryv": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "THRYV, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "thryv"
   ]
@@ -41785,42 +40197,30 @@
   ]
  },
  "tia infotek": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TIA INFOTEK INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tiainfotek",
    "tia-infotek"
   ]
  },
  "tidalhealth specialty care": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TidalHealth Specialty Care, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tidalhealthspecialtycare",
    "tidalhealth-specialty-care"
   ]
  },
  "tiffany and": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TIFFANY & CO.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tiffany"
   ]
@@ -41879,14 +40279,10 @@
   ]
  },
  "timesoft solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TIMESOFT SOLUTIONS LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "timesoftsolutions",
    "timesoft-solutions",
@@ -41903,14 +40299,10 @@
   ]
  },
  "tiospa zina tribal school": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tiospa Zina Tribal School",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tiospazinatribalschool",
    "tiospa-zina-tribal-school"
@@ -41937,14 +40329,10 @@
   ]
  },
  "tnp systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TNP SYSTEMS, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tnpsystems",
    "tnp-systems",
@@ -41990,14 +40378,10 @@
   ]
  },
  "tools for humanity": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Tools for Humanity Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "toolsforhumanity",
    "tools-for-humanity"
@@ -42046,14 +40430,18 @@
   ]
  },
  "toshiba global commerce solutions": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Toshiba Global Commerce Solutions - External",
+    "confidence": "medium",
+    "job_count": 89,
+    "slug": "toshibaglobalcommercesolutions"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Toshiba Global Commerce Solutions, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "toshibaglobalcommercesolutions",
    "toshiba-global-commerce-solutions",
@@ -42231,14 +40619,10 @@
   ]
  },
  "trendset it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Trendset IT Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "trendsetit",
    "trendset-it"
@@ -42255,14 +40639,10 @@
   ]
  },
  "treta it": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TRETA IT INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "tretait",
    "treta-it"
@@ -42303,14 +40683,10 @@
   ]
  },
  "triesten technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "TRIESTEN TECHNOLOGIES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "triestentechnologies",
    "triesten-technologies",
@@ -42520,14 +40896,18 @@
   ]
  },
  "truveta": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Truveta",
+    "confidence": "high",
+    "job_count": 33,
+    "slug": "truveta"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Truveta, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "truveta"
   ]
@@ -42936,14 +41316,10 @@
   ]
  },
  "ucovy connects": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ucovy Connects Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ucovyconnects",
    "ucovy-connects"
@@ -43006,28 +41382,20 @@
   ]
  },
  "ultium cells": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ultium Cells LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ultiumcells",
    "ultium-cells"
   ]
  },
  "ultra clean technology systems and service": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Ultra Clean Technology Systems and Service, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ultracleantechnologysystemsservice",
    "ultra-clean-technology-systems-service",
@@ -43128,14 +41496,10 @@
   ]
  },
  "unika health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Unika Health Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "unikahealth",
    "unika-health",
@@ -43195,14 +41559,10 @@
   ]
  },
  "united airlines": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "United Airlines, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "unitedairlines",
    "united-airlines"
@@ -43311,14 +41671,10 @@
   ]
  },
  "united tekinfo hub": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "UNITED TEKINFO HUB LLC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "unitedtekinfohub",
    "united-tekinfo-hub"
@@ -43367,14 +41723,10 @@
   ]
  },
  "universal system technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Universal System Technologies, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "universalsystemtechnologies",
    "universal-system-technologies",
@@ -43427,14 +41779,10 @@
   ]
  },
  "university medical center": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "University Medical Center, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "universitymedicalcenter",
    "university-medical-center",
@@ -43915,14 +42263,10 @@
   ]
  },
  "university of maryland medical system": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "University of Maryland Medical System Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "universityofmarylandmedicalsystem",
    "university-of-maryland-medical-system"
@@ -44531,14 +42875,10 @@
   ]
  },
  "university of wisconsin milwaukee": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "University of Wisconsin-Milwaukee",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "universityofwisconsinmilwaukee",
    "university-of-wisconsin-milwaukee"
@@ -44557,14 +42897,10 @@
   ]
  },
  "university of wisconsin whitewater": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "University of Wisconsin-Whitewater",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "universityofwisconsinwhitewater",
    "university-of-wisconsin-whitewater"
@@ -44603,14 +42939,10 @@
   ]
  },
  "unmc physicians": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "UNMC Physicians",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "unmcphysicians",
    "unmc-physicians",
@@ -44753,14 +43085,10 @@
   ]
  },
  "urpan technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Urpan Technologies INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "urpantechnologies",
    "urpan-technologies",
@@ -44922,14 +43250,10 @@
   ]
  },
  "uworld": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "UWorld, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "uworld"
   ]
@@ -45303,27 +43627,19 @@
   ]
  },
  "vedainfo": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Vedainfo, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vedainfo"
   ]
  },
  "veeam vaas": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Veeam VaaS Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "veeamvaas",
    "veeam-vaas"
@@ -45391,14 +43707,10 @@
   ]
  },
  "vensit": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VENSIT CORP",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vensit"
   ]
@@ -45472,14 +43784,10 @@
   ]
  },
  "verily health": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Verily Health Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "verilyhealth",
    "verily-health",
@@ -45578,14 +43886,10 @@
   ]
  },
  "versant media": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Versant Media, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "versantmedia",
    "versant-media"
@@ -45630,14 +43934,10 @@
   ]
  },
  "vertiv": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Vertiv Corporation",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vertiv"
   ]
@@ -45654,14 +43954,10 @@
   ]
  },
  "vertraus": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Vertraus Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vertraus"
   ]
@@ -45821,14 +44117,10 @@
   ]
  },
  "viewvertical technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VIEWVERTICAL TECHNOLOGIES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "viewverticaltechnologies",
    "viewvertical-technologies",
@@ -46044,14 +44336,10 @@
   ]
  },
  "vishglo infosolutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VISHGLO INFOSOLUTIONS INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vishgloinfosolutions",
    "vishglo-infosolutions"
@@ -46072,14 +44360,10 @@
   ]
  },
  "vision square": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Vision Square Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "visionsquare",
    "vision-square"
@@ -46160,14 +44444,10 @@
   ]
  },
  "visual technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VISUAL TECHNOLOGIES LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "visualtechnologies",
    "visual-technologies",
@@ -46229,14 +44509,10 @@
   ]
  },
  "vkore solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VKore Solutions, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vkoresolutions",
    "vkore-solutions",
@@ -46352,14 +44628,10 @@
   ]
  },
  "vstrs llc dba tekglobal": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "VSTRS LLC DBA TekGlobal",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vstrsllcdbatekglobal",
    "vstrs-llc-dba-tekglobal",
@@ -46400,14 +44672,10 @@
   ]
  },
  "vypra": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Vypra Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "vypra"
   ]
@@ -46490,14 +44758,10 @@
   ]
  },
  "w3global": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "W3Global, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "w3global"
   ]
@@ -46680,14 +44944,10 @@
   ]
  },
  "washington university in st louis": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Washington University in St. Louis",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "washingtonuniversityinstlouis",
    "washington-university-in-st-louis"
@@ -46814,14 +45074,10 @@
   ]
  },
  "webber": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Webber, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "webber"
   ]
@@ -46838,14 +45094,10 @@
   ]
  },
  "webject systems": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Webject Systems Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "webjectsystems",
    "webject-systems",
@@ -46933,14 +45185,10 @@
   ]
  },
  "wellspan medical": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Wellspan Medical Group",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "wellspanmedical",
    "wellspan-medical",
@@ -46999,14 +45247,10 @@
   ]
  },
  "wesleyan university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Wesleyan University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "wesleyanuniversity",
    "wesleyan-university"
@@ -47047,14 +45291,10 @@
   ]
  },
  "west penn allegheny health system": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "West Penn Allegheny Health System",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "westpennalleghenyhealthsystem",
    "west-penn-allegheny-health-system",
@@ -47063,14 +45303,10 @@
   ]
  },
  "west pharmaceutical services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "West Pharmaceutical Services, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "westpharmaceuticalservices",
    "west-pharmaceutical-services",
@@ -47155,14 +45391,10 @@
   ]
  },
  "western kentucky university": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Western Kentucky University",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "westernkentuckyuniversity",
    "western-kentucky-university"
@@ -47262,14 +45494,10 @@
   ]
  },
  "whiztek": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Whiztek Corp",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "whiztek",
    "sirigiri"
@@ -47448,14 +45676,10 @@
   ]
  },
  "wipro connected services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "WIPRO CONNECTED SERVICES INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "wiproconnectedservices",
    "wipro-connected-services",
@@ -47570,14 +45794,18 @@
   ]
  },
  "woolpert": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Woolpert",
+    "confidence": "high",
+    "job_count": 93,
+    "slug": "woolpert"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "Woolpert Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "woolpert"
   ]
@@ -47705,14 +45933,10 @@
   ]
  },
  "wwex franchise": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "WWEX Franchise Holdings, LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "wwexfranchise",
    "wwex-franchise"
@@ -47862,14 +46086,10 @@
   ]
  },
  "xylem services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Xylem Services USA LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "xylemservices",
    "xylem-services",
@@ -48095,14 +46315,10 @@
   ]
  },
  "z3 technologies": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Z3 TECHNOLOGIES INC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "z3technologies",
    "z3-technologies",
@@ -48182,14 +46398,10 @@
   ]
  },
  "zenith services": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "Zenith Services Inc",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "zenithservices",
    "zenith-services",
@@ -48232,14 +46444,18 @@
   ]
  },
  "zestfinance": {
-  "attempts": 1,
-  "boards": [],
+  "boards": [
+   {
+    "ats": "greenhouse",
+    "board_name": "Zest AI",
+    "confidence": "high",
+    "job_count": 1,
+    "slug": "zestai"
+   }
+  ],
   "checked": "2026-12-16",
   "employer_name": "ZestFinance, Inc.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "found",
   "tried": [
    "zestfinance",
    "zestai",
@@ -48308,14 +46524,10 @@
   ]
  },
  "ziddos": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ZIDDOS, INC.",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "ziddos"
   ]
@@ -48439,14 +46651,10 @@
   ]
  },
  "zodha solutions": {
-  "attempts": 1,
   "boards": [],
   "checked": "2026-12-16",
   "employer_name": "ZODHA SOLUTIONS LLC",
-  "failed_ats": [
-   "greenhouse"
-  ],
-  "status": "error",
+  "status": "not_found",
   "tried": [
    "zodhasolutions",
    "zodha-solutions",
