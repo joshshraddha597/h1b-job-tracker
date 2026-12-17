@@ -175,7 +175,8 @@ def test_diff_baseline_then_new_jobs():
 
 
 @pytest.mark.parametrize("loc,ok", [
-    ("San Francisco, CA", True), ("Austin, Texas", True), ("Remote", True), ("Remote - US", True),
+    ("San Francisco, CA", True), ("Toronto, ON, CA", False), ("Vancouver, BC, CA; Seattle, WA", True),
+    ("Austin, Texas", True), ("Remote", True), ("Remote - US", True),
     ("Remote, Canada", False), ("Toronto, Canada", False), ("Bengaluru, India", False),
     ("London, UK", False), ("", True), ("New York City", True), ("Chicago", True),
     ("San Francisco", True), ("Dublin", False), ("Singapore", False), ("Remote - India", False),

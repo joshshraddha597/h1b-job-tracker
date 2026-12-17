@@ -52,10 +52,15 @@ _NON_US = re.compile(
     r"Beijing|Shenzhen|Manila|Brussels|Bucharest|Vilnius|Riga|Budapest|Prague|Vienna|Oslo|Helsinki|Athens|Cluj|CDMX|Guadalajara|Monterrey|Calgary|Edinburgh|Manchester|Mexico City|Bogota|Bogotá|Buenos Aires)\b", re.I)
 
 
+_CANADA = re.compile(r"\b(ON|BC|QC|AB|MB|NS|NB|NL|PE|SK)\s*,\s*(CA|CAN|Canada)\b")
+
+
 def is_us_location(loc: str) -> bool:
     """US/Remote/unknown -> True; clearly non-US -> False. Errs on the side of keeping a job."""
     if not loc or not loc.strip():
         return True
+    if _CANADA.search(loc) and not _US_WORDS.search(loc):
+        return False  # "Toronto, ON, CA": CA is Canada here, not California
     if _US_CODES.search(loc) or _US_WORDS.search(loc):
         return True   # also covers mixed "New York; London"
     return not _NON_US.search(loc)
