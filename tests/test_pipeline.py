@@ -490,6 +490,14 @@ class WebResp:
         self.raw = io.BytesIO(body.encode())
         self.raw.read = (lambda n=-1, decode_content=True, _r=self.raw: io.BytesIO.read(_r, n))
 
+    def iter_content(self, n):
+        data = self.text.encode()
+        for k in range(0, len(data), n):
+            yield data[k:k + n]
+
+    def close(self):
+        pass
+
     def json(self):
         return self._payload
 
@@ -668,3 +676,18 @@ def test_watchlist(tmp_path):
     assert out == {"top": 2, "automatic": 1, "manual": 1}
     assert "| 1 | ACME SYSTEMS LLC | 9 | careers page found" in text and "f_TPR=r86400" in text
     assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | 50 | greenhouse |" in text
+
+
+def test_page_reads_are_capped_in_time():
+    import time
+    from h1b_tracker import website
+
+    class Trickle(WebResp):
+        def iter_content(self, n):
+            while True:
+                time.sleep(0.05)
+                yield b"x"
+
+    start = time.monotonic()
+    body = website._read_capped(Trickle("https://slow.example/"), seconds=0.3)
+    assert 0 < len(body) < 20 and time.monotonic() - start < 2

@@ -32,6 +32,21 @@ from .search import parse_board_url, verify
 log = logging.getLogger(__name__)
 TIMEOUT = 8
 MAX_BYTES = 1_500_000
+PAGE_SECONDS = 20  # wall-clock cap per page: TIMEOUT alone doesn't stop a server trickling bytes
+
+
+def _read_capped(r, max_bytes: int = MAX_BYTES, seconds: float = PAGE_SECONDS) -> bytes:
+    """Read a streamed response, giving up after max_bytes or `seconds` in total."""
+    start, chunks, size = time.monotonic(), [], 0
+    try:
+        for chunk in r.iter_content(65536):
+            chunks.append(chunk)
+            size += len(chunk)
+            if size >= max_bytes or time.monotonic() - start > seconds:
+                break
+    finally:
+        r.close()
+    return b"".join(chunks)[:max_bytes]
 
 # Hiring platforms we can't read yet: recorded so we can see which are worth adding.
 OTHER_ATS = {
@@ -86,8 +101,10 @@ class _Robots:
         if base not in self.cache:
             rp = RobotFileParser()
             try:
-                r = self.session.get(base + "/robots.txt", timeout=TIMEOUT)
-                rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+                r = self.session.get(base + "/robots.txt", timeout=TIMEOUT, stream=True)
+                ok = r.status_code == 200
+                text = _read_capped(r, 500_000, 10).decode(r.encoding or "utf-8", "replace")
+                rp.parse(text.splitlines() if ok else [])
             except Exception:
                 rp.parse([])
             self.cache[base] = rp
@@ -101,8 +118,9 @@ def _get_html(session, robots: _Robots, url: str) -> tuple[str, str] | None:
         r = session.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True,
                         headers={"Accept": "text/html,application/xhtml+xml"})
         if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            r.close()
             return None
-        body = r.raw.read(MAX_BYTES, decode_content=True).decode(r.encoding or "utf-8", "replace")
+        body = _read_capped(r).decode(r.encoding or "utf-8", "replace")
         return r.url, body
     except Exception:
         return None
