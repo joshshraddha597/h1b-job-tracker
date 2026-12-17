@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from pathlib import Path
@@ -91,7 +92,8 @@ def discover_company(session, company: dict, max_candidates: int = 4,
 
 def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None = None,
                   recheck_days: int = 30, workers: int = 16, today: date | None = None,
-                  search_limit: int = 0, search_provider=None, research_days: int = 90) -> dict:
+                  search_limit: int = 0, search_provider=None, research_days: int = 90,
+                  deadline: float | None = None) -> dict:
     """Probe job boards for companies not yet in boards.json (or stale not-found entries)."""
     today = today or date.today()
     boards = load_json(boards_path, {})
@@ -109,32 +111,37 @@ def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None
 
     session = make_session()
     done = 0
+
+    def job(c):
+        prev = boards.get(c["company_key"]) or {}
+        # After a partial failure, only re-probe the job boards that were unreachable.
+        only = prev.get("failed_ats") if prev.get("status") == "error" else None
+        return discover_company(session, c, only=only)
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        def job(c):
-            prev = boards.get(c["company_key"]) or {}
-            # After a partial failure, only re-probe the job boards that were unreachable.
-            only = prev.get("failed_ats") if prev.get("status") == "error" else None
-            return discover_company(session, c, only=only)
-        futures = {pool.submit(job, c): c for c in todo}
-        for fut in as_completed(futures):
-            c = futures[fut]
-            result = fut.result()
-            result.update(employer_name=c["employer_name"], checked=today.isoformat())
-            prev = boards.get(c["company_key"]) or {}
-            if result["status"] == "error":
-                result["attempts"] = prev.get("attempts", 0) + 1 if prev.get("status") == "error" else 1
-                if result["attempts"] >= MAX_ATTEMPTS:
-                    # Give up on the unreachable ATS; the rest were probed with no hit.
-                    result["status"] = "not_found"
-                    result["unreachable_ats"] = result.pop("failed_ats", [])
-            for keep in ("searched", "careers_url"):  # don't forget earlier search results
-                if keep in prev and keep not in result:
-                    result[keep] = prev[keep]
-            boards[c["company_key"]] = result
-            done += 1
-            if done % 100 == 0:
-                log.info("  %d/%d done", done, len(todo))
-                save_json(boards_path, boards)  # checkpoint for long runs
+        for start in range(0, len(todo), workers * 4):
+            if deadline and time.monotonic() > deadline:
+                log.info("  time budget used up after %d companies; continuing next run", done)
+                todo = todo[:done]
+                break
+            chunk = todo[start:start + workers * 4]
+            futures = {pool.submit(job, c): c for c in chunk}
+            for fut in as_completed(futures):
+                c = futures[fut]
+                result = fut.result()
+                result.update(employer_name=c["employer_name"], checked=today.isoformat())
+                prev = boards.get(c["company_key"]) or {}
+                if result["status"] == "error":
+                    result["attempts"] = prev.get("attempts", 0) + 1 if prev.get("status") == "error" else 1
+                    if result["attempts"] >= MAX_ATTEMPTS:
+                        result["status"] = "not_found"
+                        result["unreachable_ats"] = result.pop("failed_ats", [])
+                for keep in ("searched", "careers_url", "site_checked", "website", "ats_seen"):
+                    if keep in prev and keep not in result:
+                        result[keep] = prev[keep]
+                boards[c["company_key"]] = result
+                done += 1
+            save_json(boards_path, boards)  # checkpoint after every chunk
     save_json(boards_path, boards)
     found = sum(1 for k in (c["company_key"] for c in todo) if boards[k]["status"] == "found")
     log.info("Found boards for %d of %d companies probed", found, len(todo))

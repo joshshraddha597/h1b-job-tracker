@@ -141,16 +141,22 @@ def cmd_verify_big(a):
 
 def cmd_daily(a):
     """Check known boards first (the point of the run), then extend coverage for tomorrow."""
-    if needs_verify(BIG_CONFIG, BIG_STATE, date.today()):
-        log.info("Verifying big-employer career sites ...")
-        verify_big(BIG_CONFIG, BIG_STATE)
-    cmd_check(a)
-    if COMPANIES.exists() and (a.discover_batch or a.site_batch):
+    if a.phase in ("all", "check"):
+        if needs_verify(BIG_CONFIG, BIG_STATE, date.today()):
+            log.info("Verifying big-employer career sites ...")
+            verify_big(BIG_CONFIG, BIG_STATE)
+        cmd_check(a)
+    if a.phase in ("all", "discover") and COMPANIES.exists() and (a.discover_batch or a.site_batch):
+        import time
+        deadline = time.monotonic() + a.minutes * 60
         companies = _companies_by_relevance()
         if a.discover_batch:
-            run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
+            # Name-guessing gets at most half the budget; the website step gets the rest.
+            run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers,
+                          deadline=time.monotonic() + a.minutes * 30, **_search_args(a))
         if a.site_batch:
-            run_site_discovery(companies, load_json(BOARDS, {}), BOARDS, limit=a.site_batch, workers=a.workers)
+            run_site_discovery(companies, load_json(BOARDS, {}), BOARDS, limit=a.site_batch,
+                               deadline=deadline)
         write_coverage(companies)
 
 
@@ -246,6 +252,10 @@ def main(argv=None):
         if name == "daily":
             c.add_argument("--discover-batch", type=int, default=500,
                            help="How many un-probed companies to discover per run")
+            c.add_argument("--phase", choices=["all", "check", "discover"], default="all",
+                           help="CI runs 'check' and 'discover' as separate steps")
+            c.add_argument("--minutes", type=float, default=30,
+                           help="Time budget for the discover phase")
             c.add_argument("--site-batch", type=int, default=800,
                            help="How many company websites to visit per run (free discovery)")
             c.add_argument("--search-limit", type=int, default=80,

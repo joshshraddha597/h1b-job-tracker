@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Discover new boards and check for new jobs
+      - name: Check for new jobs
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -35,14 +35,26 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
-          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
-        run: python -m h1b_tracker daily --discover-batch "${{ github.event.inputs.discover_batch || '500' }}"
-      - name: Commit state and report
+        timeout-minutes: 30
+        run: python -m h1b_tracker daily --phase check
+      - name: Commit report
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data reports
           git diff --cached --quiet || git commit -m "Daily job check $(date -u +%F)"
-          git push
+          git pull --rebase --autostash && git push
+      - name: Extend coverage (discover more job boards)
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+        timeout-minutes: 40
+        run: python -m h1b_tracker daily --phase discover --minutes 30 --discover-batch "${{ github.event.inputs.discover_batch || '500' }}"
+      - name: Commit discovery progress
+        if: always()
+        run: |
+          git add data reports
+          git diff --cached --quiet || git commit -m "Discovery progress $(date -u +%F)"
+          git pull --rebase --autostash && git push

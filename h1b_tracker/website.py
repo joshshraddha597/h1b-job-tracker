@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import html as _html
 import logging
+import time
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
@@ -29,7 +30,7 @@ from .names import _SOFT_WORDS, tokens
 from .search import parse_board_url, verify
 
 log = logging.getLogger(__name__)
-TIMEOUT = 12
+TIMEOUT = 8
 MAX_BYTES = 1_500_000
 
 # Hiring platforms we can't read yet: recorded so we can see which are worth adding.
@@ -65,7 +66,7 @@ def domain_candidates(company: dict) -> list[str]:
                 for d in ("".join(parts) + ".com", "-".join(parts) + ".com"):
                     if d not in out and len(d) > 6:
                         out.append(d)
-    return out[:6]
+    return out[:4]
 
 
 def _key_words(company: dict) -> set[str]:
@@ -143,7 +144,7 @@ def site_discover(session, company: dict) -> dict:
     robots = _Robots(session)
     result = {"status": "not_found", "boards": [], "website": "", "careers_url": "", "ats_seen": []}
     for domain in domain_candidates(company):
-        got = _get_html(session, robots, f"https://{domain}/") or _get_html(session, robots, f"https://www.{domain}/")
+        got = _get_html(session, robots, f"https://www.{domain}/") or _get_html(session, robots, f"https://{domain}/")
         if not got or not _is_company_site(got[1], company):
             continue
         home_url, home = got
@@ -185,7 +186,8 @@ def site_discover(session, company: dict) -> dict:
 
 
 def run_site_discovery(companies: list[dict], boards: dict, boards_path: Path, *, limit: int,
-                       today: date | None = None, recheck_days: int = 120, workers: int = 16) -> dict:
+                       today: date | None = None, recheck_days: int = 120, workers: int = 32,
+                       deadline: float | None = None) -> dict:
     """Visit websites of companies name-guessing couldn't place, most relevant first."""
     today = today or date.today()
     cutoff = (today - timedelta(days=recheck_days)).isoformat()
@@ -197,24 +199,31 @@ def run_site_discovery(companies: list[dict], boards: dict, boards_path: Path, *
     log.info("Checking company websites for %d companies", len(todo))
     session = make_session()
     found = sites = 0
+    done = 0
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(site_discover, session, c): c for c in todo}
-        for fut in as_completed(futures):
-            c = futures[fut]
-            entry = boards[c["company_key"]]
-            try:
-                res = fut.result()
-            except Exception as exc:
-                log.debug("site discovery failed for %s: %s", c["employer_name"], exc)
-                continue
-            entry["site_checked"] = today.isoformat()
-            for k in ("website", "careers_url", "ats_seen"):
-                if res.get(k):
-                    entry[k] = res[k]
-            sites += bool(res.get("website"))
-            if res["status"] == "found":
-                entry.update(status="found", boards=res["boards"])
-                found += 1
+        for start in range(0, len(todo), workers * 2):
+            if deadline and time.monotonic() > deadline:
+                log.info("  time budget used up after %d websites; continuing next run", done)
+                break
+            futures = {pool.submit(site_discover, session, c): c for c in todo[start:start + workers * 2]}
+            for fut in as_completed(futures):
+                c = futures[fut]
+                entry = boards[c["company_key"]]
+                done += 1
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    log.debug("site discovery failed for %s: %s", c["employer_name"], exc)
+                    continue
+                entry["site_checked"] = today.isoformat()
+                for k in ("website", "careers_url", "ats_seen"):
+                    if res.get(k):
+                        entry[k] = res[k]
+                sites += bool(res.get("website"))
+                if res["status"] == "found":
+                    entry.update(status="found", boards=res["boards"])
+                    found += 1
+            save_json(boards_path, boards)
     save_json(boards_path, boards)
-    log.info("Websites: identified %d of %d, found readable job boards for %d", sites, len(todo), found)
+    log.info("Websites: identified %d of %d visited, found readable job boards for %d", sites, done, found)
     return boards
