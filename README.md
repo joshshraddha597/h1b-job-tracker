@@ -139,6 +139,8 @@ Not covered: Meta, Cognizant, EY, Infosys, TCS, Deloitte, Tesla, Goldman Sachs, 
 
 The custom fetchers use the same public endpoints each career site's own pages call, at low volume. They identify themselves honestly (`h1b-job-tracker` user agent) and back off when a site answers 429. These endpoints are unofficial and can change. When one does, verification marks it failing, and the fetcher in `h1b_tracker/ats.py` needs an update.
 
+Beyond the biggest filers, `config/big_employers.json` also lists the job sites of 40 more of the top sponsors of roles like yours. They were found by a one-time web search: 22 Workday, 4 Oracle, 3 Eightfold and 4 Greenhouse/SmartRecruiters sites, plus 7 on platforms without a reader yet (iCIMS, Avature, Taleo). Each site is tested on the daily run. To add a company yourself, append an entry in the same format; a wrong address only shows up as "failing" in the watchlist.
+
 ### Coverage, honestly
 
 From the FY2026 data, name-guessing alone found boards for 209 of the top 3,000 sponsors,

@@ -1,59 +1,991 @@
 {
   "_help": "Big H-1B filers with their own career sites. 'employers' = names as they appear in the LCA data (first one is shown in reports). 'boards' = candidates tried in order by `python -m h1b_tracker verify-big` (run weekly by the daily job); the first that returns jobs is used. max_jobs = how many of the newest postings to read each day. Entries with no boards are listed in reports as not covered.",
   "employers": [
-    {"name": "Amazon", "employers": ["Amazon.com Services LLC", "Amazon Web Services, Inc.", "Amazon Development Center U.S., Inc.", "Amazon Data Services, Inc"],
-     "boards": [{"ats": "amazon", "slug": "amazon", "max_jobs": 3000}]},
-    {"name": "Google", "employers": ["Google LLC"], "boards": [{"ats": "google", "slug": "google", "max_jobs": 600}]},
-    {"name": "Apple", "employers": ["Apple Inc."], "boards": [{"ats": "apple", "slug": "apple", "max_jobs": 600}]},
-    {"name": "Microsoft", "employers": ["Microsoft Corporation"],
-     "boards": [{"ats": "eightfold", "host": "apply.careers.microsoft.com", "slug": "microsoft.com", "location": "United States", "max_jobs": 300}]},
-    {"name": "Oracle", "employers": ["Oracle America, Inc."],
-     "boards": [{"ats": "oraclehcm", "host": "eeho.fa.us2.oraclecloud.com", "slug": "CX_45001", "max_jobs": 2000,
-                 "job_url": "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/{id}"}]},
-    {"name": "JPMorgan Chase", "employers": ["JPMorgan Chase & Co."],
-     "boards": [{"ats": "oraclehcm", "host": "jpmc.fa.oraclecloud.com", "slug": "CX_1001", "max_jobs": 2000,
-                 "job_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/{id}"}]},
-    {"name": "NVIDIA", "employers": ["NVIDIA Corporation"], "boards": [{"ats": "workday", "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite", "max_jobs": 1000}]},
-    {"name": "Walmart", "employers": ["WAL-MART ASSOCIATES, INC."], "boards": [{"ats": "workday", "url": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal", "max_jobs": 1000}]},
-    {"name": "Fidelity", "employers": ["Fidelity Technology Group, LLC d/b/a Fidelity Investments"], "boards": [{"ats": "workday", "url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers", "max_jobs": 1000}]},
-    {"name": "Salesforce", "employers": ["Salesforce, Inc."], "boards": [{"ats": "workday", "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site", "max_jobs": 1000}]},
-    {"name": "Intel", "employers": ["Intel Corporation"], "boards": [{"ats": "workday", "url": "https://intel.wd1.myworkdayjobs.com/External", "max_jobs": 1000}]},
-    {"name": "Adobe", "employers": ["Adobe Inc."], "boards": [{"ats": "workday", "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced", "max_jobs": 1000}]},
-    {"name": "Capital One", "employers": ["Capital One Services, LLC"],
-     "boards": [{"ats": "workday", "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One", "max_jobs": 1000},
-                {"ats": "workday", "url": "https://capitalone.wd1.myworkdayjobs.com/Capital_One", "max_jobs": 1000}]},
-    {"name": "Citi", "employers": ["Citibank, N.A."], "boards": [{"ats": "workday", "url": "https://citi.wd5.myworkdayjobs.com/2", "max_jobs": 1000}]},
-    {"name": "PayPal", "employers": ["PayPal, Inc."], "boards": [{"ats": "workday", "url": "https://paypal.wd1.myworkdayjobs.com/jobs", "max_jobs": 1000}]},
-    {"name": "Hewlett Packard Enterprise", "employers": ["Hewlett Packard Enterprise Company"],
-     "boards": [{"ats": "workday", "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe", "max_jobs": 1000},
-                {"ats": "workday", "url": "https://hpe.wd5.myworkdayjobs.com/ACJobSite", "max_jobs": 1000}]},
-    {"name": "General Motors", "employers": ["General Motors"], "boards": [{"ats": "workday", "url": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM", "max_jobs": 1000}]},
-    {"name": "CVS Health", "employers": ["CVS Shared Services Resources LLC"], "boards": [{"ats": "workday", "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers", "max_jobs": 1000}]},
-    {"name": "Accenture", "employers": ["Accenture LLP"], "boards": [{"ats": "workday", "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers", "max_jobs": 1000}]},
-    {"name": "PwC", "employers": ["PricewaterhouseCoopers Advisory Services LLC"],
-     "boards": [{"ats": "workday", "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers", "max_jobs": 1000},
-                {"ats": "workday", "url": "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers", "max_jobs": 1000}]},
-    {"name": "Qualcomm", "employers": ["Qualcomm Technologies, Inc."],
-     "boards": [{"ats": "eightfold", "host": "careers.qualcomm.com", "slug": "qualcomm.com", "location": "United States", "max_jobs": 300},
-                {"ats": "workday", "url": "https://qualcomm.wd5.myworkdayjobs.com/External", "max_jobs": 1000}]},
-    {"name": "Morgan Stanley", "employers": ["Morgan Stanley Services Group Inc."],
-     "boards": [{"ats": "workday", "url": "https://ms.wd5.myworkdayjobs.com/External", "max_jobs": 1000},
-                {"ats": "eightfold", "host": "morganstanley.eightfold.ai", "slug": "morganstanley.com", "max_jobs": 300}]},
-    {"name": "Cisco", "employers": ["Cisco Systems, Inc."], "boards": [{"ats": "workday", "url": "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers", "max_jobs": 1000}]},
-    {"name": "Intuit", "employers": ["Intuit Inc."], "boards": [{"ats": "workday", "url": "https://intuit.wd1.myworkdayjobs.com/Intuit", "max_jobs": 1000}]},
-    {"name": "Cummins", "employers": ["Cummins Inc."], "boards": [{"ats": "workday", "url": "https://cummins.wd1.myworkdayjobs.com/cummins_careers", "max_jobs": 1000}]},
-    {"name": "Meta", "employers": ["Meta Platforms, Inc"], "boards": [], "careers_url": "https://www.metacareers.com/jobs"},
-    {"name": "Cognizant", "employers": ["COGNIZANT TECHNOLOGY SOLUTIONS US CORP"], "boards": [], "careers_url": "https://careers.cognizant.com/global-en/jobs/"},
-    {"name": "Ernst & Young", "employers": ["Ernst & Young U.S. LLP"], "boards": [], "careers_url": "https://careers.ey.com/"},
-    {"name": "Infosys", "employers": ["INFOSYS LIMITED"], "boards": [], "careers_url": "https://career.infosys.com/joblist"},
-    {"name": "Tata Consultancy Services", "employers": ["TATA CONSULTANCY SERVICES LIMITED"], "boards": [], "careers_url": "https://ibegin.tcs.com/iBegin/"},
-    {"name": "Deloitte", "employers": ["Deloitte Consulting LLP", "Deloitte & Touche LLP", "Deloitte Tax LLP"], "boards": [], "careers_url": "https://apply.deloitte.com/"},
-    {"name": "Tesla", "employers": ["Tesla, Inc."], "boards": [], "careers_url": "https://www.tesla.com/careers/search"},
-    {"name": "Goldman Sachs", "employers": ["GOLDMAN SACHS & CO. LLC", "GOLDMAN SACHS SERVICES LLC"], "boards": [], "careers_url": "https://higher.gs.com/results"},
-    {"name": "IBM", "employers": ["IBM Corporation"], "boards": [], "careers_url": "https://www.ibm.com/careers/search"},
-    {"name": "Wipro", "employers": ["WIPRO LIMITED"], "boards": [], "careers_url": "https://careers.wipro.com/"},
-    {"name": "HCL", "employers": ["HCL AMERICA INC"], "boards": [], "careers_url": "https://careers.hcltech.com/"},
-    {"name": "Capgemini", "employers": ["Capgemini America Inc"], "boards": [], "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/"},
-    {"name": "Uber", "employers": ["Uber Technologies, Inc."], "boards": [], "careers_url": "https://www.uber.com/us/en/careers/list/"}
+    {
+      "name": "Amazon",
+      "employers": [
+        "Amazon.com Services LLC",
+        "Amazon Web Services, Inc.",
+        "Amazon Development Center U.S., Inc.",
+        "Amazon Data Services, Inc"
+      ],
+      "boards": [
+        {
+          "ats": "amazon",
+          "slug": "amazon",
+          "max_jobs": 3000
+        }
+      ]
+    },
+    {
+      "name": "Google",
+      "employers": [
+        "Google LLC"
+      ],
+      "boards": [
+        {
+          "ats": "google",
+          "slug": "google",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "Apple",
+      "employers": [
+        "Apple Inc."
+      ],
+      "boards": [
+        {
+          "ats": "apple",
+          "slug": "apple",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "employers": [
+        "Microsoft Corporation"
+      ],
+      "boards": [
+        {
+          "ats": "eightfold",
+          "host": "apply.careers.microsoft.com",
+          "slug": "microsoft.com",
+          "location": "United States",
+          "max_jobs": 300
+        }
+      ]
+    },
+    {
+      "name": "Oracle",
+      "employers": [
+        "Oracle America, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "eeho.fa.us2.oraclecloud.com",
+          "slug": "CX_45001",
+          "max_jobs": 2000,
+          "job_url": "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/{id}"
+        }
+      ]
+    },
+    {
+      "name": "JPMorgan Chase",
+      "employers": [
+        "JPMorgan Chase & Co."
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "jpmc.fa.oraclecloud.com",
+          "slug": "CX_1001",
+          "max_jobs": 2000,
+          "job_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/{id}"
+        }
+      ]
+    },
+    {
+      "name": "NVIDIA",
+      "employers": [
+        "NVIDIA Corporation"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Walmart",
+      "employers": [
+        "WAL-MART ASSOCIATES, INC."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Fidelity",
+      "employers": [
+        "Fidelity Technology Group, LLC d/b/a Fidelity Investments"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Salesforce",
+      "employers": [
+        "Salesforce, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Intel",
+      "employers": [
+        "Intel Corporation"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://intel.wd1.myworkdayjobs.com/External",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Adobe",
+      "employers": [
+        "Adobe Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Capital One",
+      "employers": [
+        "Capital One Services, LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One",
+          "max_jobs": 1000
+        },
+        {
+          "ats": "workday",
+          "url": "https://capitalone.wd1.myworkdayjobs.com/Capital_One",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Citi",
+      "employers": [
+        "Citibank, N.A."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://citi.wd5.myworkdayjobs.com/2",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "PayPal",
+      "employers": [
+        "PayPal, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://paypal.wd1.myworkdayjobs.com/jobs",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Hewlett Packard Enterprise",
+      "employers": [
+        "Hewlett Packard Enterprise Company"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe",
+          "max_jobs": 1000
+        },
+        {
+          "ats": "workday",
+          "url": "https://hpe.wd5.myworkdayjobs.com/ACJobSite",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "General Motors",
+      "employers": [
+        "General Motors"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "CVS Health",
+      "employers": [
+        "CVS Shared Services Resources LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Accenture",
+      "employers": [
+        "Accenture LLP"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "PwC",
+      "employers": [
+        "PricewaterhouseCoopers Advisory Services LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
+          "max_jobs": 1000
+        },
+        {
+          "ats": "workday",
+          "url": "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Qualcomm",
+      "employers": [
+        "Qualcomm Technologies, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "eightfold",
+          "host": "careers.qualcomm.com",
+          "slug": "qualcomm.com",
+          "location": "United States",
+          "max_jobs": 300
+        },
+        {
+          "ats": "workday",
+          "url": "https://qualcomm.wd5.myworkdayjobs.com/External",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Morgan Stanley",
+      "employers": [
+        "Morgan Stanley Services Group Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://ms.wd5.myworkdayjobs.com/External",
+          "max_jobs": 1000
+        },
+        {
+          "ats": "eightfold",
+          "host": "morganstanley.eightfold.ai",
+          "slug": "morganstanley.com",
+          "max_jobs": 300
+        }
+      ]
+    },
+    {
+      "name": "Cisco",
+      "employers": [
+        "Cisco Systems, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Intuit",
+      "employers": [
+        "Intuit Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://intuit.wd1.myworkdayjobs.com/Intuit",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Cummins",
+      "employers": [
+        "Cummins Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://cummins.wd1.myworkdayjobs.com/cummins_careers",
+          "max_jobs": 1000
+        }
+      ]
+    },
+    {
+      "name": "Meta",
+      "employers": [
+        "Meta Platforms, Inc"
+      ],
+      "boards": [],
+      "careers_url": "https://www.metacareers.com/jobs"
+    },
+    {
+      "name": "Cognizant",
+      "employers": [
+        "COGNIZANT TECHNOLOGY SOLUTIONS US CORP"
+      ],
+      "boards": [],
+      "careers_url": "https://careers.cognizant.com/global-en/jobs/"
+    },
+    {
+      "name": "Ernst & Young",
+      "employers": [
+        "Ernst & Young U.S. LLP"
+      ],
+      "boards": [],
+      "careers_url": "https://careers.ey.com/"
+    },
+    {
+      "name": "Infosys",
+      "employers": [
+        "INFOSYS LIMITED"
+      ],
+      "boards": [],
+      "careers_url": "https://career.infosys.com/joblist"
+    },
+    {
+      "name": "Tata Consultancy Services",
+      "employers": [
+        "TATA CONSULTANCY SERVICES LIMITED"
+      ],
+      "boards": [],
+      "careers_url": "https://ibegin.tcs.com/iBegin/"
+    },
+    {
+      "name": "Deloitte",
+      "employers": [
+        "Deloitte Consulting LLP",
+        "Deloitte & Touche LLP",
+        "Deloitte Tax LLP"
+      ],
+      "boards": [],
+      "careers_url": "https://apply.deloitte.com/"
+    },
+    {
+      "name": "Tesla",
+      "employers": [
+        "Tesla, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://www.tesla.com/careers/search"
+    },
+    {
+      "name": "Goldman Sachs",
+      "employers": [
+        "GOLDMAN SACHS & CO. LLC",
+        "GOLDMAN SACHS SERVICES LLC"
+      ],
+      "boards": [],
+      "careers_url": "https://higher.gs.com/results"
+    },
+    {
+      "name": "IBM",
+      "employers": [
+        "IBM Corporation"
+      ],
+      "boards": [],
+      "careers_url": "https://www.ibm.com/careers/search"
+    },
+    {
+      "name": "Wipro",
+      "employers": [
+        "WIPRO LIMITED"
+      ],
+      "boards": [],
+      "careers_url": "https://careers.wipro.com/"
+    },
+    {
+      "name": "HCL",
+      "employers": [
+        "HCL AMERICA INC"
+      ],
+      "boards": [],
+      "careers_url": "https://careers.hcltech.com/"
+    },
+    {
+      "name": "Capgemini",
+      "employers": [
+        "Capgemini America Inc"
+      ],
+      "boards": [],
+      "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/"
+    },
+    {
+      "name": "Uber",
+      "employers": [
+        "Uber Technologies, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://www.uber.com/us/en/careers/list/"
+    },
+    {
+      "name": "Wells Fargo",
+      "employers": [
+        "WELLS FARGO BANK, N.A."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Comcast",
+      "employers": [
+        "Comcast Cable Communications, LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://comcast.wd5.myworkdayjobs.com/Comcast_Careers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Expedia",
+      "employers": [
+        "Expedia, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://expedia.wd108.myworkdayjobs.com/search",
+          "max_jobs": 400
+        },
+        {
+          "ats": "workday",
+          "url": "https://expedia.wd5.myworkdayjobs.com/search",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Barclays",
+      "employers": [
+        "Barclays Services Corp."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Rocket",
+      "employers": [
+        "Rocket Limited Partnership"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://quickenloans.wd5.myworkdayjobs.com/rocket_careers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Cigna / Evernorth",
+      "employers": [
+        "Cigna-Evernorth Services Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://cigna.wd5.myworkdayjobs.com/cignacareers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "FIS",
+      "employers": [
+        "FIS Management Services, LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://fis.wd5.myworkdayjobs.com/SearchJobs",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Snap",
+      "employers": [
+        "SNAP INC."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://snapchat.wd1.myworkdayjobs.com/snap",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Mastercard",
+      "employers": [
+        "Mastercard Technologies, LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Yahoo",
+      "employers": [
+        "Yahoo Holdings Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://ouryahoo.wd5.myworkdayjobs.com/careers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Humana",
+      "employers": [
+        "Humana Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "AT&T",
+      "employers": [
+        "AT&T SERVICES, INC."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://att.wd1.myworkdayjobs.com/ATTGeneral",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "KLA",
+      "employers": [
+        "KLA Corporation"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://kla.wd1.myworkdayjobs.com/Search",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Bank of America",
+      "employers": [
+        "BANK OF AMERICA N.A."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "RELX / LexisNexis",
+      "employers": [
+        "RELX, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://relx.wd3.myworkdayjobs.com/relx",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Visa",
+      "employers": [
+        "Visa Technology & Operations LLC"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://visa.wd5.myworkdayjobs.com/Visa",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "State Street",
+      "employers": [
+        "State Street Bank and Trust Company"
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://statestreet.wd1.myworkdayjobs.com/Global",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Autodesk",
+      "employers": [
+        "Autodesk, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://autodesk.wd1.myworkdayjobs.com/Ext",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Workday",
+      "employers": [
+        "Workday, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://workday.wd5.myworkdayjobs.com/Workday",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Cadence",
+      "employers": [
+        "Cadence Design Systems, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://cadence.wd1.myworkdayjobs.com/External_Careers",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "RTX",
+      "employers": [
+        "Rockwell Collins Inc."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Dell",
+      "employers": [
+        "DELL PRODUCTS L.P.",
+        "Dell USA L.P."
+      ],
+      "boards": [
+        {
+          "ats": "workday",
+          "url": "https://dell.wd1.myworkdayjobs.com/External",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "Ford",
+      "employers": [
+        "FORD MOTOR COMPANY"
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "efds.fa.em5.oraclecloud.com",
+          "slug": "CX_1",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "American Express",
+      "employers": [
+        "American Express Travel Related Services Company, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "egug.fa.us2.oraclecloud.com",
+          "slug": "CX_1",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "Akamai",
+      "employers": [
+        "Akamai Technologies, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "fa-extu-saasfaprod1.fa.ocs.oraclecloud.com",
+          "slug": "CX_1",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "UST",
+      "employers": [
+        "UST Global Inc"
+      ],
+      "boards": [
+        {
+          "ats": "oraclehcm",
+          "host": "fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com",
+          "slug": "CX_2",
+          "max_jobs": 600
+        },
+        {
+          "ats": "oraclehcm",
+          "host": "fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com",
+          "slug": "CX_1",
+          "max_jobs": 600
+        }
+      ]
+    },
+    {
+      "name": "Netflix",
+      "employers": [
+        "Netflix, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "eightfold",
+          "host": "explore.jobs.netflix.net",
+          "slug": "netflix.com",
+          "location": "United States",
+          "max_jobs": 300
+        },
+        {
+          "ats": "workday",
+          "url": "https://netflix.wd1.myworkdayjobs.com/Netflix",
+          "max_jobs": 400
+        }
+      ]
+    },
+    {
+      "name": "NetApp",
+      "employers": [
+        "NetApp, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "eightfold",
+          "host": "netapp.eightfold.ai",
+          "slug": "netapp.com",
+          "location": "United States",
+          "max_jobs": 300
+        },
+        {
+          "ats": "smartrecruiters",
+          "slug": "NetApp2"
+        }
+      ]
+    },
+    {
+      "name": "NTT DATA",
+      "employers": [
+        "NTT DATA Americas, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "eightfold",
+          "host": "nttdata.eightfold.ai",
+          "slug": "nttdata.com",
+          "location": "United States",
+          "max_jobs": 300
+        },
+        {
+          "ats": "greenhouse",
+          "slug": "nttdatausa"
+        }
+      ]
+    },
+    {
+      "name": "DoorDash",
+      "employers": [
+        "DoorDash, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "slug": "doordashusa"
+        }
+      ]
+    },
+    {
+      "name": "Robinhood",
+      "employers": [
+        "Robinhood Markets, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "slug": "robinhood"
+        }
+      ]
+    },
+    {
+      "name": "HubSpot",
+      "employers": [
+        "HubSpot, Inc."
+      ],
+      "boards": [
+        {
+          "ats": "greenhouse",
+          "slug": "hubspotjobs"
+        }
+      ]
+    },
+    {
+      "name": "GlobalLogic",
+      "employers": [
+        "GlobalLogic Inc."
+      ],
+      "boards": [
+        {
+          "ats": "smartrecruiters",
+          "slug": "GlobalLogic4"
+        }
+      ]
+    },
+    {
+      "name": "Charles Schwab",
+      "employers": [
+        "Charles Schwab & Company, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://career-schwab.icims.com/jobs/search"
+    },
+    {
+      "name": "Docusign",
+      "employers": [
+        "Docusign Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://hubcareers-docusign.icims.com/jobs/search"
+    },
+    {
+      "name": "Bloomberg",
+      "employers": [
+        "Bloomberg L.P."
+      ],
+      "boards": [],
+      "careers_url": "https://bloomberg.avature.net/careers"
+    },
+    {
+      "name": "UnitedHealth / Optum",
+      "employers": [
+        "Optum Services, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://uhg.taleo.net/careersection/10000/jobsearch.ftl"
+    },
+    {
+      "name": "Charter / Spectrum",
+      "employers": [
+        "Charter Communications, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://careers-charter.icims.com/jobs/search"
+    },
+    {
+      "name": "Atlassian",
+      "employers": [
+        "Atlassian US, Inc."
+      ],
+      "boards": [],
+      "careers_url": "https://careers-americas.icims.com/jobs/search"
+    },
+    {
+      "name": "TikTok",
+      "employers": [
+        "TikTok Inc.",
+        "TikTok USDS Joint Venture LLC"
+      ],
+      "boards": [],
+      "careers_url": "https://lifeattiktok.com/search"
+    }
   ]
 }
