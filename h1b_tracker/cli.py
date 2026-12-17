@@ -8,7 +8,9 @@ from datetime import date
 from pathlib import Path
 
 from . import check as chk
+from .details import fill_descriptions
 from .discover import load_json, resolve_boards, run_discovery, save_json
+from .fit import screen_and_score
 from .extract import (ROLE_FIELDS, build_companies, find_input_files, read_companies, read_file,
                       write_companies)
 from .big import big_pairs, needs_verify, not_covered, verify_big
@@ -105,12 +107,17 @@ def cmd_check(a):
         new_jobs = _profile_filter(new_all, pairs, profile, filters)
     else:
         new_jobs = [j for j in new_all if chk.job_passes(j, filters)]
+    # Read each remaining job's full text: drop red flags (no sponsorship, citizens only,
+    # clearance) and rank the rest by fit score.
+    fill_descriptions(new_jobs, workers=min(8, a.workers))
+    new_jobs, dropped = screen_and_score(new_jobs, profile.data)
     stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline,
              "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all),
-             "not_covered": not_covered(BIG_CONFIG, BIG_STATE)}
+             "not_covered": not_covered(BIG_CONFIG, BIG_STATE), "dropped": dropped}
     report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
     save_json(SEEN, seen)
-    log.info("%d new jobs (%d match filters). Report: reports/%s.md", len(new_all), len(new_jobs), today)
+    chk.apply_retention(REPORTS, DATA, today, keep_days=int(settings.get("keep_days", 7)))
+    log.info("%d new jobs (%d match filters, %d dropped for red flags). Report: reports/%s.md", len(new_all), len(new_jobs), len(dropped), today)
     if not a.no_notify:
         send_all(new_jobs, report, today)
 
@@ -131,7 +138,6 @@ def _profile_filter(new_all, pairs, profile, filters):
             best = max(stats, key=lambda s: s["relevant_lcas"])
             j.update(best, relevant_lcas=sum(s["relevant_lcas"] for s in stats))
         kept.append(j)
-    kept.sort(key=lambda j: (-int(j.get("relevant_lcas") or 0), j["company"], j["title"]))
     return kept
 
 

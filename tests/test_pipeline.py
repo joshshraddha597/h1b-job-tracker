@@ -200,6 +200,8 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     pd.DataFrame(_lca_rows()).to_excel(tmp_path / "data" / "raw" / "lca.xlsx", index=False)
     (tmp_path / "config" / "settings.json").write_text(json.dumps({"filters": {"us_only": True}}))
+    (tmp_path / "config" / "profile.json").write_text(json.dumps({"enabled": False,
+                                                                  "skills": ["Python", "ETL|Airflow"]}))
     monkeypatch.chdir(tmp_path)
     for name, sub in (("DATA", "data"), ("CONFIG", "config"), ("REPORTS", "reports")):
         monkeypatch.setattr(cli, name, tmp_path / sub)
@@ -211,20 +213,29 @@ def test_cli_end_to_end(tmp_path, monkeypatch):
     routes = {f"{GH}/stripe/jobs": jobs, f"{GH}/stripe": {"name": "Stripe"}}
     monkeypatch.setattr(discover, "make_session", lambda: FakeSession(routes))
     monkeypatch.setattr(check, "make_session", lambda: FakeSession(routes))
+    from h1b_tracker import details
+    monkeypatch.setattr(details, "make_session", lambda: FakeSession(routes))
+    monkeypatch.setattr(cli, "BIG_CONFIG", tmp_path / "config" / "none.json")
+    routes[f"{GH}/stripe/jobs/2"] = {"content": "&lt;p&gt;Build pipelines in Python and Airflow.&lt;/p&gt;"}
+    routes[f"{GH}/stripe/jobs/4"] = {"content": "&lt;p&gt;Python. We are unable to sponsor work visas.&lt;/p&gt;"}
 
     cli.main(["extract"])
     cli.main(["discover"])
     cli.main(["check", "--date", "2026-12-15", "--no-notify"])
     jobs["jobs"] += [{"id": 2, "title": "Data Engineer", "absolute_url": "u2", "location": {"name": "Seattle, WA"}},
-                     {"id": 3, "title": "SRE", "absolute_url": "u3", "location": {"name": "Dublin, Ireland"}}]
+                     {"id": 3, "title": "SRE", "absolute_url": "u3", "location": {"name": "Dublin, Ireland"}},
+                     {"id": 4, "title": "Backend Engineer", "absolute_url": "u4", "location": {"name": "NYC"}}]
     cli.main(["check", "--date", "2026-12-16", "--no-notify"])
 
     report = (tmp_path / "reports" / "2026-12-16.md").read_text()
-    assert "[Data Engineer](u2) · Seattle, WA" in report and "SRE" not in report
-    assert "median H-1B salary $137,400" in report and "wage levels II:1 III:1" in report
+    assert "[Data Engineer](u2) — **Stripe, Inc.** · Seattle, WA" in report and "SRE" not in report
+    assert "skills: Python, ETL" in report and "2 H-1B LCAs, median $137,400" in report
     assert (tmp_path / "data" / "company_roles.csv").exists()
-    assert "New since last run: **2**, matching your filters: **1**" in report
+    assert "New since last run: **3**, matching your filters: **2**, dropped for red flags: **1**" in report
+    assert "Dropped for red flags (1)" in report and "unable to sponsor work visas" in report
+    assert report.index("[Data Engineer]") < report.index("Dropped for red flags")
     assert (tmp_path / "data" / "new_jobs_latest.csv").read_text().count("\n") == 2
+    assert "unable to sponsor" in (tmp_path / "data" / "dropped_jobs_history.csv").read_text()
 
 
 def test_discovery_survives_one_ats_failing():
@@ -541,3 +552,102 @@ def test_parse_oracle_hcm_url():
     assert search.parse_board_url(
         "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/requisitions") == \
         {"ats": "oraclehcm", "host": "eeho.fa.us2.oraclecloud.com", "slug": "CX_45001"}
+
+
+# ---------------------------------------------------------------- red flags and fit score
+from h1b_tracker import fit
+
+
+@pytest.mark.parametrize("text,kind", [
+    ("We are unable to sponsor visas for this role.", "no sponsorship"),
+    ("This position does not offer H-1B sponsorship.", "no sponsorship"),
+    ("Company will not sponsor applicants for work visas.", "no sponsorship"),
+    ("No visa sponsorship is available.", "no sponsorship"),
+    ("Sponsorship is not available for this position.", "no sponsorship"),
+    ("Must be authorized to work in the US without the need for current or future sponsorship.", "no sponsorship"),
+    ("Applicants who require sponsorship now or in the future will not be considered.", "no sponsorship"),
+    ("Must be a U.S. citizen.", "US citizens only"),
+    ("US citizens only.", "US citizens only"),
+    ("This role requires US citizenship.", "US citizens only"),
+    ("Open to U.S. citizens or permanent residents.", "US citizens only"),
+    ("Must be a U.S. person as defined by ITAR.", "US citizens only"),
+    ("Active Secret clearance required.", "security clearance"),
+    ("TS/SCI with polygraph.", "security clearance"),
+    ("Ability to obtain and maintain a security clearance.", "security clearance"),
+    ("Must be able to obtain a government clearance.", "security clearance"),
+])
+def test_red_flags_found(text, kind):
+    flags = fit.red_flags(text)
+    assert flags and flags[0].startswith(kind), flags
+
+
+@pytest.mark.parametrize("text", [
+    "We sponsor H-1B visas and support transfers.",
+    "Visa sponsorship is available for this role.",
+    "We are happy to sponsor visas.",
+    "No security clearance required.",
+    "We consider all qualified applicants regardless of citizenship status or national origin.",
+    "Experience with OAuth and authentication systems.",
+    "Build tools for security and compliance teams.",
+    "CPF contributions (for Singapore Citizens and Permanent Residents).",
+    "",
+])
+def test_red_flags_not_found(text):
+    assert fit.red_flags(text) == []
+
+
+def test_fit_score_ranks_better_matches_first():
+    prof = {"skills": ["Python", "FastAPI|Flask", "AWS", "Kubernetes|Docker"],
+            "focus_titles": ["backend"], "preferred_locations": ["Austin"]}
+    jobs = [
+        {"company": "A", "title": "Software Engineer", "location": "NYC", "description": "Go and Rust.",
+         "relevant_lcas": 1},
+        {"company": "B", "title": "Senior Backend Engineer", "location": "Austin, TX",
+         "description": "Python, FastAPI, AWS, Docker. We sponsor H-1B visas.", "relevant_lcas": 500},
+        {"company": "C", "title": "Backend Engineer", "location": "Remote",
+         "description": "Python. Unable to sponsor visas.", "relevant_lcas": 50},
+    ]
+    kept, dropped = fit.screen_and_score(jobs, prof)
+    assert [j["company"] for j in kept] == ["B", "A"] and [j["company"] for j in dropped] == ["C"]
+    assert kept[0]["fit_score"] > kept[1]["fit_score"]
+    assert kept[0]["matched_skills"] == "Python, FastAPI, AWS, Kubernetes"
+    assert kept[0]["fit_score"] == min(100, 20 + 20 + 10 + 13 + 5 + 5)
+
+
+def test_description_fetchers():
+    from h1b_tracker import details
+    s = FakeSession({
+        f"{GH}/acme/jobs/7": {"content": "&lt;p&gt;No sponsorship&lt;/p&gt;"},
+        "https://api.smartrecruiters.com/v1/companies/acme/postings/9":
+            {"jobAd": {"sections": {"jobDescription": {"text": "<p>Python</p>"}, "qualifications": {"text": "SQL"}}}},
+    })
+    assert details.fetch_description(s, {"ats": "greenhouse", "slug": "acme"}, {"id": "7"}) == "No sponsorship"
+    assert "Python" in details.fetch_description(s, {"ats": "smartrecruiters", "slug": "acme"}, {"id": "9"})
+    assert details.fetch_description(s, {"ats": "greenhouse", "slug": "acme"}, {"id": "404"}) == ""
+    assert details.fetch_description(s, {"ats": "amazon"}, {"id": "1"}) == ""
+
+
+def test_retention_keeps_a_week_and_counts_the_rest(tmp_path):
+    reports, data = tmp_path / "reports", tmp_path / "data"
+    reports.mkdir(); data.mkdir()
+    for d in ("2026-12-01", "2026-12-10", "2026-12-11", "2026-12-17"):
+        (reports / f"{d}.md").write_text("x")
+    (reports / "latest.md").write_text("x")
+    rows = [{"date": "2026-12-01", "company": "Acme", "title": "Backend Engineer"},
+            {"date": "2026-12-02", "company": "Acme", "title": "Backend Engineer"},
+            {"date": "2026-12-15", "company": "Acme", "title": "Data Engineer"}]
+    check._write_csv(data / "new_jobs_history.csv", check.CSV_FIELDS, rows)
+    check._write_csv(data / "dropped_jobs_history.csv", check.DROPPED_FIELDS,
+                     [{"date": "2026-12-01", "company": "Acme", "title": "Cleared Engineer"}])
+    r = check.apply_retention(reports, data, "2026-12-17", keep_days=7)
+    assert sorted(p.name for p in reports.glob("*.md")) == ["2026-12-11.md", "2026-12-17.md", "latest.md", "stats.md"]
+    assert r == {"reports_removed": 2, "rows_archived": 3}
+    kept = check._read_rows(data / "new_jobs_history.csv")
+    assert [k["title"] for k in kept] == ["Data Engineer"]
+    stats = {x["title"]: x for x in check._read_rows(data / "job_stats.csv")}
+    assert stats["Backend Engineer"]["found"] == "2" and stats["Backend Engineer"]["first_seen"] == "2026-12-01"
+    assert stats["Data Engineer"]["found"] == "1" and stats["Cleared Engineer"]["dropped"] == "1"
+    # Running again the same day must not count anything twice.
+    check.apply_retention(reports, data, "2026-12-17", keep_days=7)
+    assert check._read_rows(data / "job_stats.csv") == list(stats.values())
+    assert "| Acme | 3 | 1 |" in (reports / "stats.md").read_text()

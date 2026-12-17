@@ -158,9 +158,14 @@ python -m h1b_tracker check
 - The **first time a board is checked**, its current jobs are saved as a baseline and are not
   reported. After that, any job ID not seen before counts as **new**.
 - Output:
-  - `reports/YYYY-MM-DD.md` and `reports/latest.md`: new jobs grouped by company, with LCA counts.
-  - `data/new_jobs_latest.csv` and `data/new_jobs_history.csv`.
+  - `reports/YYYY-MM-DD.md` and `reports/latest.md`: new jobs **ranked by fit score**, best first,
+    then a collapsed list of jobs dropped for red flags.
+  - `data/new_jobs_latest.csv`, `data/new_jobs_history.csv` and `data/dropped_jobs_history.csv`.
   - `data/seen_jobs.json`: the state.
+- **Retention:** the daily reports and history rows are kept for `keep_days` (7) days, set in
+  `config/settings.json`. Older rows become counts per company and job title in
+  `data/job_stats.csv` (found, dropped, first/last seen). `reports/stats.md` shows the
+  top 50 companies.
 - Filters live in `config/settings.json` (case-insensitive, whole-word):
 
 ```json
@@ -185,6 +190,25 @@ When the profile is enabled, the daily report and alerts only show jobs that pas
 
 Each company in the report shows how many similar roles it sponsored, with their median salary and wage levels. Discovery also probes these companies first.
 Set `"enabled": false` to fall back to the plain filters in `settings.json`.
+
+### Red flags and fit score
+
+Each job that passes the filters is read in full, so the description text can be checked.
+Lever, Ashby, Amazon, Apple and Google include the description in the job list. Greenhouse,
+SmartRecruiters, Workday, Oracle, Microsoft/Eightfold and Workable need one extra request
+per job, and only these few new jobs are fetched.
+
+- **Red flags (dropped):** "no sponsorship" (unable to sponsor, no visa sponsorship, must work without current or future sponsorship). "US citizens only" (must be a U.S. citizen, citizens or green card holders, U.S. person/ITAR). "Security clearance" (active/obtain clearance, TS/SCI, polygraph).
+  - Text like "we sponsor H-1B" or "no clearance required" is not flagged.
+  - Dropped jobs appear in a collapsed section, with the sentence that triggered the drop. Set `"drop_red_flags": false` to keep them.
+- **Fit score (0–100), from `config/profile.json`:**
+  - `skills` found in the title or description: 5 points each, up to 45.
+  - Title in `focus_titles`: 20 points (other matching titles get 10).
+  - Seniority: Senior/II/III 10, mid 7, Staff 4, junior 3.
+  - Company's record of sponsoring roles like yours: up to 15.
+  - `preferred_locations`: 5.
+  - Posting says it sponsors visas: 5.
+- If a description can't be read, the job is kept and marked "red flags not checked".
 
 ## 5. Run it daily on GitHub Actions
 

@@ -3,10 +3,14 @@
   "filters": {
     "us_only": true,
     "title_include": [],
-    "title_exclude": ["intern", "internship"],
+    "title_exclude": [
+      "intern",
+      "internship"
+    ],
     "location_include": [],
     "location_exclude": []
   },
   "min_confidence": "medium",
-  "prune_days": 60
+  "prune_days": 60,
+  "keep_days": 7
 }

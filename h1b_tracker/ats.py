@@ -8,6 +8,7 @@ A "board" is a dict like {"ats": "greenhouse", "slug": "stripe"} or, for Workday
 """
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -26,9 +27,22 @@ class Job:
     url: str
     posted: str = ""      # ISO date when the ATS provides one
     department: str = ""
+    description: str = ""  # plain text; filled when the job list carries it (else details.py fetches it)
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def html_to_text(html: str) -> str:
+    """Rough HTML -> text, good enough for keyword matching."""
+    if not html:
+        return ""
+    import html as _html
+    text = _html.unescape(html)          # Greenhouse double-escapes its HTML
+    text = re.sub(r"<(br|/p|/li|/div|/h\d)[^>]*>", "\n", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = _html.unescape(text)
+    return re.sub(r"[ \t\xa0]+", " ", text).strip()
 
 
 def make_session() -> requests.Session:
@@ -134,8 +148,16 @@ class Lever:
             loc = cat.get("location") or ", ".join(cat.get("allLocations") or [])
             jobs.append(Job(id=j["id"], title=j.get("text", ""), location=loc,
                             url=j.get("hostedUrl", ""), posted=_ms_to_date(j.get("createdAt")),
-                            department=cat.get("team") or ""))
+                            department=cat.get("team") or "", description=_lever_text(j)))
         return jobs
+
+
+def _lever_text(j: dict) -> str:
+    parts = [j.get("descriptionPlain") or ""]
+    for item in j.get("lists") or []:
+        parts += [item.get("text") or "", html_to_text(item.get("content") or "")]
+    parts.append(j.get("additionalPlain") or "")
+    return "\n".join(p for p in parts if p)
 
 
 # --------------------------------------------------------------------------- Ashby
@@ -159,7 +181,8 @@ class Ashby:
             jobs.append(Job(id=j["id"], title=j.get("title", ""),
                             location="; ".join(l for l in locs if l),
                             url=j.get("jobUrl", ""), posted=(j.get("publishedAt") or "")[:10],
-                            department=j.get("department") or ""))
+                            department=j.get("department") or "",
+                            description=j.get("descriptionPlain") or html_to_text(j.get("descriptionHtml") or "")))
         return jobs
 
 
@@ -311,7 +334,9 @@ class Amazon:
                 jobs.append(Job(id=str(j.get("id_icims") or j["id"]), title=j.get("title", ""),
                                 location=j.get("normalized_location") or j.get("location", ""),
                                 url="https://www.amazon.jobs" + j.get("job_path", ""), posted=posted,
-                                department=j.get("company_name") or j.get("job_category") or ""))
+                                department=j.get("company_name") or j.get("job_category") or "",
+                                description=html_to_text("\n".join(j.get(k) or "" for k in (
+                                    "description", "basic_qualifications", "preferred_qualifications")))))
             offset += 100
             if len(page) < 100:
                 break
@@ -346,7 +371,8 @@ class Apple:
                 jobs.append(Job(id=j["id"], title=j.get("postingTitle", ""), location=locs,
                                 url=f"https://jobs.apple.com/en-us/details/{j.get('positionId')}/{j.get('transformedPostingTitle', '')}",
                                 posted=(j.get("postDateInGMT") or "")[:10],
-                                department=(j.get("team") or {}).get("teamName", "")))
+                                department=(j.get("team") or {}).get("teamName", ""),
+                                description=j.get("jobSummary") or ""))
             page += 1
             if not results or page > int(search.get("totalRecords") or 0) / 20 + 1:
                 break
@@ -382,11 +408,23 @@ class Google:
                 posted = datetime.fromtimestamp(ts, tz=timezone.utc).date().isoformat() if ts else ""
                 jobs.append(Job(id=str(j[0]), title=title, location=locs, posted=posted,
                                 url=f"https://www.google.com/about/careers/applications/jobs/results/{j[0]}-{slug}",
-                                department=j[7] or ""))
+                                department=j[7] or "", description=_google_text(j)))
             page += 1
             if not rows or len(jobs) >= total:
                 break
         return jobs
+
+
+def _google_text(row) -> str:
+    out = []
+    def walk(x):
+        if isinstance(x, str) and len(x) > 80:
+            out.append(html_to_text(x))
+        elif isinstance(x, list):
+            for y in x:
+                walk(y)
+    walk(row[2:])
+    return "\n".join(out)
 
 
 class Eightfold:

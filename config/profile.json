@@ -106,5 +106,56 @@
     "developer"
   ],
   "require_relevant_sponsor": true,
-  "min_relevant_lcas": 1
+  "min_relevant_lcas": 1,
+  "_help_fit": "Red-flag check and fit score. drop_red_flags: drop jobs whose text says no sponsorship, US citizens only, or security clearance. skills: each match in the title/description adds points_per_skill (max 45); alternatives separated by |. focus_titles: titles worth 20 points (other included titles get 10). preferred_locations: +5.",
+  "drop_red_flags": true,
+  "skills": [
+    "Python",
+    "FastAPI|Flask|Django",
+    "React|Next.js",
+    "TypeScript|JavaScript|Node.js|Node",
+    "PostgreSQL|Postgres|SQL|MySQL",
+    "Java|Spring Boot|Spring",
+    "REST|RESTful|GraphQL|microservices",
+    "AWS|GCP|Azure|cloud",
+    "Kubernetes|Docker|containers",
+    "LLM|LLMs|large language model|GenAI|generative AI",
+    "RAG|retrieval|vector database|embeddings|MCP|agents|agentic",
+    "machine learning|ML|PyTorch|TensorFlow",
+    "ETL|ELT|Airflow|data pipeline|data pipelines|Spark|Kafka",
+    "healthcare|HIPAA|FHIR|HL7|EHR",
+    "OAuth|SSO|authentication",
+    "payments|fintech|banking",
+    "CI/CD|GitHub Actions|Jenkins|Terraform"
+  ],
+  "points_per_skill": 5,
+  "focus_titles": [
+    "full stack",
+    "full-stack",
+    "fullstack",
+    "backend",
+    "back end",
+    "back-end",
+    "AI engineer",
+    "ML engineer",
+    "machine learning engineer",
+    "applied AI",
+    "GenAI",
+    "generative AI",
+    "LLM",
+    "forward deployed engineer",
+    "data engineer",
+    "data integration",
+    "integration engineer",
+    "python engineer",
+    "python developer",
+    "software engineer",
+    "software development engineer"
+  ],
+  "preferred_locations": [
+    "Austin",
+    "Texas",
+    "TX",
+    "Remote"
+  ]
 }

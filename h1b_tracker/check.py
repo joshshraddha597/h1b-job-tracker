@@ -116,7 +116,8 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
                                  "lca_count": company.get("lca_count", ""),
                                  "median_salary": company.get("median_salary", ""),
                                  "wage_levels": company.get("wage_levels", ""),
-                                 "h1b_titles": company.get("top_job_titles", "")})
+                                 "h1b_titles": company.get("top_job_titles", ""),
+                                 "_board": board})
         # Keep recently-closed ids for a while so a briefly-hidden posting isn't "new" again.
         for jid, first in known.items():
             if jid not in current and first >= cutoff:
@@ -126,55 +127,85 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
     return new_jobs, seen
 
 
-CSV_FIELDS = ["date", "company", "title", "location", "url", "posted", "department", "ats",
-              "relevant_lcas", "relevant_median_salary", "relevant_levels", "relevant_titles",
-              "lca_count", "median_salary", "wage_levels", "h1b_titles", "company_key", "id"]
+CSV_FIELDS = ["date", "fit_score", "company", "title", "location", "url", "posted", "department", "ats",
+              "matched_skills", "description_checked", "relevant_lcas", "relevant_median_salary",
+              "relevant_levels", "relevant_titles", "lca_count", "median_salary", "wage_levels",
+              "h1b_titles", "company_key", "id"]
+DROPPED_FIELDS = ["date", "company", "title", "location", "url", "red_flags", "company_key", "id"]
+
+
+def _write_csv(path: Path, fields, rows, mode="w"):
+    if mode == "a" and path.exists():
+        with path.open(newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            if reader.fieldnames != list(fields):  # columns changed: rewrite old rows under the new header
+                rows = list(reader) + list(rows)
+                mode = "w"
+    write_header = mode == "w" or not path.exists()
+    with path.open(mode, newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        if write_header:
+            w.writeheader()
+        w.writerows(rows)
+
+
+def _company_facts(j: dict) -> str:
+    if j.get("relevant_lcas"):
+        fact = f"sponsored {j['relevant_lcas']} roles like yours"
+        extra = []
+        if j.get("relevant_median_salary"):
+            extra.append(f"median ${int(j['relevant_median_salary']):,}")
+        if j.get("relevant_levels"):
+            extra.append(f"levels {j['relevant_levels']}")
+        return fact + (f" ({', '.join(extra)})" if extra else "")
+    if j.get("lca_count"):
+        sal = f", median ${int(j['median_salary']):,}" if j.get("median_salary") else ""
+        return f"{j['lca_count']} H-1B LCAs{sal}"
+    return ""
 
 
 def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, today: str):
+    """new_jobs must already be ranked (best first). stats['dropped'] = jobs removed for red flags."""
     reports_dir.mkdir(parents=True, exist_ok=True)
+    dropped = stats.get("dropped") or []
     rows = [{**j, "date": today} for j in new_jobs]
-
-    for path, mode in ((data_dir / "new_jobs_latest.csv", "w"), (data_dir / "new_jobs_history.csv", "a")):
-        write_header = mode == "w" or not path.exists()
-        with path.open(mode, newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=CSV_FIELDS, extrasaction="ignore")
-            if write_header:
-                w.writeheader()
-            w.writerows(rows)
+    _write_csv(data_dir / "new_jobs_latest.csv", CSV_FIELDS, rows)
+    _write_csv(data_dir / "new_jobs_history.csv", CSV_FIELDS, rows, mode="a")
+    _write_csv(data_dir / "dropped_jobs_history.csv", DROPPED_FIELDS,
+               [{**j, "date": today} for j in dropped], mode="a")
 
     lines = [f"# New jobs at H-1B sponsors — {today}", "",
              f"- Boards checked: **{stats['boards']}** ({stats['errors']} failed)",
              f"- Open jobs seen: **{stats['jobs']}**",
-             f"- New since last run: **{stats['new_total']}**, matching your filters: **{len(new_jobs)}**", ""]
+             f"- New since last run: **{stats['new_total']}**, matching your filters: "
+             f"**{len(new_jobs) + len(dropped)}**, dropped for red flags: **{len(dropped)}**, "
+             f"listed below: **{len(new_jobs)}**", ""]
     if stats.get("baseline"):
         lines += [f"_{stats['baseline']} boards were checked for the first time; their current jobs were "
                   "recorded as a baseline and are not listed as new._", ""]
-    current = None
-    for j in new_jobs:
-        if j["company"] != current:
-            current = j["company"]
-            lca = f" — {j['lca_count']} H-1B LCAs" if j.get("lca_count") else ""
-            lines += ["", f"## {current}{lca}", ""]
-            facts = []
-            if j.get("relevant_lcas"):
-                facts.append(f"sponsored **{j['relevant_lcas']} roles like yours**"
-                             + (f" (median ${int(j['relevant_median_salary']):,}" if j.get("relevant_median_salary") else "")
-                             + (f", levels {j['relevant_levels']})" if j.get("relevant_levels") else ")" if j.get("relevant_median_salary") else ""))
-                if j.get("relevant_titles"):
-                    facts.append(f"e.g. {j['relevant_titles']}")
-            elif j.get("median_salary"):
-                facts.append(f"median H-1B salary ${int(j['median_salary']):,}")
-            if j.get("wage_levels") and not j.get("relevant_lcas"):
-                facts.append(f"wage levels {j['wage_levels']}")
-            if j.get("h1b_titles") and not j.get("relevant_lcas"):
-                facts.append(f"sponsored roles: {j['h1b_titles']}")
-            if facts:
-                lines += ["_" + " · ".join(facts) + "_", ""]
-        loc = f" · {j['location']}" if j["location"] else ""
-        lines.append(f"- [{j['title']}]({j['url']}){loc}")
+    if new_jobs:
+        lines += ["Ranked by fit score (0–100): skills found in the posting, title, seniority, "
+                  "the company's record of sponsoring roles like yours, and location.", ""]
+    for i, j in enumerate(new_jobs, 1):
+        loc = f" · {j['location']}" if j.get("location") else ""
+        lines.append(f"{i}. **{j.get('fit_score', '')}** · [{j['title']}]({j['url']}) — **{j['company']}**{loc}")
+        notes = []
+        if j.get("matched_skills"):
+            notes.append(f"skills: {j['matched_skills']}")
+        facts = _company_facts(j)
+        if facts:
+            notes.append(facts)
+        if j.get("description_checked") == "no":
+            notes.append("⚠ description not readable, red flags not checked")
+        if notes:
+            lines.append(f"   <br>_{' · '.join(notes)}_")
     if not new_jobs:
         lines.append("No new matching jobs today.")
+    if dropped:
+        lines += ["", f"<details><summary>Dropped for red flags ({len(dropped)})</summary>", ""]
+        for j in dropped:
+            lines.append(f"- [{j['title']}]({j['url']}) — {j['company']}: {j.get('red_flags', '')}")
+        lines += ["", "</details>"]
     if stats.get("not_covered"):
         lines += ["", f"_Big H-1B filers not covered (own career sites without a usable feed): "
                       f"{', '.join(stats['not_covered'])}. See config/big_employers.json._"]
@@ -186,3 +217,86 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
     (reports_dir / f"{today}.md").write_text(text, encoding="utf-8")
     (reports_dir / "latest.md").write_text(text, encoding="utf-8")
     return text
+
+
+# --------------------------------------------------------------------------- retention + statistics
+STATS_FIELDS = ["company", "title", "found", "dropped", "first_seen", "last_seen"]
+_DATED = re.compile(r"^\d{4}-\d{2}-\d{2}\.md$")
+
+
+def _read_rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _add(counts: dict, row: dict, kind: str, n: int = 1):
+    key = (row.get("company", ""), row.get("title", ""))
+    c = counts.setdefault(key, {"company": key[0], "title": key[1], "found": 0, "dropped": 0,
+                                "first_seen": row.get("first_seen") or row.get("date", ""),
+                                "last_seen": row.get("last_seen") or row.get("date", "")})
+    c[kind] += n
+    first, last = row.get("first_seen") or row.get("date", ""), row.get("last_seen") or row.get("date", "")
+    if first and (not c["first_seen"] or first < c["first_seen"]):
+        c["first_seen"] = first
+    if last > c["last_seen"]:
+        c["last_seen"] = last
+
+
+def apply_retention(reports_dir: Path, data_dir: Path, today: str, keep_days: int = 7) -> dict:
+    """Keep the daily job lists for `keep_days` days only. Older rows are folded into
+    company + job-title counts (data/job_stats_archive.csv); data/job_stats.csv and
+    reports/stats.md hold the all-time counts (archive + the days still kept)."""
+    cutoff = (date.fromisoformat(today) - timedelta(days=keep_days - 1)).isoformat()
+    removed = 0
+    for f in reports_dir.glob("*.md") if reports_dir.exists() else []:
+        if _DATED.match(f.name) and f.stem < cutoff:
+            f.unlink()
+            removed += 1
+
+    archive_path = data_dir / "job_stats_archive.csv"
+    archive = {}
+    for r in _read_rows(archive_path):
+        _add(archive, r, "found", int(r.get("found") or 0))
+        _add(archive, r, "dropped", int(r.get("dropped") or 0))
+    expired = 0
+    recent = {}
+    for name, kind, fields in (("new_jobs_history.csv", "found", CSV_FIELDS),
+                               ("dropped_jobs_history.csv", "dropped", DROPPED_FIELDS)):
+        path = data_dir / name
+        rows = _read_rows(path)
+        keep = [r for r in rows if (r.get("date") or "") >= cutoff]
+        for r in rows:
+            if (r.get("date") or "") < cutoff:
+                _add(archive, r, kind)
+                expired += 1
+        for r in keep:
+            _add(recent, r, kind)
+        if len(keep) != len(rows):
+            _write_csv(path, fields, keep)
+    if expired or not archive_path.exists():
+        _write_csv(archive_path, STATS_FIELDS, sorted(archive.values(), key=lambda c: (c["company"], c["title"])))
+
+    total = {k: dict(v) for k, v in archive.items()}
+    for v in recent.values():
+        _add(total, v, "found", v["found"])
+        _add(total, v, "dropped", v["dropped"])
+    rows = sorted(total.values(), key=lambda c: (c["company"], -c["found"], c["title"]))
+    _write_csv(data_dir / "job_stats.csv", STATS_FIELDS, rows)
+
+    by_company: dict[str, list] = {}
+    for c in rows:
+        by_company.setdefault(c["company"], []).append(c)
+    ranked = sorted(by_company.items(), key=lambda kv: -sum(c["found"] for c in kv[1]))
+    lines = [f"# Job statistics — updated {today}", "",
+             f"All matching jobs found since tracking began: **{sum(c['found'] for c in rows)}** at "
+             f"**{len(by_company)}** companies; dropped for red flags: **{sum(c['dropped'] for c in rows)}**. "
+             f"Daily lists are kept for {keep_days} days; full counts per company and title are in "
+             "`data/job_stats.csv`.", "", "| Company | Jobs found | Dropped | Top titles |", "|---|---|---|---|"]
+    for company, items in ranked[:50]:
+        top = ", ".join(f"{c['title']} ({c['found']})" for c in sorted(items, key=lambda c: -c["found"])[:3] if c["found"])
+        lines.append(f"| {company} | {sum(c['found'] for c in items)} | {sum(c['dropped'] for c in items)} | {top} |")
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / "stats.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return {"reports_removed": removed, "rows_archived": expired}

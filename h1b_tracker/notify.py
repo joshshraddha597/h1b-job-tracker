@@ -15,7 +15,8 @@ def _summary(new_jobs, limit=40) -> str:
     lines = [f"{len(new_jobs)} new jobs at H-1B sponsoring companies"]
     for j in new_jobs[:limit]:
         loc = f" ({j['location']})" if j["location"] else ""
-        lines.append(f"• {j['company']}: {j['title']}{loc} — {j['url']}")
+        score = f"[{j['fit_score']}] " if j.get("fit_score") != "" and "fit_score" in j else ""
+        lines.append(f"• {score}{j['company']}: {j['title']}{loc} — {j['url']}")
     if len(new_jobs) > limit:
         lines.append(f"…and {len(new_jobs) - limit} more (see reports/latest.md)")
     return "\n".join(lines)
