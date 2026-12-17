@@ -463,3 +463,81 @@ def test_profile_titles_and_sponsors(tmp_path):
     rel = relevant_sponsors(roles, prof)
     assert set(rel) == {"acme"} and rel["acme"]["relevant_lcas"] == 4
     assert rel["acme"]["relevant_levels"] == "II:4"
+
+
+# ---------------------------------------------------------------- website discovery
+import io
+from h1b_tracker import website
+
+
+class WebResp:
+    def __init__(self, url, status=200, body="", ctype="text/html; charset=utf-8", payload=None):
+        self.url, self.status_code, self.text, self._payload = url, status, body, payload
+        self.headers = {"content-type": ctype}
+        self.encoding = "utf-8"
+        self.raw = io.BytesIO(body.encode())
+        self.raw.read = (lambda n=-1, decode_content=True, _r=self.raw: io.BytesIO.read(_r, n))
+
+    def json(self):
+        return self._payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(self.status_code)
+
+
+class WebSession:
+    def __init__(self, pages):
+        self.pages, self.calls = pages, []
+
+    def get(self, url, timeout=None, params=None, **kw):
+        self.calls.append(url)
+        page = self.pages.get(url)
+        if page is None:
+            return WebResp(url, 404, "")
+        if isinstance(page, tuple):  # (json payload,)
+            return WebResp(url, 200, "", "application/json", page[0])
+        return WebResp(url, 200, page)
+
+
+def test_domain_candidates():
+    c = {"employer_name": "Viant Technology LLC", "trade_name": ""}
+    assert website.domain_candidates(c)[:3] == ["vianttechnology.com", "viant-technology.com", "viant.com"]
+
+
+def test_site_discovery_finds_board_via_careers_page():
+    gh = "https://boards-api.greenhouse.io/v1/boards"
+    pages = {
+        "https://acmerobotics.com/robots.txt": "User-agent: *\nDisallow: /private/\n",
+        "https://acmerobotics.com/": '<title>Acme Robotics | Home</title><a href="/careers">Careers</a>'
+                                     '<a href="/private/jobs">Jobs</a>',
+        "https://acmerobotics.com/careers": '<h1>Join us</h1><script src="https://boards.greenhouse.io/embed/'
+                                            'job_board/js?for=acmerobotics"></script>',
+        f"{gh}/acmerobotics/jobs": ({"jobs": [{"id": 1}]},),
+        f"{gh}/acmerobotics": ({"name": "Acme Robotics"},),
+    }
+    s = WebSession(pages)
+    r = website.site_discover(s, {"employer_name": "Acme Robotics, Inc.", "trade_name": ""})
+    assert r["status"] == "found" and r["boards"][0]["slug"] == "acmerobotics"
+    assert r["boards"][0]["confidence"] == "website" and r["website"] == "acmerobotics.com"
+    assert "https://acmerobotics.com/private/jobs" not in s.calls  # robots.txt honoured
+
+
+def test_site_discovery_records_other_platforms_and_rejects_wrong_sites():
+    pages = {
+        # parked domain for the first guess
+        "https://bigbankcorp.com/": "<title>bigbankcorp.com</title> This domain is for sale!",
+        # unrelated company on the second guess
+        "https://big-bank-corp.com/": "<title>Totally Different Co</title>",
+        "https://bigbank.com/": '<title>BigBank - Banking made easy</title><a href="https://bigbank.com/about/careers">Work with us</a>',
+        "https://bigbank.com/about/careers": '<a href="https://careers-bigbank.icims.com/jobs">See openings</a>',
+    }
+    r = website.site_discover(WebSession(pages), {"employer_name": "BigBank Corp", "trade_name": ""})
+    assert r["status"] == "not_found" and r["website"] == "bigbank.com"
+    assert r["ats_seen"] == ["icims"] and r["careers_url"] == "https://bigbank.com/about/careers"
+
+
+def test_parse_oracle_hcm_url():
+    assert search.parse_board_url(
+        "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/requisitions") == \
+        {"ats": "oraclehcm", "host": "eeho.fa.us2.oraclecloud.com", "slug": "CX_45001"}

@@ -79,6 +79,9 @@ def parse_board_url(url: str) -> dict | None:
     u = urlparse(url)
     host = (u.hostname or "").lower()
     parts = [p for p in u.path.split("/") if p]
+    m = re.search(r"/hcmUI/CandidateExperience/[a-z]{2}(?:-[A-Za-z]{2})?/sites/([A-Za-z0-9_]+)", u.path)
+    if host.endswith(".oraclecloud.com") and m:
+        return {"ats": "oraclehcm", "host": host, "slug": m.group(1)}
     if _WORKDAY.match(host):
         if parts and re.fullmatch(r"[a-z]{2}-[A-Z]{2}", parts[0]):
             parts = parts[1:]

@@ -14,6 +14,7 @@ from .extract import (ROLE_FIELDS, build_companies, find_input_files, read_compa
 from .big import big_pairs, needs_verify, not_covered, verify_big
 from .notify import send_all
 from .profile import Profile, relevant_sponsors
+from .website import run_site_discovery
 from .search import provider_from_env
 
 ROOT = Path.cwd()
@@ -144,9 +145,59 @@ def cmd_daily(a):
         log.info("Verifying big-employer career sites ...")
         verify_big(BIG_CONFIG, BIG_STATE)
     cmd_check(a)
-    if a.discover_batch and COMPANIES.exists():
+    if COMPANIES.exists() and (a.discover_batch or a.site_batch):
         companies = _companies_by_relevance()
-        run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
+        if a.discover_batch:
+            run_discovery(companies, BOARDS, limit=a.discover_batch, workers=a.workers, **_search_args(a))
+        if a.site_batch:
+            run_site_discovery(companies, load_json(BOARDS, {}), BOARDS, limit=a.site_batch, workers=a.workers)
+        write_coverage(companies)
+
+
+def cmd_discover_sites(a):
+    companies = _companies_by_relevance()
+    run_site_discovery(companies, load_json(BOARDS, {}), BOARDS, limit=a.limit, workers=a.workers)
+    write_coverage(companies)
+
+
+def write_coverage(companies) -> str:
+    """reports/coverage.md: how much of the relevant-sponsor list is covered, and by what."""
+    from collections import Counter
+    profile = Profile.load(CONFIG / "profile.json")
+    rel = relevant_sponsors(DATA / "company_roles.csv", profile) if profile.enabled else {}
+    keys = [c["company_key"] for c in companies if not rel or c["company_key"] in rel]
+    boards = load_json(BOARDS, {})
+    status, ats, other, site = Counter(), Counter(), Counter(), 0
+    for k in keys:
+        e = boards.get(k)
+        status[(e or {}).get("status", "not yet probed")] += 1
+        for b in (e or {}).get("boards", []):
+            ats[b["ats"]] += 1
+        for o in (e or {}).get("ats_seen", []):
+            if not (e or {}).get("boards"):
+                other[o] += 1
+        site += bool((e or {}).get("website"))
+    big = load_json(BIG_STATE, {})
+    lines = [f"# Coverage of {'relevant ' if rel else ''}H-1B sponsors", "",
+             f"- Companies in scope: **{len(keys)}**",
+             f"- Job board found: **{status['found']}** · no board found yet: {status['not_found']} · "
+             f"errors: {status['error']} · not yet probed: {status['not yet probed']}",
+             f"- Company website identified: {site}",
+             f"- Big employers with a working career-site fetcher: "
+             f"{sum(1 for v in big.values() if v.get('status') == 'ok')}", "",
+             "## Job boards in use (readable)", ""]
+    lines += [f"- {k}: {v}" for k, v in ats.most_common()] or ["- none yet"]
+    lines += ["", "## Other hiring platforms seen on careers pages (no fetcher yet)", ""]
+    lines += [f"- {k}: {v}" for k, v in other.most_common()] or ["- none yet"]
+    text = "\n".join(lines) + "\n"
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    (REPORTS / "coverage.md").write_text(text, encoding="utf-8")
+    log.info("Coverage: %d in scope, %d with a job board. See reports/coverage.md", len(keys), status["found"])
+    return text
+
+
+def cmd_coverage(a):
+    print(write_coverage(_companies_by_relevance()))
 
 
 def main(argv=None):
@@ -174,6 +225,14 @@ def main(argv=None):
                    help="Max Google searches this run for companies with no board found (needs an API key)")
     d.set_defaults(func=cmd_discover)
 
+    ds = sub.add_parser("discover-sites", help="Find job boards via company websites (free)")
+    ds.add_argument("--limit", type=int, default=800)
+    ds.add_argument("--workers", type=int, default=16)
+    ds.set_defaults(func=cmd_discover_sites)
+
+    cv = sub.add_parser("coverage", help="Summarise coverage of relevant sponsors (reports/coverage.md)")
+    cv.set_defaults(func=cmd_coverage)
+
     v = sub.add_parser("verify-big", help="Test the big employers' career sites (config/big_employers.json)")
     v.add_argument("--force", action="store_true", help="Re-test even if verified in the last 7 days")
     v.set_defaults(func=cmd_verify_big)
@@ -187,6 +246,8 @@ def main(argv=None):
         if name == "daily":
             c.add_argument("--discover-batch", type=int, default=500,
                            help="How many un-probed companies to discover per run")
+            c.add_argument("--site-batch", type=int, default=800,
+                           help="How many company websites to visit per run (free discovery)")
             c.add_argument("--search-limit", type=int, default=80,
                            help="Max Google searches per run (80/day stays inside free tiers)")
         c.set_defaults(func=func)

@@ -76,7 +76,20 @@ each with a `confidence`:
 
 Companies with no board found are probed again after 30 days.
 
-### Google search step (optional, recommended)
+### Company-website step (free, on by default)
+
+For companies still without a board, the daily run visits up to 800 company websites, most relevant sponsors first. For each one it:
+
+1. Guesses the domain from the name.
+2. Confirms the page title contains a distinctive word from the company name, and rejects parked or for-sale domains.
+3. Follows the Careers/Jobs link.
+4. Picks up any Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday or Oracle board linked there, and verifies it.
+
+Other hiring platforms it sees (iCIMS, Taleo, SuccessFactors, and so on) are recorded, and `reports/coverage.md` counts them. That shows which fetchers are worth building next.
+It honours robots.txt, identifies itself as `h1b-job-tracker`, and makes a few requests per company.
+Run it by hand with `python -m h1b_tracker discover-sites --limit 800`. `python -m h1b_tracker coverage` prints the summary.
+
+### Google search step (optional, paid)
 
 Name-guessing can't find **Workday** sites, or boards whose slug differs from the legal name.
 With a search API key set, discovery also searches Google for `"<company>" careers jobs` for
