@@ -652,3 +652,19 @@ def test_retention_keeps_a_week_and_counts_the_rest(tmp_path):
     check.apply_retention(reports, data, "2026-12-17", keep_days=7)
     assert check._read_rows(data / "job_stats.csv") == list(stats.values())
     assert "| Acme | 3 | 1 |" in (reports / "stats.md").read_text()
+
+
+def test_watchlist(tmp_path):
+    from h1b_tracker import watchlist
+    assert watchlist.search_name({"employer_name": "Fidelity Technology Group, LLC d/b/a Fidelity Investments"}) == "Fidelity Investments"
+    assert watchlist.search_name({"employer_name": "Meta Platforms, Inc"}) == "Meta"
+    assert watchlist.search_name({"employer_name": "COGNIZANT TECHNOLOGY SOLUTIONS US CORP"}) == "Cognizant"
+    assert watchlist.search_name({"employer_name": "Cisco Systems, Inc."}) == "Cisco"
+    ranked = [({"company_key": "stripe", "employer_name": "Stripe, Inc."}, {"relevant_lcas": 50}),
+              ({"company_key": "acme", "employer_name": "ACME SYSTEMS LLC"}, {"relevant_lcas": 9})]
+    out = watchlist.write_watchlist(tmp_path / "w.md", ranked, {"stripe": "greenhouse"},
+                                    {"acme": {"status": "not_found", "careers_url": "https://acme.com/jobs"}}, {})
+    text = (tmp_path / "w.md").read_text()
+    assert out == {"top": 2, "automatic": 1, "manual": 1}
+    assert "| 1 | ACME SYSTEMS LLC | 9 | careers page found" in text and "f_TPR=r86400" in text
+    assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | 50 | greenhouse |" in text

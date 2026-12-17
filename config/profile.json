@@ -157,5 +157,15 @@
     "Texas",
     "TX",
     "Remote"
+  ],
+  "watchlist_size": 500,
+  "search_keywords": [
+    "software engineer",
+    "software developer",
+    "backend",
+    "full stack",
+    "data engineer",
+    "machine learning",
+    "AI engineer"
   ]
 }

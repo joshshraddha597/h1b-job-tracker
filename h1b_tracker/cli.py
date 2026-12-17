@@ -116,6 +116,8 @@ def cmd_check(a):
              "not_covered": not_covered(BIG_CONFIG, BIG_STATE), "dropped": dropped}
     report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
     save_json(SEEN, seen)
+    if profile.enabled:
+        _write_watchlist(companies, pairs)
     chk.apply_retention(REPORTS, DATA, today, keep_days=int(settings.get("keep_days", 7)))
     log.info("%d new jobs (%d match filters, %d dropped for red flags). Report: reports/%s.md", len(new_all), len(new_jobs), len(dropped), today)
     if not a.no_notify:
@@ -210,6 +212,42 @@ def write_coverage(companies) -> str:
 
 def cmd_coverage(a):
     print(write_coverage(_companies_by_relevance()))
+    _write_watchlist(read_companies(COMPANIES))
+
+
+def _write_watchlist(companies, pairs=None, rel=None):
+    """reports/watchlist.md: top relevant sponsors, automatic vs. by-hand (with search links)."""
+    from .names import normalize
+    from .watchlist import write_watchlist
+    profile = Profile.load(CONFIG / "profile.json")
+    rel = rel if rel is not None else relevant_sponsors(DATA / "company_roles.csv", profile)
+    if not rel:
+        return None
+    if pairs is None:
+        settings = load_json(CONFIG / "settings.json", {})
+        pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
+                               min_confidence=settings.get("min_confidence", "medium"))
+        pairs += big_pairs(companies, BIG_CONFIG, BIG_STATE)
+    big_state = load_json(BIG_STATE, {})
+    big_by_key = {}
+    for emp in load_json(BIG_CONFIG, {}).get("employers", []):
+        st = {**(big_state.get(emp["name"]) or {"status": "not_covered"}),
+              "careers_url": emp.get("careers_url") or (big_state.get(emp["name"]) or {}).get("careers_url", "")}
+        for n in emp["employers"]:
+            big_by_key[normalize(n)] = st
+    covered = {}
+    for c, b in pairs:
+        for k in c.get("member_keys") or [c["company_key"]]:
+            if k in big_by_key and big_by_key[k].get("status") != "ok":
+                continue
+            covered.setdefault(k, b["ats"])
+    by_key = {c["company_key"]: c for c in companies}
+    ranked = [(by_key[k], r) for k, r in sorted(rel.items(), key=lambda kv: -kv[1]["relevant_lcas"]) if k in by_key]
+    out = write_watchlist(REPORTS / "watchlist.md", ranked, covered, load_json(BOARDS, {}), big_by_key,
+                          keywords=profile.data.get("search_keywords"), top=int(profile.data.get("watchlist_size", 500)))
+    log.info("Watchlist: %d of top %d searched automatically, %d by hand. See reports/watchlist.md",
+             out["automatic"], out["top"], out["manual"])
+    return out
 
 
 def main(argv=None):

@@ -190,6 +190,15 @@ To show only companies that sponsored roles *like yours* (a matching SOC occupat
 Each company in the report shows how many similar roles it sponsored, with their median salary and wage levels. Discovery also probes these companies first.
 Set `"enabled": false` to fall back to the plain filters in `settings.json`.
 
+### Watchlist: the top 500 sponsors of roles like yours
+
+`reports/watchlist.md` ranks the companies that sponsored the most roles like yours.
+
+- **Searched automatically:** companies whose job board the tracker can read.
+- **Check by hand:** everyone else. Each row says why the company isn't automatic and gives one-click searches for your titles posted in the last 24 hours: LinkedIn, Indeed and the company's careers page.
+
+Change `search_keywords` and `watchlist_size` in `config/profile.json`. A company moves to the automatic list once its job board is found, or once you add its board URL to `config/overrides.json`.
+
 ### Red flags and fit score
 
 Each job that passes the filters is read in full, so the description text can be checked.
