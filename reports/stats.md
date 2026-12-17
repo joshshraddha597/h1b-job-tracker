@@ -1,18 +1,19 @@
 # Job statistics — updated 2026-12-17
 
-All matching jobs found since tracking began: **389** at **46** companies; dropped for red flags: **4**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **398** at **47** companies; dropped for red flags: **5**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
-| Capital One Services, LLC | 282 | 2 | Full-stack Engineer 4 (55), Full Stack Engineer 4 (11), AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) (10) |
-| Amazon | 24 | 1 | Software Development Engineer, Alexa Personal Agents (2), Data Engineer I, Veritas, Security Tools Foundation (1), Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (1) |
+| Capital One Services, LLC | 282 | 3 | Full-stack Engineer 4 (55), Full Stack Engineer 4 (11), AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) (10) |
+| Amazon | 30 | 1 | Software Development Engineer, Alexa Personal Agents (2), Data Engineer I, Veritas, Security Tools Foundation (1), Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (1) |
 | Google | 12 | 0 | Software Engineer III, AI/ML GenAI (2), Senior Software Engineer, Applied ML Modeling, Google Store/Google Fi (1), Senior Software Engineer, Infrastructure, Google Cloud Storage (1) |
-| Apple | 8 | 0 | Platform Engineer - Security (Platform Architecture Team) (2), Localization Software Engineer (1), Senior Software Engineer, AI/ML Compute Platform (1) |
+| Apple | 9 | 0 | Platform Engineer - Security (Platform Architecture Team) (2), Localization Software Engineer (1), Senior Software Engineer, AI/ML Compute Platform (1) |
 | AbbVie Inc. | 7 | 0 | Business Development Manager (2), Associate Director, Omnichannel Orchestration Lead – Parkinson's (1), Associate Scientist I - Biology (1) |
 | Morgan Stanley | 5 | 0 | Client Relationship Analyst (1), Fiduciary Consulting Group - Participant Education and Engagement Lead - Executive Director (1), Institutional Securities Strategic Consulting & Transformation , Associate/Senior Associate, Business Solutions Group - ISGM (1) |
 | Carvana, LLC | 4 | 0 | Auto Airbrush Technician (1), Auto Body Tech - 2nd Shift - Mon to Thur (1), Auto Body Tech Entry-Level (1) |
 | Databricks, Inc. | 3 | 0 | Sr. Forward Deployed Engineer (FDE) - Manufacturing (2), Sr. Forward Deployed Engineer (Financial Services) (1) |
 | Alten Technology USA, Inc. | 2 | 0 | AI Engineer (1), QA Automation Fullstack Sénior (1) |
+| Microsoft | 2 | 0 | Senior Critical Environment Platform Engineer (1), Software Engineer IDNA (1) |
 | Oracle | 2 | 0 | Senior Platform Software Engineer (1), Senior Software Engineer, Core Infrastructure (1) |
 | Pinterest, Inc. | 2 | 0 | Software Engineer II, Backend (1), Sr. Software Engineer, Backend (1) |
 | Salesforce | 2 | 0 | Senior Software Engineer - Management Plane Engineering (1), Software Engineering LMTS - Backend Distributed Systems (1) |
