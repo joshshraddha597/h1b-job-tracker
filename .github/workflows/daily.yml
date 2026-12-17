@@ -7,7 +7,7 @@ on:
     inputs:
       discover_batch:
         description: "Companies to probe for job boards this run"
-        default: "500"
+        default: "1000"
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,8 +50,8 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
           GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
-        timeout-minutes: 40
-        run: python -m h1b_tracker daily --phase discover --minutes 30 --discover-batch "${{ github.event.inputs.discover_batch || '500' }}"
+        timeout-minutes: 70
+        run: python -m h1b_tracker daily --phase discover --minutes 60 --discover-batch "${{ github.event.inputs.discover_batch || '1000' }}" --site-batch 1500
       - name: Commit discovery progress
         if: always()
         run: |

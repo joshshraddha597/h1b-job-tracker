@@ -183,10 +183,9 @@ won't flood you with old postings.
 
 ### Personal role filter (`config/profile.json`)
 
-When the profile is enabled, the daily report and alerts only show jobs that pass both checks:
+When the profile is enabled, the daily report and alerts show every new job whose **title fits**. A fitting title matches `title_include` (software, backend, full-stack, data, integration and ML/GenAI engineering) and avoids `title_exclude` (interns and new grads, principal and director roles, managers, security-clearance roles, and hardware/firmware). The job must also be at any company that filed H-1B LCAs in FY2026.
 
-1. **The title fits.** It matches `title_include`: software, backend, full-stack, data, integration and ML/GenAI engineering titles. It also avoids `title_exclude`: interns and new grads, principal and director roles, managers, security-clearance roles, and hardware/firmware.
-2. **The company sponsored roles like it.** It filed at least `min_relevant_lcas` H-1B LCAs for similar roles: a matching SOC occupation (Software Developers, Data Scientists, and so on) plus a matching job title, taken from `data/company_roles.csv`. About 15,000 FY2026 employers qualify.
+To show only companies that sponsored roles *like yours* (a matching SOC occupation plus a matching job title, taken from `data/company_roles.csv`), set `"require_relevant_sponsor": true`. It is off by default: on a sample of 100 boards it removed about 6% of relevant jobs. A company's record of sponsoring similar roles still raises the fit score.
 
 Each company in the report shows how many similar roles it sponsored, with their median salary and wage levels. Discovery also probes these companies first.
 Set `"enabled": false` to fall back to the plain filters in `settings.json`.
