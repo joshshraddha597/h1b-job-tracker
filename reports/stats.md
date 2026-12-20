@@ -1,6 +1,6 @@
-# Job statistics — updated 2026-12-19
+# Job statistics — updated 2026-12-20
 
-All matching jobs found since tracking began: **600** at **84** companies; dropped for red flags: **47**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **601** at **86** companies; dropped for red flags: **50**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
@@ -9,7 +9,7 @@ All matching jobs found since tracking began: **600** at **84** companies; dropp
 | Apple | 25 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), Platform Engineer - Security (Platform Architecture Team) (2), Applied AI Engineer - Health (1) |
 | American Express | 20 | 21 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
 | Google | 20 | 0 | Software Engineer III, AI/ML GenAI (2), Forward Deployed Engineer III, Generative AI, Google Cloud (1), Senior ML Software Engineer, Search Ads and Ads on Google Experience (1) |
-| Oracle | 15 | 1 | Senior Platform Software Engineer (5), Senior Software Engineer, Core Infrastructure (5), Application Software Engineer 2 (1) |
+| Oracle | 15 | 2 | Senior Platform Software Engineer (5), Senior Software Engineer, Core Infrastructure (5), Application Software Engineer 2 (1) |
 | AbbVie Inc. | 8 | 0 | Business Development Manager (2), Associate Director, Omnichannel Orchestration Lead – Parkinson's (1), Associate Scientist I - Biology (1) |
 | Microsoft | 8 | 0 | Senior Software Engineer (3), Data Engineer II - Data Platform (1), Senior Critical Environment Platform Engineer (1) |
 | Alten Technology USA, Inc. | 7 | 0 | AI Engineer (1), Data Engineer (H/F) (1), Data Engineer – Plateforme Skywise (H/F) (1) |
@@ -39,6 +39,7 @@ All matching jobs found since tracking began: **600** at **84** companies; dropp
 | Snowflake Inc. | 2 | 0 | Security Technology Field Technician/Installer (1), Staff Software Engineer (1) |
 | Twitch Interactive, Inc. | 2 | 0 | Software Engineer I, Creator Monetization (1), Software Engineer I, Product Engineering - Discovery & Recommendations (1) |
 | Zoox Inc. | 2 | 0 | Senior Operational Safety Data Engineer (1), Team Lead, Ground Operations (2nd Shift) (1) |
+| 1X Technologies, Inc. | 1 | 0 | Software Engineer — Data Infrastructure & Tooling (1) |
 | Academia, Inc. | 1 | 0 | Senior Software Engineer (1) |
 | Aledade, Inc. | 1 | 0 | Senior Data Platform Engineer II (Snowflake) (1) |
 | Alo LLC | 1 | 0 | Engagement Manager- North East, MD (1) |
@@ -53,4 +54,3 @@ All matching jobs found since tracking began: **600** at **84** companies; dropp
 | Datadog, Inc. | 1 | 0 | Staff Software Engineer - Infrastructure Experiences (1) |
 | ELLIPSIS HEALTH, INC. | 1 | 0 | Backend Engineer, Forward Deployed (Mid-level +) (1) |
 | Flatiron Health, Inc. | 1 | 0 | Applied AI Data Scientist (1) |
-| Gen Digital Inc. | 1 | 0 | Senior Data Engineer (1) |
