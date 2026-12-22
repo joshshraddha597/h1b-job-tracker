@@ -14,7 +14,13 @@ AbbVie Inc.,"Software Engineer, Manufacturing Business Technology Solutions",1,0
 "Affirm, Inc.","Senior Software Engineer, Backend (PBA - Core)",1,0,2026-12-19,2026-12-19
 "Affirm, Inc.","Staff Software Engineer, Backend (Online Storage) ",1,0,2026-12-17,2026-12-17
 "Airbnb, Inc.",Market Associate,1,0,2026-12-16,2026-12-16
+"Airbnb, Inc.","Senior Backend Engineer, GraphQL",1,0,2026-12-22,2026-12-22
 "Airbnb, Inc.",Senior Fullstack Software Engineer,1,0,2026-12-18,2026-12-18
+"Airbnb, Inc.","Senior Software Engineer, Marketing Technology",1,0,2026-12-22,2026-12-22
+"Airbnb, Inc.","Senior Staff Data Engineer, Data Stewardship",1,0,2026-12-22,2026-12-22
+"Airbnb, Inc.","Senior Staff Software Engineer, Services & Experiences",1,0,2026-12-22,2026-12-22
+"Airbnb, Inc.","Staff Software Engineer, Services and Experiences",1,0,2026-12-22,2026-12-22
+"Airwallex US, LLC",Senior Data Engineer T:0,1,0,2026-12-22,2026-12-22
 Alarm.com Inc.,Software Engineer,1,0,2026-12-18,2026-12-18
 Alarm.com Inc.,Software Engineer II ,1,0,2026-12-18,2026-12-18
 "Aledade, Inc.",Senior Data Platform Engineer II (Snowflake),1,0,2026-12-19,2026-12-19
@@ -30,18 +36,25 @@ Alo LLC,"Engagement Manager- North East, MD",1,0,2026-12-16,2026-12-16
 Amazon,"Software Dev Engineer - II, AZA",3,0,2026-12-19,2026-12-19
 Amazon,"Software Development Engineer II, ML Engineering",3,0,2026-12-19,2026-12-19
 Amazon,"Software Development Engineer, AmazonAPI Infrastructure ",3,0,2026-12-19,2026-12-19
+Amazon,"Data Engineer II, OTS - Data ANCHOR Team",2,0,2026-12-22,2026-12-22
 Amazon,Machine Learning Engineer,2,0,2026-12-18,2026-12-19
 Amazon,"Robotics Data Engineer, Frontier AI & Robotics (FAR)",2,0,2026-12-19,2026-12-19
 Amazon,Software Development Engineer,2,0,2026-12-18,2026-12-18
+Amazon,"Software Development Engineer, Ads AI Core Infra",2,0,2026-12-17,2026-12-22
 Amazon,"Software Development Engineer, Alexa Personal Agents",2,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, AmazonAPI",2,0,2026-12-19,2026-12-19
 Amazon,"Sr Software Engineer- Simulation, Fauna",2,0,2026-12-19,2026-12-19
+Amazon,"Sr. Software Development Engineer, Alexa Personal Agents",2,0,2026-12-17,2026-12-22
 Amazon,"Data Engineer I, Veritas, Security Tools Foundation",1,0,2026-12-17,2026-12-17
 Amazon,"Data Engineer II, Advertising & Marketing Performance Intelligence",1,0,2026-12-19,2026-12-19
+Amazon,"Data Engineer II, Amazon Health Services",1,0,2026-12-22,2026-12-22
 Amazon,"Data Engineer, WWASFT - FIRE Analytics",1,0,2026-12-19,2026-12-19
+Amazon,"Front End Engineer, Amazon Leo - Deployment & Release Engineering",1,0,2026-12-22,2026-12-22
+Amazon,Front-End Engineer,1,0,2026-12-22,2026-12-22
 Amazon,Front-End Engineer II - AMZ26802.2,1,0,2026-12-19,2026-12-19
 Amazon,Front-End Engineer II - AMZ28573.1,1,0,2026-12-19,2026-12-19
 Amazon,"Front-End Engineer, Measurement, Ad Tech, and Data Science - Reporting Experience",1,0,2026-12-19,2026-12-19
+Amazon,GenAI Specialist Solutions Architect - Agentic AI,1,0,2026-12-22,2026-12-22
 Amazon,"Jr. Software Development Engineer - Arlington/Herndon, VA, Jr. Developer Program",1,0,2026-12-19,2026-12-19
 Amazon,"Jr. Software Development Engineer - Austin, TX, Jr. Developer Program",1,0,2026-12-19,2026-12-19
 Amazon,"Jr. Software Development Engineer - Detroit, MI, Jr. Developer Program",1,0,2026-12-19,2026-12-19
@@ -53,11 +66,13 @@ Amazon,"Jr. Software Development Engineer - Santa Cruz, CA, Jr. Developer Progra
 Amazon,"Jr. Software Development Engineer - Seattle/Bellevue, WA, Jr. Developer Program",1,0,2026-12-19,2026-12-19
 Amazon,"Jr. Software Development Engineer - Sunnyvale, CA, Jr. Developer Program",1,0,2026-12-19,2026-12-19
 Amazon,"Jr. Software Development Engineer - Tempe, AZ, Jr. Developer Program",1,0,2026-12-19,2026-12-19
+Amazon,"Machine Learning Engineer, EXR OPS Tech Team",1,0,2026-12-22,2026-12-22
 Amazon,"Member of Technical Staff - Science, Frontier AI & Robotics (FAR)",1,0,2026-12-17,2026-12-17
 Amazon,"SAP Integration Developer, SAP ERP Team",1,0,2026-12-19,2026-12-19
 Amazon,"Senior SDE, OpenSearch, AWS OpenSearch",1,0,2026-12-19,2026-12-19
 Amazon,"Senior SoC Systems Software Engineer, Annapurna Labs Machine Learning Accelerators, AWS",1,0,2026-12-17,2026-12-17
 Amazon,"Senior Software Development Engineer - Route 53, Route 53",1,0,2026-12-17,2026-12-17
+Amazon,"Senior Software Development Engineer, AGI Content Acquisition team",1,0,2026-12-22,2026-12-22
 Amazon,"Senior Software Development Engineer, AWS Quick",1,0,2026-12-18,2026-12-18
 Amazon,"Senior Software Development Engineer, AZA",1,0,2026-12-19,2026-12-19
 Amazon,"Senior Software Development Engineer, Alexa Personal Agents",1,0,2026-12-17,2026-12-17
@@ -68,21 +83,26 @@ Amazon,"SoC Systems Software Engineer, Annapurna Labs Machine Learning Accelerat
 Amazon,"Software Dev Engineer - II, AtoZ Nexus Team",1,0,2026-12-19,2026-12-19
 Amazon,Software Dev Engineer II - AMZ10587218,1,0,2026-12-17,2026-12-17
 Amazon,Software Dev Engineer II - AMZ10593786,1,0,2026-12-17,2026-12-17
+Amazon,"Software Dev Engineer II, Access Management Services, Amazon Foundational Security Services",1,0,2026-12-22,2026-12-22
 Amazon,"Software Dev Engineer II, Sort Tech",1,0,2026-12-17,2026-12-17
+Amazon,"Software Dev Engineer III - AWS Interactive Video Service, Media Foundations",1,0,2026-12-22,2026-12-22
 Amazon,"Software Dev Engineer III, Amazon Interactive Video Service (IVS)",1,0,2026-12-17,2026-12-17
 Amazon,"Software Dev Engineer, Product Knowledge Store",1,0,2026-12-19,2026-12-19
+Amazon,"Software Development Engineer - Amazon MSK, Managed Streaming for Kafka",1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer - Apache Flink Engineer, Amazon Managed Service for Apache Flink",1,0,2026-12-19,2026-12-19
+Amazon,Software Development Engineer II,1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer II, Amazon Foundational Security Services",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer II, Amazon Foundational Security Services, Midway",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer II, Amazon Security",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer II, Business Data Technologies - Huron",1,0,2026-12-19,2026-12-19
 Amazon,"Software Development Engineer II, EBS Snapshots",1,0,2026-12-17,2026-12-17
+Amazon,"Software Development Engineer II, PowerGrid",1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer II, SWA-TNT",1,0,2026-12-19,2026-12-19
 Amazon,"Software Development Engineer III, Price Perception and Evaluation",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, AWS Quick",1,0,2026-12-16,2026-12-16
-Amazon,"Software Development Engineer, Ads AI Core Infra",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, Agentic AI, Velocity Labs",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, Alexa Personal Agent",1,0,2026-12-17,2026-12-17
+Amazon,"Software Development Engineer, Amazon Brand Stores",1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer, Amazon Cloud Management Foundations",1,0,2026-12-18,2026-12-18
 Amazon,"Software Development Engineer, Amazon Customer Service ",1,0,2026-12-18,2026-12-18
 Amazon,"Software Development Engineer, Amazon Knowledge Grap Weather & Partner Integrations",1,0,2026-12-19,2026-12-19
@@ -90,15 +110,23 @@ Amazon,"Software Development Engineer, Amazon Leo Trust Services, Amazon Leo Tru
 Amazon,"Software Development Engineer, Amazon Linux, AWS Development Center Dresden",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, Amazon Quick",1,0,2026-12-17,2026-12-17
 Amazon,"Software Development Engineer, Amazon Quick Suite",1,0,2026-12-17,2026-12-17
+Amazon,"Software Development Engineer, Data Analytics Integration AI and Platform Excellence",1,0,2026-12-22,2026-12-22
+Amazon,"Software Development Engineer, EC2 Instance Networking",1,0,2026-12-22,2026-12-22
+Amazon,"Software Development Engineer, Glacier",1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer, Global Connectivity Infrastructure Development, DevLabs",1,0,2026-12-19,2026-12-19
 Amazon,"Software Development Engineer, Measurement, Ad Tech, and Data Science (MADS)",1,0,2026-12-19,2026-12-19
+Amazon,"Software Development Engineer, Ring",1,0,2026-12-22,2026-12-22
 Amazon,"Software Development Engineer, Sponsored TV @Amazon ads",1,0,2026-12-17,2026-12-17
 Amazon,"Software Engineer I, Creator Monetization",1,0,2026-12-18,2026-12-18
 Amazon,"Software Engineer I, Product Engineering - Discovery & Recommendations",1,0,2026-12-19,2026-12-19
 Amazon,"Software Engineer- AI/ML, Amazon Neuron Training",1,0,2026-12-19,2026-12-19
 Amazon,"Solutions Architect II, Applied AI Solutions Partner GTM",1,0,2026-12-17,2026-12-17
 Amazon,"Solutions Architect, Commercial MidMarket",1,0,2026-12-16,2026-12-16
-Amazon,"Sr. Software Development Engineer, Alexa Personal Agents",1,0,2026-12-17,2026-12-17
+Amazon,"Sr Software Development Engineer, Network Capacity - Bandwidth Assurance",1,0,2026-12-22,2026-12-22
+Amazon,"Sr. Software Dev Engineer, Redshift Distributed Systems",1,0,2026-12-22,2026-12-22
+Amazon,"Sr. Software Dev Engineer, Ring",1,0,2026-12-22,2026-12-22
+Amazon,"Sr. Software Development Engineer - Amazon Redshift, Query Processing",1,0,2026-12-22,2026-12-22
+Amazon,"Sr. Software Development Engineer, Provisioning and Monitoring, Trainium Systems",1,0,2026-12-22,2026-12-22
 Amazon,"Virtual Platform Software Engineer, Annapurna Labs Machine Learning Accelerators, AWS",1,0,2026-12-17,2026-12-17
 Amazon,"Forward Deployed Engineer (FDE), AWS Forward Deployed Engineering, US Government",0,1,2026-12-18,2026-12-18
 Amazon,"Forward Deployed Engineer, AWS Forward Deployed Engineering, National Government",0,2,2026-12-19,2026-12-19
@@ -149,13 +177,18 @@ American Express,Staff AI Engineer,0,1,2026-12-19,2026-12-19
 "Amplitude, Inc.",Staff Secruity Software Engineer ,1,0,2026-12-16,2026-12-16
 AppLovin Corporation,System Administrator / IT Operations,1,0,2026-12-16,2026-12-16
 Apple,"Sr. Software Engineer, Shared Frameworks - Creator Studio",4,0,2026-12-19,2026-12-19
+Apple,Machine Learning Engineer - Sensing & Connectivity,2,0,2026-12-22,2026-12-22
 Apple,Platform Engineer - Security (Platform Architecture Team),2,0,2026-12-17,2026-12-17
+Apple,"AIML - Machine Learning Engineer, Foundation Models",1,0,2026-12-22,2026-12-22
 Apple,Applied AI Engineer - Health,1,0,2026-12-19,2026-12-19
 Apple,Localization Software Engineer,1,0,2026-12-17,2026-12-17
+Apple,Power System Design and Integration Engineer,1,0,2026-12-22,2026-12-22
+Apple,Senior Machine Learning Engineer - Ads Relevance & Quality,1,0,2026-12-22,2026-12-22
 Apple,Senior Software Engineer,1,0,2026-12-18,2026-12-18
 Apple,"Senior Software Engineer, ACDI",1,0,2026-12-19,2026-12-19
 Apple,"Senior Software Engineer, AI/ML Compute Platform",1,0,2026-12-17,2026-12-17
 Apple,"Senior Software Engineer, Apple Ads",1,0,2026-12-17,2026-12-17
+Apple,"Senior Software Platform Engineer, Apple Pay",1,0,2026-12-22,2026-12-22
 Apple,"Senior UI Software Engineer, Photos Workflows",1,0,2026-12-19,2026-12-19
 Apple,Software Development Engineer - Cellular (Instrument Engineering),1,0,2026-12-19,2026-12-19
 Apple,Software Development Engineer - iOS for Keyboard,1,0,2026-12-19,2026-12-19
@@ -164,16 +197,38 @@ Apple,"Software Engineer (Forward Deployed Engineer), IS&T - SAP Cloud Platform"
 Apple,"Software Engineer, Accessibility",1,0,2026-12-17,2026-12-17
 Apple,"Software Engineer, Distributed Build Systems - PA&T",1,0,2026-12-19,2026-12-19
 Apple,"Software Engineer, System Services & Daemons, Core OS",1,0,2026-12-17,2026-12-17
+Apple,"Sr Software Engineer (Fullstack Java), eBusiness Services",1,0,2026-12-22,2026-12-22
 Apple,"Sr. Machine Learning Engineer, Siri Global",1,0,2026-12-18,2026-12-18
 Apple,"Sr. Software Development Engineer, AI & Data Platforms (AiDP)",1,0,2026-12-17,2026-12-17
+Apple,Staff Machine Learning Engineer - Ads Relevance & Quality,1,0,2026-12-22,2026-12-22
 Apple,Systems Software Engineer,1,0,2026-12-19,2026-12-19
 Apple,"iOS & macOS Software Engineer, Screen Time",1,0,2026-12-19,2026-12-19
 Apple,"macOS/iOS Software Engineer, Sensing Software",1,0,2026-12-19,2026-12-19
 "Applied Intuition, Inc.",Software Integration Engineer,1,0,2026-12-17,2026-12-17
 "Arista Networks, Inc.","Hardware Design Engineer, High Speed Networking",1,0,2026-12-16,2026-12-16
+"Base Power, Inc.",Forward Deployed Engineer,1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Full Stack Software Engineer, Core Experience",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Full Stack Software Engineer, Growth",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Senior Software Engineer, Backend",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Algorithms & Infrastructure",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend - Base Power Platform",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend - Core Experience",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend - Deployments",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend - Distributed Compute",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Backend - Security",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Core Experience",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Growth",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Infrastructure",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Product - Deployments",1,0,2026-12-22,2026-12-22
+"Base Power, Inc.","Software Engineer, Systems Integration",1,0,2026-12-22,2026-12-22
 "Benchling, Inc.","Software Engineer, Data Platform",1,0,2026-12-19,2026-12-19
+Black Forest Labs Inc.,Member of Technical Staff – Research (Efficiency),1,0,2026-12-22,2026-12-22
 "Block, Inc.","Senior Software Engineer, Service Infrastructure — Compute & Observability",2,0,2026-12-19,2026-12-19
 "Block, Inc.","Software Engineer, Cloud Infrastructure — Platform Foundations",2,0,2026-12-19,2026-12-19
+"Boulevard Labs, Inc.",Senior Software Engineer II,1,0,2026-12-22,2026-12-22
+"Bright Machines, Inc.",Software Engineer,2,0,2026-12-22,2026-12-22
+"CLOUDFLARE, INC.",Senior Software Engineer,0,1,2026-12-22,2026-12-22
 "CLOUDFLARE, INC.","Senior Software Engineer, Network Performance & Reliability",0,1,2026-12-19,2026-12-19
 "CLOUDFLARE, INC.","Software Engineer, Application Security",0,1,2026-12-19,2026-12-19
 Cadence,Software Engineer II,1,0,2026-12-21,2026-12-21
@@ -308,6 +363,7 @@ Cadence,Software Engineer II,1,0,2026-12-21,2026-12-21
 "Capital One Services, LLC",Senior Software Development Engineer - Services,1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC",Senior Staff AI Engineer (Remote Eligible),1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC",Senior Staff AI Engineer - Agentic AI Platform (Remote Eligible),1,0,2026-12-17,2026-12-17
+"Capital One Services, LLC",Senior Staff Full Stack Engineer - Real-Time Systems & Cloud Architecture,1,0,2026-12-22,2026-12-22
 "Capital One Services, LLC",Senior Staff Full-stack Engineer (Remote-Eligible) - Global Payment Network,1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC",Senior Staff Full-stack Engineer - AI Platforms & Customer Management Modernization,1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC",Senior Staff Full-stack Engineer - FS Tech Architecture,1,0,2026-12-17,2026-12-17
@@ -329,13 +385,16 @@ Cadence,Software Engineer II,1,0,2026-12-21,2026-12-21
 "Capital One Services, LLC",Staff Software Engineer - Identity,1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC",Workday Integration Engineer 4 (Finance),1,0,2026-12-17,2026-12-17
 "Capital One Services, LLC","Full-stack Engineer 4 (Vue, Node)",0,1,2026-12-17,2026-12-17
+"Capital One Services, LLC",Lead Machine Learning Engineer (Finance Tech - AI Enablement),0,1,2026-12-22,2026-12-22
 "Capital One Services, LLC",Machine Learning Engineer 4 - Intelligent Foundations and Experiences (IFX),0,1,2026-12-19,2026-12-19
 "Carvana, LLC",Auto Airbrush Technician,1,0,2026-12-16,2026-12-16
 "Carvana, LLC",Auto Body Tech - 2nd Shift - Mon to Thur,1,0,2026-12-16,2026-12-16
 "Carvana, LLC",Auto Body Tech Entry-Level,1,0,2026-12-16,2026-12-16
 "Carvana, LLC",Brake and Tire Technician (2nd Shift),1,0,2026-12-16,2026-12-16
+"Coinbase, Inc.",Senior Threat Intelligence Platform Engineer,1,0,2026-12-22,2026-12-22
 "Coinbase, Inc.","Staff Software Engineer, Native Mobile (iOS/Android)",1,0,2026-12-16,2026-12-16
 "CoreWeave, Inc.","Staff Software Engineer, Security",1,0,2026-12-19,2026-12-19
+Creditly Corporation,"Product Lead, Applied AI and Experience",1,0,2026-12-22,2026-12-22
 "Cribl, Inc.","Sr Software Engineer, Search",1,0,2026-12-19,2026-12-19
 "Databricks, Inc.",Sr. Forward Deployed Engineer (FDE) - Manufacturing,2,0,2026-12-17,2026-12-17
 "Databricks, Inc.",Sr. Forward Deployed Engineer (Financial Services),1,0,2026-12-17,2026-12-17
@@ -345,11 +404,16 @@ Cadence,Software Engineer II,1,0,2026-12-21,2026-12-21
 "Eleven Labs, Inc.",Full-Stack Engineer (Backend Leaning) - Platform Engineering,1,0,2026-12-19,2026-12-19
 "Etched.ai, Inc.","Accelerator Software Engineer, Diagnostics and Debug",1,0,2026-12-18,2026-12-18
 "Etched.ai, Inc.",Tax Manager,1,0,2026-12-16,2026-12-16
+"Everlaw, Inc.",Software Engineer I,0,1,2026-12-22,2026-12-22
+"Experian Health, Inc.",JADE and .NET Software Engineer,1,0,2026-12-22,2026-12-22
 "Experian Health, Inc.",Senior Software Engineer,1,0,2026-12-21,2026-12-21
 "Experian Health, Inc.",Software Engineer I (Contract),1,0,2026-12-21,2026-12-21
 "Experian Health, Inc.",Staff AI Platform Engineer,1,0,2026-12-21,2026-12-21
 "Flatiron Health, Inc.",Applied AI Data Scientist,1,0,2026-12-19,2026-12-19
+Ford,Staff Motor Controls Calibration and Integration Engineer,1,0,2026-12-22,2026-12-22
+Ford,Staff Systems Integration Engineer - IVI Software,1,0,2026-12-22,2026-12-22
 Ford,Cybersecurity AI Engineer,0,1,2026-12-20,2026-12-20
+Ford,Rear Closures Application Engineer,0,1,2026-12-22,2026-12-22
 Ford,"Senior Software Development Engineer, iOS",0,1,2026-12-20,2026-12-20
 Gen Digital Inc.,Senior Data Engineer,1,0,2026-12-18,2026-12-18
 Gen Digital Inc.,Senior Software Engineer,1,0,2026-12-21,2026-12-21
@@ -364,6 +428,7 @@ Google,"AI Data Engineer, Professional Services, Google Cloud",1,0,2026-12-21,20
 Google,"Forward Deployed Engineer III, Generative AI, Google Cloud",1,0,2026-12-18,2026-12-18
 Google,"Senior ML Software Engineer, Search Ads and Ads on Google Experience",1,0,2026-12-18,2026-12-18
 Google,"Senior Research Scientist, Generative AI, DeepMind",1,0,2026-12-21,2026-12-21
+Google,"Senior Software Engineer, AI/ML Infrastructure, Ads Safety",1,0,2026-12-22,2026-12-22
 Google,"Senior Software Engineer, AI/ML, Ads Bidding",1,0,2026-12-19,2026-12-19
 Google,"Senior Software Engineer, AI/ML, Content Ranking",1,0,2026-12-18,2026-12-18
 Google,"Senior Software Engineer, Applied ML Modeling, Google Store/Google Fi",1,0,2026-12-17,2026-12-17
@@ -373,45 +438,64 @@ Google,"Senior Staff Software Engineer, Block Storage Control Plane",1,0,2026-12
 Google,"Senior Staff Software Engineer, DeepMind",1,0,2026-12-17,2026-12-17
 Google,"Senior Staff Software Engineer, Google Enterprise Network",1,0,2026-12-21,2026-12-21
 Google,"Senior Staff Software Engineer, Kaggle Benchmarks, DeepMind",1,0,2026-12-17,2026-12-17
+Google,"Senior Staff Software Engineer, Open Agent Infrastructure, GKE",1,0,2026-12-22,2026-12-22
 Google,"Senior UX Designer, Applied AI",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer III, AI/ML GenAI, Google Cloud AI",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer III, AI/ML, Google Cloud Compute Infrastructure",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer III, AI/Machine Learning, Google Distributed Cloud",1,0,2026-12-17,2026-12-17
+Google,"Software Engineer III, Home Infrastructure",1,0,2026-12-22,2026-12-22
 Google,"Software Engineer III, Infrastructure, Google Cloud Compute Infrastructure",1,0,2026-12-18,2026-12-18
 Google,"Software Engineer III, Infrastructure, Google Cloud Global Networking",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer, AI/ML Ops, Google Maps",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer, AI/Machine Learning, Geo Data Quality",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer, Control Plane",1,0,2026-12-21,2026-12-21
+Google,"Software Engineer, Full Stack, Flow",1,0,2026-12-22,2026-12-22
+Google,"Software Engineer, Generative Media AI, Apparel ML",1,0,2026-12-22,2026-12-22
+Google,"Software Engineer, Search Decision Model Infrastructure",1,0,2026-12-22,2026-12-22
 Google,"Software Engineer, Semantic Understanding, Search Ads Personalization",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer, TPU Compiler Backend",1,0,2026-12-21,2026-12-21
 Google,"Software Engineer, Threat Intelligence, DeepMind",1,0,2026-12-17,2026-12-17
 Google,"Staff Business Data Scientist, AI/ML Engineer",1,0,2026-12-17,2026-12-17
 Google,"Staff Software Engineer, AI/ML Recommendations, Rankings, Predictions, YouTube",1,0,2026-12-21,2026-12-21
 Google,"Staff Software Engineer, Accelerators Systems Platforms Software Architect",1,0,2026-12-21,2026-12-21
+Google,"Staff Software Engineer, Cloud Key Management Service",1,0,2026-12-22,2026-12-22
 Google,"Staff Software Engineer, Infrastructure",1,0,2026-12-17,2026-12-17
 Google,"Staff Software Engineer, Mobile (Android), Photos Backup Ecosystems Integrations",1,0,2026-12-18,2026-12-18
 Google,"Staff Software Engineer, Open Source Supply Chain Security",1,0,2026-12-17,2026-12-17
 Google,"Staff Software Engineer, Verification Engineering, Agent Safety and Security",1,0,2026-12-17,2026-12-17
 "Gusto, Inc.",Client Platform Engineer,1,0,2026-12-18,2026-12-18
 "Gusto, Inc.","Staff Software Engineer, Gustie Assist",1,0,2026-12-19,2026-12-19
+"Gusto, Inc.","Staff Software Engineer, Pricing and Packaging Engineering",1,0,2026-12-22,2026-12-22
 Harvard University,Scientific AI Engineer,0,1,2026-12-21,2026-12-21
 "Headway Technologies, Inc.","Staff Software Engineer, AI Platform",1,0,2026-12-19,2026-12-19
+Hopper USA Inc,"Ingénieur·e en apprentissage automatique senior, Tarification et personnalisation / Senior Machine Learning Engineer, Pricing & Customization",1,0,2026-12-22,2026-12-22
+Hopper USA Inc,"Senior Machine Learning Engineer, Pricing & Customization",1,0,2026-12-22,2026-12-22
 "Inovalon, Inc.",Staff Software Engineer L5 (Full Stack Java),1,0,2026-12-17,2026-12-17
-JPMorgan Chase,AWS Software Engineer III - Backend/Java/Python,1,0,2026-12-21,2026-12-21
+JPMorgan Chase,AWS Software Engineer III - Backend/Java/Python,2,0,2026-12-21,2026-12-22
+JPMorgan Chase,Sr. Lead Software Engineer-Full Stack/Java/AWS,2,0,2026-12-22,2026-12-22
+JPMorgan Chase,Lead Software Engineer,1,0,2026-12-22,2026-12-22
+JPMorgan Chase,Lead Software Engineer - Data and Payments Platform,1,0,2026-12-22,2026-12-22
 JPMorgan Chase,Senior Lead Software Engineer – On Prem OpenShift Platform,1,0,2026-12-21,2026-12-21
+JPMorgan Chase,Software Engineer III (Java/React/AWS),1,0,2026-12-22,2026-12-22
+JPMorgan Chase,"Software Engineer III - Agentic AI, Java/Python",1,0,2026-12-22,2026-12-22
+JPMorgan Chase,"Sr Lead Software Engineer - Java, Python, AI/ML",1,0,2026-12-22,2026-12-22
+KAYAK Software Corporation,"Senior Software Engineer, Platform Team",1,0,2026-12-22,2026-12-22
 "Lambda, Inc.",Software Engineer – Identity & Access Management,1,0,2026-12-19,2026-12-19
+LangChain Inc.,"Senior Backend Software Engineer, AI Observability & Evals Platform (NYC)",1,0,2026-12-22,2026-12-22
 LangChain Inc.,"Senior Frontend Engineer, Enterprise Readiness & Identity ",1,0,2026-12-17,2026-12-17
+"Latitude AI, LLC","Machine Learning Engineer, Perception and Autonomy",1,0,2026-12-22,2026-12-22
 "MONGODB, INC.","Senior Software Engineer, Atlas Clusters",1,0,2026-12-18,2026-12-18
 Mastercard,Software Engineer I,1,0,2026-12-19,2026-12-19
 Mercor.io Corporation,"Backend Software Engineer, Infrastructure",1,0,2026-12-19,2026-12-19
 Mercor.io Corporation,"Member of Technical Staff, Enterprise Evals Platform",1,0,2026-12-21,2026-12-21
 Mercor.io Corporation,"Member of Technical Staff, Fraud Engineering",1,0,2026-12-18,2026-12-18
-Microsoft,Senior Software Engineer,3,0,2026-12-19,2026-12-19
+Microsoft,Senior Software Engineer,4,0,2026-12-19,2026-12-22
 Microsoft,Data Engineer II - Data Platform,1,0,2026-12-18,2026-12-18
 Microsoft,Senior Critical Environment Platform Engineer,1,0,2026-12-17,2026-12-17
 Microsoft,Senior Software Engineer - Engineering Systems,1,0,2026-12-19,2026-12-19
 Microsoft,"Senior Software Engineer - Microsoft Edge, AI Experiences",1,0,2026-12-19,2026-12-19
 Microsoft,Software Engineer IDNA,1,0,2026-12-17,2026-12-17
+Microsoft,Software Engineer II - AI Infrastructure,1,0,2026-12-22,2026-12-22
 Modern Treasury Corporation,Software Engineer - Infrastructure ,1,0,2026-12-17,2026-12-17
 Morgan Stanley,Client Relationship Analyst,1,0,2026-12-16,2026-12-16
 Morgan Stanley,Fiduciary Consulting Group - Participant Education and Engagement Lead - Executive Director,1,0,2026-12-16,2026-12-16
@@ -419,8 +503,12 @@ Morgan Stanley,"Institutional Securities Strategic Consulting & Transformation ,
 Morgan Stanley,Production Support_Associate_Software Prod Management & Reliability Engineering,1,0,2026-12-16,2026-12-16
 Morgan Stanley,Quants/Strats (Institutional Securities) : Job Level - Associate,1,0,2026-12-16,2026-12-16
 "Natera, Inc.",Senior Software Engineer,1,0,2026-12-18,2026-12-18
+NexHealth Inc.,"Senior Software Engineer, Fullstack, Practice Eng",8,0,2026-12-22,2026-12-22
+NexHealth Inc.,"Senior Software Engineer, Fullstack, Practice Engineer",1,0,2026-12-22,2026-12-22
+NexHealth Inc.,Software Engineer - API,1,0,2026-12-22,2026-12-22
 "Nextiva, Inc.",Staff AI Engineer,2,0,2026-12-21,2026-12-21
 "Notion Labs, Inc.","Applied AI Architect, Enterprise",1,0,2026-12-18,2026-12-18
+"Nuro, Inc","Senior Machine Learning Engineer, Unusual Scenes",1,0,2026-12-22,2026-12-22
 "Nuro, Inc","Senior Software Engineer, Software Updates",1,0,2026-12-19,2026-12-19
 "Nuro, Inc","Staff Software Engineer, C++ Onboard Infrastructure",1,0,2026-12-19,2026-12-19
 "OpenAI OpCo, LLC",Applied AI Delivery Lead (Spanish-Speaking) - NYC,1,0,2026-12-19,2026-12-19
@@ -428,9 +516,10 @@ Morgan Stanley,Quants/Strats (Institutional Securities) : Job Level - Associate,
 "OpenAI OpCo, LLC",Applied AI Delivery Lead (Spanish-Speaking) - US Remote,1,0,2026-12-19,2026-12-19
 "OpenAI OpCo, LLC","Machine Learning Engineer, Growth",1,0,2026-12-19,2026-12-19
 "OpenAI OpCo, LLC","Software Engineer, Distributed Systems Reliability",1,0,2026-12-17,2026-12-17
-Oracle,Senior Platform Software Engineer,5,0,2026-12-16,2026-12-19
-Oracle,"Senior Software Engineer, Core Infrastructure",5,0,2026-12-17,2026-12-19
+Oracle,Senior Platform Software Engineer,7,0,2026-12-16,2026-12-22
+Oracle,"Senior Software Engineer, Core Infrastructure",6,0,2026-12-17,2026-12-22
 Oracle,Application Software Engineer 2,1,0,2026-12-18,2026-12-18
+Oracle,Consulting Software Developer - CCL - Oracle Health,1,0,2026-12-22,2026-12-22
 Oracle,Platform Software Engineer,1,0,2026-12-19,2026-12-19
 Oracle,Senior Application Software Engineer,1,0,2026-12-19,2026-12-19
 Oracle,"Senior Software Engineer, Core Infrastructure - Nashville",1,0,2026-12-19,2026-12-19
@@ -458,12 +547,23 @@ Roblox Corporation,"Software Engineer, Account Authentication",1,0,2026-12-19,20
 Roblox Corporation,"Software Engineer, Continuous Integration",1,0,2026-12-19,2026-12-19
 Roblox Corporation,"Software Engineer, Creator Content",1,0,2026-12-19,2026-12-19
 Roblox Corporation,"Software Engineer, Subscriptions",1,0,2026-12-16,2026-12-16
-SCALIAN CORPORATION,Data Engineer,1,0,2026-12-19,2026-12-19
+SCALIAN CORPORATION,Data Engineer,2,0,2026-12-19,2026-12-22
+SCALIAN CORPORATION,Full Stack Developer,1,0,2026-12-22,2026-12-22
+SCALIAN CORPORATION,Python Test Software Developer,1,0,2026-12-22,2026-12-22
 SIA Global Solutions LLC,Machine learning Engineer,1,0,2026-12-21,2026-12-21
+SIA Global Solutions LLC,Senior Data Engineer Consultant ,1,0,2026-12-22,2026-12-22
+SIA Global Solutions LLC,Senior Forward Deployed Engineer,1,0,2026-12-22,2026-12-22
+"SQUARESPACE, INC.","Senior Software Engineer, Compute",1,0,2026-12-22,2026-12-22
+"SQUARESPACE, INC.","Senior Software Engineer, Traffic",1,0,2026-12-22,2026-12-22
 Salesforce,Forward Deployed Engineer Senior,1,0,2026-12-19,2026-12-19
+Salesforce,LMTS - Lead AI/ML Engineer (LLM Post-Training),1,0,2026-12-22,2026-12-22
+Salesforce,Lead AI Engineer - Agent Optimization & RL,1,0,2026-12-22,2026-12-22
 Salesforce,Machine Learning Engineer - MTS,1,0,2026-12-19,2026-12-19
+Salesforce,Senior Member of Technical Staff: Autonomous AI Security,1,0,2026-12-22,2026-12-22
 Salesforce,Senior Software Engineer - Management Plane Engineering,1,0,2026-12-17,2026-12-17
+Salesforce,Software Engineer,1,0,2026-12-22,2026-12-22
 Salesforce,Software Engineering LMTS - Backend Distributed Systems,1,0,2026-12-17,2026-12-17
+Salesforce,"Staff Software Engineer, Data Infrastructure",0,1,2026-12-22,2026-12-22
 Sciforium,"Software Engineer, Fullstack",1,0,2026-12-19,2026-12-19
 "ServiceTitan, Inc.",Senior AI Engineer,1,0,2026-12-19,2026-12-19
 "ServiceTitan, Inc.",Senior Software Engineer,1,0,2026-12-18,2026-12-18
@@ -473,10 +573,16 @@ Snowflake Inc.,Staff Software Engineer,1,0,2026-12-17,2026-12-17
 "Sophos, Inc.",Senior Territory Account Executive,1,0,2026-12-16,2026-12-16
 "Stripe, LLC","Staff Software Engineer, Transactional Databases",1,0,2026-12-19,2026-12-19
 "Suno, Inc.","Senior / Staff Full-Stack Engineer, AI Visuals",1,0,2026-12-18,2026-12-18
+"Suno, Inc.","Senior/Staff Software Engineer, Songkick & Live Experiences",1,0,2026-12-22,2026-12-22
+TRM Labs Inc.,Senior AI Engineer - Legal ,1,0,2026-12-22,2026-12-22
 "Thoughtworks, Inc.",Consultant Developer(Full Stack),1,0,2026-12-18,2026-12-18
 "Thumbtack, Inc.","Lead Pro Success Specialist, Pro Tools",2,0,2026-12-16,2026-12-16
 "Thumbtack, Inc.","Senior Software Engineer, Design Systems",2,0,2026-12-19,2026-12-19
+"Tillster , Inc.",Data Engineer,0,2,2026-12-22,2026-12-22
+"Toast, Inc.",Senior Software Engineer,1,0,2026-12-22,2026-12-22
+"Twilio, Inc.",Senior Platform Engineer - Agentic Engineering,1,0,2026-12-22,2026-12-22
 "Twilio, Inc.",Software Engineer (L2) Messaging Channels Team ,1,0,2026-12-17,2026-12-17
+"Twilio, Inc.",Staff Platform Engineer - Agentic Engineering,1,0,2026-12-22,2026-12-22
 "Twitch Interactive, Inc.","Software Engineer I, Creator Monetization",1,0,2026-12-18,2026-12-18
 "Twitch Interactive, Inc.","Software Engineer I, Product Engineering - Discovery & Recommendations",1,0,2026-12-19,2026-12-19
 Uber Freight US LLC,Sr. Integration Engineer,1,0,2026-12-16,2026-12-16
@@ -484,6 +590,9 @@ Uber Freight US LLC,Sr. Integration Engineer,1,0,2026-12-16,2026-12-16
 "Vercel, Inc.","Software Engineer, Trust & Safety",1,0,2026-12-18,2026-12-18
 Viant Technology LLC,"Staff Software Engineer (Data & Back End), TVision",1,0,2026-12-16,2026-12-16
 Waymo LLC,Senior Android Platform Engineer,1,0,2026-12-17,2026-12-17
+Waymo LLC,"Senior Software Engineer, Fleet Optimization",1,0,2026-12-22,2026-12-22
+Waymo LLC,"Software Engineer, Motion Control",1,0,2026-12-22,2026-12-22
+"WorldQuant, LLC",Full-stack Engineer (Front-end focus),1,0,2026-12-22,2026-12-22
 "XERO, Inc.",Forward Deployed Engineer,1,0,2026-12-18,2026-12-18
 "XERO, Inc.",Lead Forward Deployed Engineer,1,0,2026-12-18,2026-12-18
 "XERO, Inc.",Senior Forward Deployed Engineer,1,0,2026-12-18,2026-12-18
@@ -495,3 +604,4 @@ Zoox Inc.,"Team Lead, Ground Operations (2nd Shift)",1,0,2026-12-16,2026-12-16
 "Zscaler, Inc.",AI Engineer,1,0,2026-12-18,2026-12-18
 "Zscaler, Inc.","Sr Staff Site Reliability Engineer, Cloud Infrastructure & Operations",1,0,2026-12-16,2026-12-16
 "Zscaler, Inc.","Staff Software Development Engineer-Development, Security, and Operations (DevSecOps)",1,0,2026-12-17,2026-12-17
+"tastylive, Inc.",Junior Software Engineer,1,0,2026-12-22,2026-12-22
