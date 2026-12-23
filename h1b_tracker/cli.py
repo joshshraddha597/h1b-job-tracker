@@ -85,22 +85,43 @@ def _search_args(a) -> dict:
     return {"search_limit": a.search_limit, "search_provider": provider}
 
 
+def _all_pairs(companies, fresh_local=None):
+    """Every (company, board) to check: found boards, overrides, big employers, and Workday
+    sites read on your computer (data/local/workday.json) that GitHub can't read itself."""
+    from .ats import board_id
+    from .local import load_fresh, local_pairs
+    settings = load_json(CONFIG / "settings.json", {})
+    pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
+                           min_confidence=settings.get("min_confidence", "medium"))
+    have = {board_id(b) for _, b in pairs}
+    pairs += [(c, b) for c, b in big_pairs(companies, BIG_CONFIG, BIG_STATE) if board_id(b) not in have]
+    fresh = load_fresh(DATA / "local" / "workday.json") if fresh_local is None else fresh_local
+    pairs += local_pairs(fresh, companies, {board_id(b) for _, b in pairs})
+    return pairs, fresh
+
+
 def cmd_check(a):
     today = a.date or date.today().isoformat()
     companies = read_companies(COMPANIES) if COMPANIES.exists() else []
     settings = load_json(CONFIG / "settings.json", {})
-    pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
-                           min_confidence=settings.get("min_confidence", "medium"))
-    from .ats import board_id
-    have = {board_id(b) for _, b in pairs}
-    pairs += [(c, b) for c, b in big_pairs(companies, BIG_CONFIG, BIG_STATE) if board_id(b) not in have]
+    pairs, fresh = _all_pairs(companies)
     if not pairs:
         sys.exit("No job boards to check. Run `discover` first or add entries to config/overrides.json.")
-    log.info("Checking %d job boards ...", len(pairs))
-    results, errors = chk.fetch_all(pairs, workers=a.workers)
+    log.info("Checking %d job boards (%d Workday sites read on your computer) ...", len(pairs), len(fresh))
+    results, errors = chk.fetch_all(pairs, workers=a.workers, local=fresh)
     seen = load_json(SEEN, {})
-    baseline = sum(1 for bid in results if bid not in seen)
-    new_all, seen = chk.diff_jobs(results, seen, today, prune_days=settings.get("prune_days", 60))
+    # One-time fixes that make a reader return many more jobs per site: record those jobs once
+    # as a baseline so they aren't all reported as new.
+    migrations = load_json(DATA / "migrations.json", {})
+    rebaseline = set()
+    if "workday_full_paging" not in migrations:
+        rebaseline = {bid for bid in results if bid.startswith("workday:")}
+    baseline = sum(1 for bid in results if bid not in seen or bid in rebaseline)
+    new_all, seen = chk.diff_jobs(results, seen, today, prune_days=settings.get("prune_days", 60),
+                                  rebaseline=rebaseline)
+    if rebaseline:
+        migrations["workday_full_paging"] = today
+        save_json(DATA / "migrations.json", migrations)
     filters = settings.get("filters", {})
     profile = Profile.load(CONFIG / "profile.json")
     if profile.enabled:
@@ -110,10 +131,18 @@ def cmd_check(a):
     # Read each remaining job's full text: drop red flags (no sponsorship, citizens only,
     # clearance) and rank the rest by fit score.
     fill_descriptions(new_jobs, workers=min(8, a.workers))
+    # Sitemap jobs only had a title guessed from the page address until their page was read.
+    loc_only = {k: v for k, v in filters.items() if not k.startswith("title_")}
+    new_jobs = [j for j in new_jobs if not j.pop("_refilter", False)
+                or ((profile.title_fits(j["title"]) if profile.enabled else True)
+                    and chk.job_passes(j, loc_only if profile.enabled else filters))]
     new_jobs, dropped = screen_and_score(new_jobs, profile.data)
-    stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline,
+    stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline, "local_sites": len(fresh),
+             "local_expected": (DATA / "local" / "workday.json").exists(),
              "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all),
-             "not_covered": not_covered(BIG_CONFIG, BIG_STATE), "dropped": dropped}
+             "not_covered": not_covered(BIG_CONFIG, BIG_STATE, {
+                 k for c, b in pairs if not b.get("_big") for k in c.get("member_keys") or [c["company_key"]]}),
+             "dropped": dropped}
     report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
     save_json(SEEN, seen)
     if profile.enabled:
@@ -169,16 +198,52 @@ def cmd_daily(a):
 
 
 def run_browser_step(companies, minutes: float, top: int = 500) -> dict | None:
-    """Open careers pages of uncovered top-`top` companies in a headless browser."""
+    """Connect known platforms, open uncovered careers pages in a headless browser, connect again."""
     import time
     from .browser import run_browser_detection, targets
-    state = _coverage_state(companies)
-    if not state:
+    from .platforms import connect_platforms
+    end = time.monotonic() + minutes * 60
+
+    def todo(skip_browser_checked: bool):
+        state = _coverage_state(companies)
+        if not state:
+            return None, None
+        ranked, covered, big_by_key = state
+        boards = load_json(BOARDS, {})
+        days = 60 if skip_browser_checked else -1  # -1: include pages opened today
+        return targets([c for c, _ in ranked], boards, set(covered), big_by_key, date.today(),
+                       top=top, recheck_days=days), boards
+
+    pending, boards = todo(False)
+    if pending is None:
         return None
-    ranked, covered, big_by_key = state
-    boards = load_json(BOARDS, {})
-    todo = targets([c for c, _ in ranked], boards, set(covered), big_by_key, date.today(), top=top)
-    return run_browser_detection(todo, boards, BOARDS, deadline=time.monotonic() + minutes * 60)
+    # 1. Readers for platforms already seen (Phenom, Avature) or a job sitemap: no browser needed.
+    connect_platforms(pending, boards, BOARDS, deadline=time.monotonic() + minutes * 60 * 0.25)
+    # 2. The browser, for pages whose platform is still unknown.
+    pending, boards = todo(True)
+    stats = run_browser_detection(pending, boards, BOARDS, deadline=end - minutes * 60 * 0.15)
+    # 3. Connect whatever the browser just found.
+    pending, boards = todo(False)
+    connect_platforms(pending, boards, BOARDS, deadline=end)
+    return stats
+
+
+def cmd_workday_local(a):
+    """Run on your own computer: read every Workday site and save data/local/workday.json."""
+    from .local import run_local, workday_targets
+    companies = read_companies(COMPANIES) if COMPANIES.exists() else []
+    pairs, _ = _all_pairs(companies, fresh_local={})
+    targets = workday_targets(pairs, BIG_CONFIG)
+    profile = Profile.load(CONFIG / "profile.json")
+    filters = load_json(CONFIG / "settings.json", {}).get("filters", {})
+    loc_only = {k: v for k, v in filters.items() if not k.startswith("title_")}
+
+    def wants(job):
+        fits = profile.title_fits(job["title"]) if profile.enabled else chk.job_passes(job, filters)
+        return fits and chk.job_passes(job, loc_only)
+
+    log.info("Reading %d Workday sites from this computer ...", len(targets))
+    run_local(targets, load_json(SEEN, {}), wants, DATA / "local" / "workday.json", pause=a.pause)
 
 
 def cmd_detect_platforms(a):
@@ -243,10 +308,7 @@ def _coverage_state(companies, pairs=None, rel=None, profile=None):
     if not rel:
         return None
     if pairs is None:
-        settings = load_json(CONFIG / "settings.json", {})
-        pairs = resolve_boards(companies, load_json(BOARDS, {}), load_json(CONFIG / "overrides.json", {}),
-                               min_confidence=settings.get("min_confidence", "medium"))
-        pairs += big_pairs(companies, BIG_CONFIG, BIG_STATE)
+        pairs, _ = _all_pairs(companies)
     big_state = load_json(BIG_STATE, {})
     big_by_key = {}
     for emp in load_json(BIG_CONFIG, {}).get("employers", []):
@@ -257,8 +319,8 @@ def _coverage_state(companies, pairs=None, rel=None, profile=None):
     covered = {}
     for c, b in pairs:
         for k in c.get("member_keys") or [c["company_key"]]:
-            if k in big_by_key and big_by_key[k].get("status") != "ok":
-                continue
+            if b.get("_big") and big_by_key.get(k, {}).get("status") != "ok":
+                continue  # a big employer's board that stopped working
             covered.setdefault(k, b["ats"])
     by_key = {c["company_key"]: c for c in companies}
     ranked = [(by_key[k], r) for k, r in sorted(rel.items(), key=lambda kv: -kv[1]["relevant_lcas"]) if k in by_key]
@@ -309,6 +371,11 @@ def main(argv=None):
     ds.add_argument("--limit", type=int, default=800)
     ds.add_argument("--workers", type=int, default=16)
     ds.set_defaults(func=cmd_discover_sites)
+
+    wl = sub.add_parser("workday-local",
+                        help="Run on your own computer: read Workday sites into data/local/workday.json")
+    wl.add_argument("--pause", type=float, default=2.0, help="Seconds between Workday sites")
+    wl.set_defaults(func=cmd_workday_local)
 
     bp = sub.add_parser("detect-platforms",
                         help="Open careers pages of uncovered top companies in a headless browser (needs playwright)")

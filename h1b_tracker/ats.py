@@ -264,13 +264,15 @@ class Workday:
         host, tenant, site = self.parse_url(board["url"])
         api = f"{host}/wday/cxs/{tenant}/{site}/jobs"
         max_jobs = board.get("max_jobs", max_jobs)
-        jobs, offset = [], 0
+        jobs, offset, total = [], 0, None
         while offset < max_jobs:
             body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
             r = _request(session, "post", api, json=body)
             r.raise_for_status()
             data = r.json()
             postings = data.get("jobPostings") or []
+            if total is None:  # Workday reports the total on the first page only (0 afterwards)
+                total = data.get("total") or 0
             for j in postings:
                 path = j.get("externalPath", "")
                 req = (j.get("bulletFields") or [path])[0]
@@ -278,7 +280,7 @@ class Workday:
                                 location=j.get("locationsText", ""),
                                 url=f"{host}/{site}{path}", posted=j.get("postedOn", "")))
             offset += 20
-            if not postings or offset >= (data.get("total") or 0):
+            if not postings or offset >= total:
                 break
         return jobs
 
@@ -490,6 +492,8 @@ class OracleHCM:
 
 CLIENTS = {c.name: c for c in (Greenhouse(), Lever(), Ashby(), SmartRecruiters(), Workable(), Workday(),
                                 Amazon(), Apple(), Google(), Eightfold(), OracleHCM())}
+from .sites import READERS as _SITE_READERS  # noqa: E402  (Phenom, Avature, sitemap readers)
+CLIENTS.update(_SITE_READERS)
 # Order matters: discovery tries these in turn for each slug guess. Workable is left out:
 # it answers bulk probing with HTTP 429, so Workable boards are found via the search step.
 DISCOVERABLE = ["greenhouse", "lever", "ashby", "smartrecruiters"]

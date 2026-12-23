@@ -395,7 +395,7 @@ def test_big_employers_verify_and_pairs(tmp_path, monkeypatch):
     s = big.verify_big(cfg, state, today=date(2026, 12, 16), pause=0)
     assert s["Amazon"]["status"] == "ok" and s["Acme"]["board"]["url"].endswith("Good")
     assert s["Meta"]["status"] == "not_covered"
-    assert big.not_covered(cfg, state) == ["Meta"]
+    assert big.not_covered(cfg, state) == {"custom": ["Meta"]}
     assert not big.needs_verify(cfg, state, date(2026, 12, 20))
     assert big.needs_verify(cfg, state, date(2026, 12, 24))
 
@@ -856,3 +856,185 @@ def test_report_splits_direct_and_staffing(tmp_path):
     d, s = text.index("## Direct employers (2)"), text.index("## Staffing & consulting (1)")
     assert d < text.index("Backend Engineer") < text.index("Data Engineer") < s < text.index("Java Developer")
     assert "1. **90** · [Java Developer]" in text
+
+
+# ---- platform readers on company domains (Phenom, Avature, sitemap + JobPosting) ----
+from h1b_tracker import details, platforms, sites
+
+
+class SiteSession:
+    """GET/POST fake: pages = {url: body or (json,)}; posts = {url: fn(json_body) -> payload}."""
+    def __init__(self, pages, posts=None):
+        self.pages, self.posts, self.calls = pages, posts or {}, []
+        sites._robots.clear()
+        sites._site_params.clear()
+
+    def get(self, url, timeout=None, params=None, **kw):
+        key = url + ("?" + "&".join(f"{k}={v}" for k, v in params.items()) if params else "")
+        self.calls.append(key)
+        page = self.pages.get(key, self.pages.get(url))
+        if page is None:
+            return WebResp(url, 404, "")
+        if isinstance(page, tuple):
+            return WebResp(url, 200, "", "application/json", page[0])
+        return WebResp(url, 200, page)
+
+    def post(self, url, timeout=None, json=None, **kw):
+        self.calls.append(url)
+        return WebResp(url, 200, "", "application/json", self.posts[url](json))
+
+
+def _phenom_site():
+    jobs = [{"jobId": f"R-{i}", "title": f"Software Engineer {i}", "cityStateCountry": "Austin, TX, United States",
+             "postedDate": "2026-12-20T00:00:00.000+0000", "category": "Technology"} for i in range(150)]
+
+    def widgets(body):
+        if body["ddoKey"] == "jobDetail":
+            return {"jobDetail": {"data": {"job": {"description": "&lt;p&gt;We will not sponsor visas.&lt;/p&gt;"}}}}
+        assert body["lang"] == "en_us" and body["country"] == "us"
+        page = jobs[body["from"]:body["from"] + body["size"]]
+        return {"refineSearch": {"totalHits": len(jobs), "data": {"jobs": page}}}
+    pages = {"https://careers.bank.com/robots.txt": "User-agent: *\nDisallow: */apply\n",
+             "https://careers.bank.com/us/en/search-results":
+                 '<script>phApp.ddo = {"locale":"en_us","country":"us","refNum":"BANKUS"}</script>'}
+    return SiteSession(pages, {"https://careers.bank.com/widgets": widgets})
+
+
+def test_phenom_reader_pages_through_jobs_and_reads_descriptions():
+    s = _phenom_site()
+    board = {"ats": "phenom", "url": "https://careers.bank.com/us/en"}
+    jobs = ats.fetch_board(s, board)
+    assert len(jobs) == 150 and jobs[0].url == "https://careers.bank.com/us/en/job/R-0"
+    assert jobs[0].location == "Austin, TX, United States" and jobs[0].posted == "2026-12-20"
+    desc = sites.Phenom.description(s, board, jobs[0].to_dict())
+    assert "will not sponsor" in desc
+
+
+def test_avature_reader():
+    art = ('<article class="article article--result"><h3><a class="link" '
+           'href="https://co.avature.net/careers/JobDetail/Backend-Engineer/{i}"> Backend Engineer {i} </a></h3>'
+           '<span class="list-item-location">New York, New York, United States</span></article>')
+    pages = {"https://co.avature.net/robots.txt": "User-agent: *\nAllow: /careers\n",
+             "https://co.avature.net/careers/SearchJobs/?jobOffset=0": "".join(art.format(i=i) for i in range(12)),
+             "https://co.avature.net/careers/SearchJobs/?jobOffset=12": "".join(art.format(i=i) for i in range(12, 15)),
+             "https://co.avature.net/careers/SearchJobs/?jobOffset=15": "<p>No results</p>"}
+    jobs = ats.fetch_board(SiteSession(pages), {"ats": "avature", "url": "https://co.avature.net/careers"})
+    assert [j.id for j in jobs] == [str(i) for i in range(15)]
+    assert jobs[3].title == "Backend Engineer 3" and jobs[3].location.startswith("New York")
+
+
+_POSTING = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting",'
+            '"title":"Senior Python Engineer","datePosted":"2026-12-21","description":"&lt;p&gt;Build APIs.&lt;/p&gt;",'
+            '"jobLocation":[{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Austin",'
+            '"addressRegion":"TX","addressCountry":"US"}}]}</script>')
+
+
+def test_sitemap_reader_dedupes_languages_and_fills_details_from_jobposting():
+    pages = {
+        "https://careers.shoe.com/robots.txt": "User-agent: *\nDisallow:\nSitemap: https://careers.shoe.com/sitemap.xml",
+        "https://careers.shoe.com/sitemap.xml": "<sitemapindex><sitemap><loc>https://careers.shoe.com/sitemap-1-de.xml</loc>"
+            "</sitemap><sitemap><loc>https://careers.shoe.com/sitemap-1-en.xml</loc></sitemap></sitemapindex>",
+        "https://careers.shoe.com/sitemap-1-en.xml": "<urlset>"
+            "<url><loc>https://careers.shoe.com/senior-python-engineer/job/R-12345</loc></url>"
+            "<url><loc>https://careers.shoe.com/de/senior-python-engineer/job/R-12345</loc></url>"
+            "<url><loc>https://careers.shoe.com/retail-associate/job/R-99999</loc></url>"
+            "<url><loc>https://careers.shoe.com/about-us</loc></url></urlset>",
+        "https://careers.shoe.com/senior-python-engineer/job/R-12345": "<html>" + _POSTING + "</html>",
+    }
+    s = SiteSession(pages)
+    board = {"ats": "sitemap", "url": "https://careers.shoe.com/sitemap.xml", "match": "/job/"}
+    jobs = ats.fetch_board(s, board)
+    assert [(j.id, j.title) for j in jobs] == [("R-12345", "Senior Python Engineer"), ("R-99999", "Retail Associate")]
+    assert not any("sitemap-1-de" in c for c in s.calls)  # English sitemap only
+    job = jobs[0].to_dict()
+    assert details.fetch_description(s, board, job) == "Build APIs."
+    assert job["location"] == "Austin, TX, US" and job["posted"] == "2026-12-21" and job["_refilter"]
+    assert sites.find_job_sitemap(s, "https://careers.shoe.com/") is None  # only 2 jobs: too few to trust
+
+
+def test_readers_honour_robots():
+    s = SiteSession({"https://x.avature.net/robots.txt": "User-agent: *\nDisallow: /careers\n"})
+    with pytest.raises(sites.RobotsDisallowed):
+        ats.fetch_board(s, {"ats": "avature", "url": "https://x.avature.net/careers"})
+
+
+def test_connect_platforms_saves_working_reader(tmp_path):
+    s = _phenom_site()
+    boards = {"bank": {"status": "not_found", "ats_seen": ["phenom"], "careers_url": "https://careers.bank.com/us/en/home"}}
+    path = tmp_path / "boards.json"
+    import h1b_tracker.platforms as plat
+    orig = plat.make_session
+    plat.make_session = lambda retries=1: s
+    try:
+        out = platforms.connect_platforms([({"company_key": "bank", "employer_name": "Bank"},
+                                            "https://careers.bank.com/us/en/home")], boards, path,
+                                          today=date(2026, 12, 23))
+    finally:
+        plat.make_session = orig
+    assert out["found"] == 1
+    b = boards["bank"]["boards"][0]
+    assert boards["bank"]["status"] == "found" and b["ats"] == "phenom" and b["url"] == "https://careers.bank.com/us/en"
+    assert b["confidence"] == "platform" and json.loads(path.read_text())["bank"]["status"] == "found"
+    assert platforms.phenom_base("https://careers.usbank.com/global/en") == ["https://careers.usbank.com/global/en"]
+
+
+# ---- Workday paging + reading Workday on your own computer ----
+from h1b_tracker import local
+
+
+def test_workday_reads_past_the_first_two_pages():
+    calls = []
+
+    class S:
+        def post(self, url, timeout=None, json=None, **kw):
+            calls.append(json["offset"])
+            n = 0 if json["offset"] >= 65 else min(20, 65 - json["offset"])
+            posts = [{"title": f"Job {json['offset'] + i}", "externalPath": f"/job/x/{json['offset'] + i}",
+                      "bulletFields": [f"R{json['offset'] + i}"], "locationsText": "Austin, TX"} for i in range(n)]
+            # Like real Workday: the total is only on the first page.
+            return WebResp(url, 200, "", "application/json",
+                           {"total": 65 if json["offset"] == 0 else 0, "jobPostings": posts})
+    jobs = ats.CLIENTS["workday"].fetch(S(), {"ats": "workday", "url": "https://acme.wd1.myworkdayjobs.com/Ext"})
+    assert len(jobs) == 65 and calls == [0, 20, 40, 60]
+
+
+def test_rebaseline_records_jobs_without_reporting_them():
+    company = {"employer_name": "Acme", "company_key": "acme"}
+    board = {"ats": "workday", "url": "u"}
+    results = {"workday:u": (company, board, [ats.Job("1", "Engineer", "", "u1"), ats.Job("2", "Engineer", "", "u2")])}
+    seen = {"workday:u": {"1": "2026-12-01"}}
+    new, seen = check.diff_jobs(results, seen, "2026-12-23", rebaseline={"workday:u"})
+    assert new == [] and set(seen["workday:u"]) == {"1", "2"}
+    new, _ = check.diff_jobs(results, {"workday:u": {"1": "2026-12-01"}}, "2026-12-23")
+    assert [j["id"] for j in new] == ["2"]
+
+
+def test_local_workday_file_is_used_by_github_run(tmp_path, monkeypatch):
+    board = {"ats": "workday", "url": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal"}
+    bid = ats.board_id(board)
+    company = {"company_key": "wal mart associates", "employer_name": "Walmart",
+               "member_keys": ["wal mart associates"], "big": "Walmart"}
+
+    def fake_fetch(session, b, max_jobs=2000):
+        return [ats.Job("R1", "Senior Software Engineer", "Bentonville, AR", "https://x/1"),
+                ats.Job("R2", "Store Associate", "Dallas, TX", "https://x/2")]
+    monkeypatch.setattr(ats.CLIENTS["workday"], "fetch", fake_fetch)
+    out = tmp_path / "workday.json"
+    described = []
+    data = local.run_local([(company, [board])], {}, lambda j: "Engineer" in j["title"], out, pause=0,
+                           describe=lambda s, b, j: described.append(j["id"]) or "We sponsor H-1B.")
+    assert described == ["R1"] and data["sites"][bid]["status"] == "ok"
+    fresh = local.load_fresh(out)
+    assert bid in fresh
+    # too old -> ignored, so the GitHub run reads Workday itself
+    from datetime import datetime, timedelta, timezone
+    assert local.load_fresh(out, now=datetime.now(timezone.utc) + timedelta(hours=31)) == {}
+    # a big employer GitHub can't read (no verified board) becomes a pair from the PC's data
+    companies = [{"company_key": "wal mart associates", "employer_name": "WAL-MART ASSOCIATES, INC.", "lca_count": "1588"}]
+    pairs = local.local_pairs(fresh, companies, have=set())
+    assert len(pairs) == 1 and pairs[0][0]["employer_name"] == "Walmart" and pairs[0][1]["_local"]
+    # fetch_all uses the saved jobs (with their descriptions) instead of asking Workday
+    monkeypatch.setattr(ats.CLIENTS["workday"], "fetch", lambda *a, **k: pytest.fail("should not fetch"))
+    results, errors = check.fetch_all(pairs, workers=1, local=fresh)
+    jobs = results[bid][2]
+    assert not errors and [j.id for j in jobs] == ["R1", "R2"] and jobs[0].description == "We sponsor H-1B."

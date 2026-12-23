@@ -1,0 +1,37 @@
+# Daily job for your Windows PC: read the Workday job sites from your own internet
+# connection and push the result (data/local/workday.json) to GitHub.
+# The scheduled task created by install_task.ps1 runs this. You can also run it by hand:
+#   powershell -ExecutionPolicy Bypass -File scripts\windows\run_workday.ps1
+$ErrorActionPreference = "Continue"  # git prints progress on stderr; exit codes are checked below
+$repo = Resolve-Path (Join-Path $PSScriptRoot "..\..")
+Set-Location $repo
+$log = Join-Path $PSScriptRoot "last_run.log"
+Start-Transcript -Path $log -Force | Out-Null
+try {
+    $python = (Get-Command python -ErrorAction SilentlyContinue).Source
+    if (-not $python) { $python = (Get-Command py).Source }
+
+    git pull --rebase --autostash
+    if ($LASTEXITCODE -ne 0) { throw "git pull failed" }
+
+    & $python -m pip install --quiet -r requirements.txt
+    & $python -m h1b_tracker workday-local
+    if ($LASTEXITCODE -ne 0) { throw "workday-local failed" }
+
+    git add data/local/workday.json
+    git diff --cached --quiet
+    if ($LASTEXITCODE -ne 0) {
+        git commit -m "Workday sites read from my computer $(Get-Date -Format yyyy-MM-dd)"
+        for ($i = 1; $i -le 4; $i++) {
+            git pull --rebase --autostash
+            git push
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep -Seconds (15 * $i)
+        }
+        if ($LASTEXITCODE -ne 0) { throw "git push failed" }
+    }
+    Write-Output "Done $(Get-Date)"
+}
+finally {
+    Stop-Transcript | Out-Null
+}

@@ -71,6 +71,8 @@ def needs_verify(config_path: Path, state_path: Path, today: date, max_age_days:
             return True
         if st.get("status") in ("failing", "unverified") and st.get("checked") != today.isoformat():
             return True  # sites that haven't worked yet are retried daily, not weekly
+        if e.get("boards") and st.get("status") == "not_covered":
+            return True  # a reader was just added for it
     return False
 
 
@@ -90,14 +92,37 @@ def big_pairs(companies: list[dict], config_path: Path, state_path: Path) -> lis
         company["member_keys"] = [c["company_key"] for c in matched]
         if len(matched) > 1:  # e.g. all Amazon entities: report their combined LCA count
             company["lca_count"] = str(sum(int(c["lca_count"] or 0) for c in matched))
-        pairs.append((company, {**board, "confidence": "manual"}))
+        pairs.append((company, {**board, "confidence": "manual", "_big": True}))
     return pairs
 
 
-def not_covered(config_path: Path, state_path: Path) -> list[str]:
+NOT_COVERED_REASONS = {
+    "custom": "own career site, no usable feed (Phase D)",
+    "blocked": "career site blocks the daily check (Workday and others; Phase C)",
+    "platform": "hiring platform without a reader yet",
+}
+
+
+def not_covered(config_path: Path, state_path: Path, covered_keys: set[str] | None = None) -> dict[str, list[str]]:
+    """Big employers we can't read, grouped by reason. Employers read some other way
+    (e.g. a board found by the browser or sitemap step) are left out."""
+    from .website import _OTHER_RE
     state = load_json(state_path, {})
-    return [e["name"] for e in load_json(config_path, {}).get("employers", [])
-            if not (state.get(e["name"]) or {}).get("board")]
+    covered_keys = covered_keys or set()
+    out: dict[str, list[str]] = {}
+    for e in load_json(config_path, {}).get("employers", []):
+        if (state.get(e["name"]) or {}).get("board"):
+            continue
+        if any(normalize(n) in covered_keys for n in e["employers"]):
+            continue
+        if e.get("boards"):
+            reason = "blocked"
+        elif any(rx.search(e.get("careers_url", "")) for rx in _OTHER_RE.values()):
+            reason = "platform"
+        else:
+            reason = "custom"
+        out.setdefault(reason, []).append(e["name"])
+    return out
 
 
 def _label(board: dict) -> str:

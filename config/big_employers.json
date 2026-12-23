@@ -947,7 +947,7 @@
         "Charles Schwab & Company, Inc."
       ],
       "boards": [],
-      "careers_url": "https://career-schwab.icims.com/jobs/search"
+      "careers_url": "https://www.schwabjobs.com/"
     },
     {
       "name": "Docusign",
@@ -955,14 +955,19 @@
         "Docusign Inc."
       ],
       "boards": [],
-      "careers_url": "https://hubcareers-docusign.icims.com/jobs/search"
+      "careers_url": "https://careers.docusign.com/"
     },
     {
       "name": "Bloomberg",
       "employers": [
         "Bloomberg L.P."
       ],
-      "boards": [],
+      "boards": [
+        {
+          "ats": "avature",
+          "url": "https://bloomberg.avature.net/careers"
+        }
+      ],
       "careers_url": "https://bloomberg.avature.net/careers"
     },
     {
@@ -971,7 +976,7 @@
         "Optum Services, Inc."
       ],
       "boards": [],
-      "careers_url": "https://uhg.taleo.net/careersection/10000/jobsearch.ftl"
+      "careers_url": "https://careers.unitedhealthgroup.com/"
     },
     {
       "name": "Charter / Spectrum",
@@ -979,7 +984,7 @@
         "Charter Communications, Inc."
       ],
       "boards": [],
-      "careers_url": "https://careers-charter.icims.com/jobs/search"
+      "careers_url": "https://jobs.spectrum.com/"
     },
     {
       "name": "Atlassian",
@@ -987,7 +992,7 @@
         "Atlassian US, Inc."
       ],
       "boards": [],
-      "careers_url": "https://careers-americas.icims.com/jobs/search"
+      "careers_url": "https://www.atlassian.com/company/careers/all-jobs"
     },
     {
       "name": "TikTok",

@@ -3,6 +3,10 @@ name: Daily job check
 on:
   schedule:
     - cron: "17 13 * * *"   # every day 13:17 UTC (~8am US Eastern)
+  push:
+    # Your PC pushing its Workday results starts a run right away, so they are used the same day.
+    branches: [main]
+    paths: [data/local/workday.json]
   workflow_dispatch:
     inputs:
       discover_batch:

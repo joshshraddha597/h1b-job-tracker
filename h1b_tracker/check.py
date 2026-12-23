@@ -88,9 +88,19 @@ def job_passes(job: dict, filters: dict) -> bool:
     return True
 
 
-def fetch_all(pairs, workers: int = 16):
+def fetch_all(pairs, workers: int = 16, local: dict | None = None):
+    """Fetch every board; boards in `local` (read on your computer) use those jobs instead."""
+    from .local import local_jobs
     session = make_session()
     results, errors = {}, {}
+    local = local or {}
+    remote = []
+    for c, b in pairs:
+        if board_id(b) in local:
+            results[board_id(b)] = (c, b, local_jobs(local[board_id(b)]))
+        else:
+            remote.append((c, b))
+    pairs = remote
 
     def work(board):
         return CLIENTS[board["ats"]].fetch(session, board)
@@ -106,12 +116,14 @@ def fetch_all(pairs, workers: int = 16):
     return results, errors
 
 
-def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
-    """Return (new_jobs, updated_seen). seen = {board_id: {job_id: first_seen_date}}."""
+def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60, rebaseline=()):
+    """Return (new_jobs, updated_seen). seen = {board_id: {job_id: first_seen_date}}.
+    Boards in `rebaseline` are treated like a first check (e.g. after a reader starts
+    returning many more of a site's jobs): their jobs are recorded, not reported."""
     new_jobs = []
     cutoff = (date.fromisoformat(today) - timedelta(days=prune_days)).isoformat()
     for bid, (company, board, jobs) in results.items():
-        first_run = bid not in seen
+        first_run = bid not in seen or bid in rebaseline
         known = seen.get(bid, {})
         current = {}
         for job in jobs:
@@ -200,6 +212,9 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
     lines = [f"# New jobs at H-1B sponsors — {today}", "",
              f"- Boards checked: **{stats['boards']}** ({stats['errors']} failed)",
              f"- Open jobs seen: **{stats['jobs']}**",
+             *([f"- Workday sites read on your computer: **{stats['local_sites']}**"] if stats.get("local_sites") else
+               ["- ⚠ Workday sites were not read on your computer today (file missing or over 30 hours old); "
+                "the blocked ones were skipped"] if stats.get("local_expected") else []),
              f"- New since last run: **{stats['new_total']}**, matching your filters: "
              f"**{len(new_jobs) + len(dropped)}**, dropped for red flags: **{len(dropped)}**, "
              f"listed below: **{len(new_jobs)}**", ""]
@@ -227,9 +242,15 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
         for j in dropped:
             lines.append(f"- [{j['title']}]({j['url']}) — {j['company']}: {j.get('red_flags', '')}")
         lines += ["", "</details>"]
-    if stats.get("not_covered"):
-        lines += ["", f"_Big H-1B filers not covered (own career sites without a usable feed): "
-                      f"{', '.join(stats['not_covered'])}. See config/big_employers.json._"]
+    nc = stats.get("not_covered") or {}
+    if isinstance(nc, list):
+        nc = {"custom": nc}
+    if nc:
+        from .big import NOT_COVERED_REASONS
+        lines += ["", "**Big H-1B filers not read automatically yet** (see config/big_employers.json):"]
+        for reason in ("blocked", "platform", "custom"):
+            if nc.get(reason):
+                lines.append(f"- {NOT_COVERED_REASONS[reason]}: {', '.join(nc[reason])}")
     if errors:
         lines += ["", "<details><summary>Boards that failed</summary>", ""]
         lines += [f"- {c['employer_name']} (`{bid}`): {msg}" for bid, (c, msg) in sorted(errors.items())]

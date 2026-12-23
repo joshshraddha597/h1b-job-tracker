@@ -5,3 +5,4 @@ __pycache__/
 # DOL files are hundreds of MB: keep them local
 data/raw/*
 !data/raw/.gitkeep
+scripts/windows/last_run.log

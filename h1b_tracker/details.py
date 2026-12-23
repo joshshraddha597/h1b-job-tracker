@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
+from .sites import READERS
 from .ats import Workday, _get_json, _request, html_to_text, make_session
 
 log = logging.getLogger(__name__)
@@ -62,6 +63,7 @@ def _workable(session, board, job):
 
 FETCHERS = {"greenhouse": _greenhouse, "smartrecruiters": _smartrecruiters, "workday": _workday,
             "oraclehcm": _oraclehcm, "eightfold": _eightfold, "workable": _workable}
+FETCHERS.update({name: reader.description for name, reader in READERS.items()})
 
 
 def fetch_description(session, board: dict, job: dict) -> str:
