@@ -113,4 +113,12 @@ def write_watchlist(path: Path, ranked: list[tuple[dict, dict]], covered: dict[s
     lines += ["", "</details>"]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"top": len(rows), "automatic": len(auto), "manual": len(manual)}
+    by_hand = []
+    for c, r in manual[:10]:
+        lk = links(c, keywords)
+        kind = company_kind(c)
+        by_hand.append({"company": c["employer_name"], "kind": kind, "relevant_lcas": r["relevant_lcas"],
+                        "why": why_manual(boards.get(c["company_key"]), big_by_key.get(c["company_key"])),
+                        "linkedin": lk["linkedin"], "indeed": lk["indeed"],
+                        "dice": lk["dice"] if kind == STAFFING else ""})
+    return {"top": len(rows), "automatic": len(auto), "manual": len(manual), "by_hand": by_hand}

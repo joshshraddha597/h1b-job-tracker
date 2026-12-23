@@ -145,12 +145,12 @@ def cmd_check(a):
              "dropped": dropped}
     report = chk.write_outputs(new_jobs, errors, stats, REPORTS, DATA, today)
     save_json(SEEN, seen)
-    if profile.enabled:
-        _write_watchlist(companies, pairs)
+    wl = _write_watchlist(companies, pairs) if profile.enabled else None
     chk.apply_retention(REPORTS, DATA, today, keep_days=int(settings.get("keep_days", 7)))
     log.info("%d new jobs (%d match filters, %d dropped for red flags). Report: reports/%s.md", len(new_all), len(new_jobs), len(dropped), today)
     if not a.no_notify:
-        send_all(new_jobs, report, today)
+        send_all(new_jobs, report, today, stats=stats, by_hand=(wl or {}).get("by_hand"),
+                 state_path=DATA / "notify_state.json")
 
 
 def _profile_filter(new_all, pairs, profile, filters):

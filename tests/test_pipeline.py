@@ -674,7 +674,7 @@ def test_watchlist(tmp_path):
     out = watchlist.write_watchlist(tmp_path / "w.md", ranked, {"stripe": "greenhouse"},
                                     {"acme": {"status": "not_found", "careers_url": "https://acme.com/jobs"}}, {})
     text = (tmp_path / "w.md").read_text()
-    assert out == {"top": 2, "automatic": 1, "manual": 1}
+    assert {k: out[k] for k in ("top", "automatic", "manual")} == {"top": 2, "automatic": 1, "manual": 1}
     assert "| 1 | ACME SYSTEMS LLC | direct | 9 | careers page found" in text and "f_TPR=r86400" in text
     assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | direct | 50 | greenhouse |" in text
 
@@ -1038,3 +1038,48 @@ def test_local_workday_file_is_used_by_github_run(tmp_path, monkeypatch):
     results, errors = check.fetch_all(pairs, workers=1, local=fresh)
     jobs = results[bid][2]
     assert not errors and [j.id for j in jobs] == ["R1", "R2"] and jobs[0].description == "We sponsor H-1B."
+
+
+def test_consulting_titles_count_only_with_a_tech_word():
+    from h1b_tracker.profile import Profile
+    p = Profile({"title_include": ["software engineer", "programmer analyst", "technology lead"],
+                 "title_exclude": ["manager", "clearance"], "title_include_if_tech": ["consultant", "associate"],
+                 "title_tech_words": ["java", "data", "software", "engineering"]})
+    assert p.title_fits("Programmer Analyst") and p.title_fits("Technology Lead - Java")
+    assert p.title_fits("Java Consultant") and p.title_fits("Senior Associate - Software Engineering")
+    assert not p.title_fits("Sales Associate") and not p.title_fits("Management Consultant")
+    assert not p.title_fits("Data Consultant Manager")  # excludes still win
+
+
+def test_email_sections_subject_and_once_a_day(tmp_path, monkeypatch):
+    from h1b_tracker import notify
+    jobs = [{"title": "Backend Engineer", "url": "https://x/1", "company": "Stripe", "location": "Remote",
+             "fit_score": 70, "company_type": "direct", "matched_skills": "Python"},
+            {"title": "Java Developer", "url": "https://x/2", "company": "Compunnel", "location": "NJ",
+             "fit_score": 88, "company_type": "staffing"}]
+    by_hand = [{"company": "Meta", "kind": "direct", "relevant_lcas": 3270, "why": "own site",
+                "linkedin": "https://li", "indeed": "https://in", "dice": ""}]
+    subj, text, html_doc = notify.build_email(jobs, "2026-12-23", {"boards": 10, "errors": 1, "jobs": 99,
+                                                                   "dropped": [{}]}, by_hand)
+    assert subj == "2 new H-1B jobs — top: Java Developer at Compunnel (88)"
+    assert html_doc.index("Direct employers (1)") < html_doc.index("Staffing &amp; consulting (1)")
+    assert "Check by hand today" in html_doc and "1 more were dropped for red flags" in text
+
+    sent = []
+
+    class FakeSMTP:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def starttls(self): pass
+        def login(self, u, p): pass
+        def send_message(self, m): sent.append(m["Subject"])
+    monkeypatch.setattr(notify.smtplib, "SMTP", FakeSMTP)
+    monkeypatch.setenv("SMTP_HOST", "smtp.example.com")
+    monkeypatch.setenv("EMAIL_TO", "me@example.com")
+    state = tmp_path / "notify.json"
+    notify.send_all([], "", "2026-12-23", state_path=state)          # quiet day: still one email
+    notify.send_all([], "", "2026-12-23", state_path=state)          # second run, nothing new: none
+    notify.send_all(jobs, "", "2026-12-23", state_path=state)        # second run with jobs: an update
+    assert sent == ["No new matching H-1B jobs today — 2026-12-23",
+                    "+2 more H-1B jobs — top: Java Developer at Compunnel (88)"]

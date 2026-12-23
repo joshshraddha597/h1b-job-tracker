@@ -109,6 +109,20 @@ watches which addresses the page calls and which links and frames it shows.
 Run it by hand with `pip install playwright && python -m playwright install chromium`, then
 `python -m h1b_tracker detect-platforms --minutes 20`.
 
+### Readers for platforms on company domains
+
+Some hiring platforms run on the company's own domain, so they can't be found from the
+company name. After the browser step identifies them, these readers take over:
+
+- **Phenom** (U.S. Bank, Fiserv, Truist, Thermo Fisher, ...): the site's own job-search data.
+- **Avature** (Bloomberg, ...): the site's search pages.
+- **Job sitemap + JobPosting**: any site whose sitemap lists its job pages (Nike, Radancy sites
+  such as Moody's, and many others). New job pages are opened to read the schema.org
+  JobPosting block (title, location, date, description).
+
+All of them honour robots.txt (Moody's job *search*, for example, is disallowed, so only its
+sitemap is used) and are verified before a company is switched to them.
+
 ### Google search step (optional, paid)
 
 Name-guessing can't find **Workday** sites, or boards whose slug differs from the legal name.
@@ -206,7 +220,7 @@ won't flood you with old postings.
 
 ### Personal role filter (`config/profile.json`)
 
-When the profile is enabled, the daily report and alerts show every new job whose **title fits**. A fitting title matches `title_include` (software, backend, full-stack, data, integration and ML/GenAI engineering) and avoids `title_exclude` (interns and new grads, principal and director roles, managers, security-clearance roles, and hardware/firmware). The job must also be at any company that filed H-1B LCAs in FY2026.
+When the profile is enabled, the daily report and alerts show every new job whose **title fits**. A fitting title matches `title_include` (software, backend, full-stack, data, integration, ML/GenAI and forward-deployed engineering, plus consulting titles such as Programmer Analyst and Technology Lead), or has a word from `title_include_if_tech` (consultant, associate) together with a tech word ("Java Consultant", "Senior Associate – Data Engineering", but not "Sales Associate"), and avoids `title_exclude` (interns and new grads, principal and director roles, managers, security-clearance roles, and hardware/firmware). The job must also be at any company that filed H-1B LCAs in FY2026.
 
 To show only companies that sponsored roles *like yours* (a matching SOC occupation plus a matching job title, taken from `data/company_roles.csv`), set `"require_relevant_sponsor": true`. It is off by default: on a sample of 100 boards it removed about 6% of relevant jobs. A company's record of sponsoring similar roles still raises the fit score.
 
@@ -253,21 +267,51 @@ per job, and only these few new jobs are fetched.
 
 ## 5. Run it daily on GitHub Actions
 
-`.github/workflows/daily.yml` runs `python -m h1b_tracker daily` at 13:17 UTC every day. It
-checks all known boards, then probes up to 500 more not-yet-discovered companies, and commits
-the report and state back to the repo. You can also start it from the **Actions** tab
-(workflow_dispatch) with a bigger discovery batch.
+`.github/workflows/daily.yml` runs every day at 13:17 UTC (and right after your PC pushes its
+Workday results, see below). In order, each step's results committed back to the repo:
 
-Setup:
+1. **Check for new jobs** (the point of the run): every known board, the report, the email.
+2. **Extend coverage** (optional, 60 minutes): name-guessing and the company-website step.
+3. **Find job platforms** (optional, 30 minutes): platform readers, the headless browser, then
+   the readers again for what the browser found.
 
-1. Run `extract` locally and commit `data/companies.csv`. Optionally run `discover` locally to get a head start.
-2. Push to GitHub. Actions has write permission for its own commits through `permissions: contents: write`.
-3. Optional notifications go in **Settings → Secrets and variables → Actions**:
-   - Slack: `SLACK_WEBHOOK_URL`
-   - Email: `SMTP_HOST`, `SMTP_PORT` (587), `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_TO`. For Gmail, use an App Password and set `SMTP_HOST=smtp.gmail.com`.
-   - Google search step: `SERPER_API_KEY`, or `GOOGLE_CSE_KEY` + `GOOGLE_CSE_ID`.
+Steps 2 and 3 can never fail the run: a problem there shows as a warning. Start a run any time
+from the **Actions** tab.
 
-You can also skip the notifications and **Watch** the repo, or read `reports/latest.md`.
+### Daily email
+
+One email each morning: new jobs in two sections (direct employers, staffing & consulting),
+best fit first, with the skills found and each company's H-1B record; how many were dropped for
+red flags; the top 10 companies to **check by hand** with one-click LinkedIn/Indeed/Dice
+searches; and a health line (boards checked, failures, Workday from your PC). A quiet day still
+sends one short email, so you know it ran. A second run on the same day emails only if it
+found more jobs.
+
+To turn it on with Gmail:
+
+1. Turn on 2-Step Verification for your Google account, then create an **app password** at
+   https://myaccount.google.com/apppasswords (name it e.g. "h1b tracker"). Copy the 16-letter password.
+2. In the repo on GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   Add these five:
+
+   | Name | Value |
+   |---|---|
+   | `SMTP_HOST` | `smtp.gmail.com` |
+   | `SMTP_PORT` | `587` |
+   | `SMTP_USER` | your Gmail address |
+   | `SMTP_PASSWORD` | the app password |
+   | `EMAIL_TO` | where to send it (can be the same address) |
+
+Secrets stay private even though the repo is public, and the address never appears in logs.
+Optional: Slack (`SLACK_WEBHOOK_URL`) and the paid Google search step (`SERPER_API_KEY`, or
+`GOOGLE_CSE_KEY` + `GOOGLE_CSE_ID`).
+
+### Workday sites from your own computer
+
+Workday turns away many requests from GitHub's servers, so sites like Wells Fargo, Bank of
+America, Walmart and Comcast are read by a small daily task on your Windows PC instead.
+Setup takes about 15 minutes: see **[docs/windows-setup.md](docs/windows-setup.md)**. Without it,
+those sites are simply skipped (the report says so).
 
 ## Commands
 
@@ -276,7 +320,8 @@ You can also skip the notifications and **Watch** the repo, or read `reports/lat
 | `extract [files…]` | Excel/CSV → `data/companies.csv` |
 | `discover [--top N] [--limit N] [--search-limit N]` | Find boards → `data/boards.json` |
 | `verify-big [--force]` | Test the big employers' career sites |
-| `detect-platforms [--minutes N] [--top N]` | Headless-browser platform detection (needs playwright) |
+| `detect-platforms [--minutes N] [--top N]` | Platform readers + headless-browser detection (needs playwright) |
+| `workday-local [--pause S]` | On your PC: read Workday sites into `data/local/workday.json` |
 | `check [--no-notify]` | Fetch jobs, diff, write the report, notify |
 | `daily [--discover-batch N]` | `discover` a batch, then `check` (used by CI) |
 

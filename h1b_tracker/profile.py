@@ -30,6 +30,8 @@ class Profile:
         self.enabled = bool(data.get("enabled"))
         self.include = _pattern(data.get("title_include", []))
         self.exclude = _pattern(data.get("title_exclude", []))
+        self.if_tech = _pattern(data.get("title_include_if_tech", []))
+        self.tech = _pattern(data.get("title_tech_words", []))
         self.soc = tuple(data.get("sponsor_soc_titles", []))
         self.sponsor_kw = _pattern(data.get("sponsor_title_keywords", []))
         self.require_sponsor = bool(data.get("require_relevant_sponsor"))
@@ -42,7 +44,9 @@ class Profile:
     def title_fits(self, title: str) -> bool:
         title = title or ""
         if self.include and not self.include.search(title):
-            return False
+            # "Java Consultant", "Associate - Data Engineering": vague words count with a tech word
+            if not (self.if_tech and self.tech and self.if_tech.search(title) and self.tech.search(title)):
+                return False
         return not (self.exclude and self.exclude.search(title))
 
     def similar_role(self, soc_title: str, job_title: str) -> bool:

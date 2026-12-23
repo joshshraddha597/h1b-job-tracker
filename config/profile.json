@@ -40,7 +40,13 @@
     "AI/ML",
     "ML/AI",
     "forward deployed engineer",
-    "healthcare data"
+    "healthcare data",
+    "programmer analyst",
+    "technology lead",
+    "tech lead",
+    "forward-deployed engineer",
+    "forward deployed software engineer",
+    "FDE"
   ],
   "title_exclude": [
     "intern",
@@ -150,7 +156,9 @@
     "python engineer",
     "python developer",
     "software engineer",
-    "software development engineer"
+    "software development engineer",
+    "forward-deployed engineer",
+    "FDE"
   ],
   "preferred_locations": [
     "Austin",
@@ -166,6 +174,55 @@
     "full stack",
     "data engineer",
     "machine learning",
-    "AI engineer"
+    "AI engineer",
+    "forward deployed engineer"
+  ],
+  "_help_title_include_if_tech": "Titles with one of these words count only when they also contain a tech word from title_tech_words, e.g. 'Java Consultant' or 'Senior Associate - Data Engineering' (but not 'Sales Associate').",
+  "title_include_if_tech": [
+    "consultant",
+    "associate"
+  ],
+  "title_tech_words": [
+    "software",
+    "developer",
+    "development",
+    "engineer",
+    "engineering",
+    "programmer",
+    "java",
+    "python",
+    "javascript",
+    "typescript",
+    "react",
+    "node",
+    "node.js",
+    ".net",
+    "c#",
+    "golang",
+    "full stack",
+    "full-stack",
+    "backend",
+    "back-end",
+    "frontend",
+    "front-end",
+    "data",
+    "cloud",
+    "AWS",
+    "Azure",
+    "GCP",
+    "devops",
+    "API",
+    "integration",
+    "AI",
+    "ML",
+    "machine learning",
+    "GenAI",
+    "LLM",
+    "microservices",
+    "Spring",
+    "Django",
+    "SQL",
+    "ETL",
+    "technology"
   ]
 }
