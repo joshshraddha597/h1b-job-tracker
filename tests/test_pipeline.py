@@ -1083,3 +1083,25 @@ def test_email_sections_subject_and_once_a_day(tmp_path, monkeypatch):
     notify.send_all(jobs, "", "2026-12-23", state_path=state)        # second run with jobs: an update
     assert sent == ["No new matching H-1B jobs today — 2026-12-23",
                     "+2 more H-1B jobs — top: Java Developer at Compunnel (88)"]
+
+
+def test_jobposting_microdata_and_page_fallback():
+    html = ('<span itemprop="title">Data Engineer</span><span itemprop="jobLocation">'
+            '<meta itemprop="addressLocality" content="New York"><meta itemprop="addressRegion" content="NY">'
+            '<meta itemprop="addressCountry" content="US"></span>'
+            '<meta itemprop="datePosted" content="Wed Dec 02 02:01:00 UTC 2026">'
+            '<span itemprop="description"><p>Build <span>pipelines</span>.</p><p>No sponsorship.</p></span>')
+    jp = sites.job_posting(html)
+    assert jp["title"] == "Data Engineer" and jp["location"] == "New York, NY, US" and jp["posted"] == "2026-12-02"
+    assert "pipelines" in jp["description"] and "No sponsorship." in jp["description"]  # not cut at the inner span
+    fb = sites.page_fallback('<meta property="og:title" content="Java Developer"><main><p>Design APIs</p></main>')
+    assert fb["title"] == "Java Developer" and "Design APIs" in fb["description"]
+
+
+def test_sitemap_with_untitled_addresses_leaves_titles_blank():
+    locs = "".join(f"<url><loc>https://c.com/profile/job_details/{1000 + i}/</loc></url>" for i in range(10))
+    pages = {"https://c.com/robots.txt": "", "https://c.com/sitemap.xml": f"<urlset>{locs}"
+             "<url><loc>https://c.com/profile/job_details/</loc></url></urlset>"}
+    jobs = ats.fetch_board(SiteSession(pages), {"ats": "sitemap", "url": "https://c.com/sitemap.xml",
+                                                "match": "/job_details/"})
+    assert len(jobs) == 10 and all(j.title == "" for j in jobs)

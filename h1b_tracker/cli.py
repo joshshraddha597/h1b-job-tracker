@@ -124,6 +124,11 @@ def cmd_check(a):
         save_json(DATA / "migrations.json", migrations)
     filters = settings.get("filters", {})
     profile = Profile.load(CONFIG / "profile.json")
+    # Sitemap sites whose addresses carry no job title: read the new jobs' pages first.
+    untitled = [j for j in new_all if not j["title"] and j.get("_board", {}).get("ats") == "sitemap"]
+    if untitled:
+        log.info("Reading %d new job pages that have no title in their address ...", len(untitled))
+        fill_descriptions(untitled, workers=min(8, a.workers))
     if profile.enabled:
         new_jobs = _profile_filter(new_all, pairs, profile, filters)
     else:

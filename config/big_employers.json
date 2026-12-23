@@ -376,7 +376,13 @@
       "employers": [
         "Meta Platforms, Inc"
       ],
-      "boards": [],
+      "boards": [
+        {
+          "ats": "sitemap",
+          "url": "https://www.metacareers.com/jobsearch/sitemap.xml",
+          "match": "/job_details/"
+        }
+      ],
       "careers_url": "https://www.metacareers.com/jobs"
     },
     {
@@ -384,7 +390,13 @@
       "employers": [
         "COGNIZANT TECHNOLOGY SOLUTIONS US CORP"
       ],
-      "boards": [],
+      "boards": [
+        {
+          "ats": "sitemap",
+          "url": "https://careers.cognizant.com/sitemap.xml",
+          "match": "/us-en/jobs/"
+        }
+      ],
       "careers_url": "https://careers.cognizant.com/global-en/jobs/"
     },
     {
@@ -392,7 +404,14 @@
       "employers": [
         "Ernst & Young U.S. LLP"
       ],
-      "boards": [],
+      "boards": [
+        {
+          "ats": "sitemap",
+          "url": "https://careers.ey.com/sitemap.xml",
+          "match": "/job/",
+          "max_jobs": 15000
+        }
+      ],
       "careers_url": "https://careers.ey.com/"
     },
     {
@@ -419,7 +438,12 @@
         "Deloitte Tax LLP",
         "Deloitte Services LP"
       ],
-      "boards": [],
+      "boards": [
+        {
+          "ats": "avature",
+          "url": "https://apply.deloitte.com/careers"
+        }
+      ],
       "careers_url": "https://apply.deloitte.com/"
     },
     {

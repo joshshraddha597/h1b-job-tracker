@@ -15,7 +15,9 @@ import json
 import logging
 import re
 import threading
+from collections import Counter
 from html import unescape
+from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
@@ -95,9 +97,95 @@ def job_posting(html: str) -> dict | None:
                 if str(x.get("jobLocationType", "")).upper() == "TELECOMMUTE":
                     where = f"Remote; {where}" if where else "Remote"
                 return {"title": unescape(str(x.get("title") or "")).strip(), "location": where,
-                        "posted": str(x.get("datePosted") or "")[:10],
+                        "posted": _date(str(x.get("datePosted") or "")),
                         "description": html_to_text(unescape(str(x.get("description") or "")))}
+    if 'itemprop="title"' in html or "itemprop='title'" in html:
+        return _microdata(html)
     return None
+
+
+class _Itemprops(HTMLParser):
+    """Text (or content="...") of elements carrying schema.org itemprop attributes."""
+    WANT = {"title", "description", "addressLocality", "addressRegion", "addressCountry", "datePosted"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.found: dict[str, str] = {}
+        self._open: list[list] = []  # [tag, prop, text parts, depth of same-name tags inside]
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        prop = a.get("itemprop")
+        if prop in self.WANT and prop not in self.found:
+            if a.get("content") is not None:
+                self.found[prop] = a["content"]
+            elif tag not in ("meta", "link", "br", "img", "input"):
+                self._open.append([tag, prop, [], 0])
+                return
+        if self._open:
+            if tag == self._open[-1][0]:
+                self._open[-1][3] += 1  # e.g. a <span> inside the description <span>
+            if tag in ("br", "p", "li", "div", "h1", "h2", "h3", "h4", "tr"):
+                self._open[-1][2].append("\n")
+
+    def handle_endtag(self, tag):
+        if self._open and self._open[-1][0] == tag and self._open[-1][3]:
+            self._open[-1][3] -= 1
+        elif self._open and self._open[-1][0] == tag:
+            _, prop, parts, _ = self._open.pop()
+            self.found.setdefault(prop, " ".join("".join(parts).split(" ")).strip())
+            if self._open:
+                self._open[-1][2].extend(parts)
+
+    def handle_data(self, data):
+        if self._open and sum(map(len, self._open[-1][2])) < 60000:
+            self._open[-1][2].append(data)
+
+
+def _microdata(html: str) -> dict | None:
+    p = _Itemprops()
+    try:
+        p.feed(html[:3_000_000])
+        p.close()
+    except Exception:
+        pass
+    f = p.found
+    if not f.get("title"):
+        return None
+    where = ", ".join(v.strip() for v in (f.get(k, "") for k in ("addressLocality", "addressRegion", "addressCountry"))
+                      if v and v.strip())
+    desc = re.sub(r"[ \t]+", " ", f.get("description", ""))
+    desc = re.sub(r"\s*\n\s*", "\n", desc).strip()
+    return {"title": f["title"].strip(), "location": where, "posted": _date(f.get("datePosted", "")),
+            "description": desc}
+
+
+def _date(text: str) -> str:
+    """ISO date from '2026-12-02...' or 'Wed Dec 02 02:01:00 UTC 2026'."""
+    text = (text or "").strip()
+    if re.match(r"\d{4}-\d{2}-\d{2}", text):
+        return text[:10]
+    from datetime import datetime
+    for fmt in ("%a %b %d %H:%M:%S %Z %Y", "%b %d, %Y", "%d %b %Y", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return ""
+
+
+_OG_TITLE = re.compile(r"""<meta[^>]+property=["']og:title["'][^>]*content=["']([^"']{1,300})["']""", re.I)
+_MAIN = re.compile(r"<main\b.*?</main>", re.S | re.I)
+
+
+def page_fallback(html: str) -> dict | None:
+    """No JobPosting data: og:title and the page's main text."""
+    m = _OG_TITLE.search(html[:200000])
+    if not m:
+        return None
+    main = _MAIN.search(html[:3_000_000])
+    text = html_to_text(main.group(0) if main else html[:3_000_000])
+    return {"title": unescape(m.group(1)).strip(), "location": "", "posted": "", "description": text[:30000]}
 
 
 # --------------------------------------------------------------------------- Phenom
@@ -271,16 +359,25 @@ class Sitemap:
         best: dict[str, str] = {}
         for u in self.urls(session, board):
             jid = _job_id(u, match)
+            if jid.startswith("/"):
+                continue  # no job ID in the address: a listing page, not a job
             if jid not in best or (_foreign_locale(best[jid]) and not _foreign_locale(u)):
                 best[jid] = u
         jobs = [Job(id=jid, title=_slug_title(u, jid), location="", url=u)
                 for jid, u in list(best.items())[:board.get("max_jobs", max_jobs)]]
+        # Addresses like /job_details/123/ carry no title: leave it blank so the daily check
+        # reads new jobs' pages before filtering by title.
+        common = max(Counter(j.title for j in jobs).values(), default=0)
+        if jobs and common > max(3, len(jobs) * 0.3):
+            for j in jobs:
+                j.title = ""
         return jobs
 
     @staticmethod
     def description(session, board, job) -> str:
         """Open the job page; its JobPosting block fills in title, location and date too."""
-        jp = job_posting(_get(session, job["url"]).text)
+        html = _get(session, job["url"]).text
+        jp = job_posting(html) or page_fallback(html)
         if not jp:
             return ""
         job["title"] = jp["title"] or job["title"]
