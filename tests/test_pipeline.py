@@ -1151,3 +1151,13 @@ def test_local_workday_stops_starting_sites_after_time_limit(tmp_path, monkeypat
                for n in ("a", "b")]
     data = local.run_local(targets, {}, lambda j: False, tmp_path / "w.json", pause=0, page_pause=0, minutes=0)
     assert data["sites"] == {}  # nothing started; the GitHub run reads them itself
+
+
+def test_missing_ca_bundle_setting_is_ignored(monkeypatch, tmp_path):
+    monkeypatch.setenv("REQUESTS_CA_BUNDLE", str(tmp_path / "gone" / "ca-bundle.crt"))
+    real = tmp_path / "ca.crt"
+    real.write_text("x")
+    monkeypatch.setenv("SSL_CERT_FILE", str(real))
+    ats.make_session()
+    import os
+    assert "REQUESTS_CA_BUNDLE" not in os.environ and os.environ["SSL_CERT_FILE"] == str(real)

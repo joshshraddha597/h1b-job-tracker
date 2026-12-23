@@ -8,6 +8,7 @@ A "board" is a dict like {"ats": "greenhouse", "slug": "stripe"} or, for Workday
 """
 from __future__ import annotations
 
+import logging
 import time
 
 import re
@@ -47,7 +48,25 @@ def html_to_text(html: str) -> str:
     return re.sub(r"[ \t\xa0]+", " ", text).strip()
 
 
+_CA_VARS = ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE")
+
+
+def _drop_missing_ca_settings() -> None:
+    """Ignore certificate-bundle settings that point to a missing file.
+
+    Some installers (e.g. PostgreSQL on Windows) set one of these to a path that later
+    disappears; every HTTPS request then fails with "Could not find a suitable TLS CA
+    certificate bundle". Without the setting, requests uses its own bundle (certifi)."""
+    import os
+    for var in _CA_VARS:
+        path = os.environ.get(var)
+        if path and not os.path.exists(path):
+            logging.getLogger(__name__).warning("Ignoring %s: %s does not exist", var, path)
+            del os.environ[var]
+
+
 def make_session(retries: int = 2) -> requests.Session:
+    _drop_missing_ca_settings()
     s = requests.Session()
     s.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
     adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=retries)

@@ -14,6 +14,15 @@ try {
     if (-not $python) { $python = (Get-Command py).Source }
 
     Write-Output "Start $(Get-Date)"
+    # Some installers (e.g. PostgreSQL) leave certificate settings pointing to a missing file,
+    # which breaks every HTTPS request from pip and Python. Ignore those for this run.
+    foreach ($v in "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "PIP_CERT") {
+        $p = [Environment]::GetEnvironmentVariable($v)
+        if ($p -and -not (Test-Path $p)) {
+            Write-Output "Ignoring $v ($p does not exist)"
+            Remove-Item "Env:$v"
+        }
+    }
     git pull --rebase --autostash 2>&1 | ForEach-Object { "$_" }
     if ($LASTEXITCODE -ne 0) { throw "git pull failed" }
 
