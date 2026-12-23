@@ -43,7 +43,8 @@ def workday_targets(pairs: list[tuple[dict, dict]], big_config: Path) -> list[tu
     return out
 
 
-PAGE_PAUSE = 1.0     # seconds between pages of one site
+PAGE_PAUSE = 1.5     # seconds between pages of one site
+MINUTES = 120        # stop starting new sites after this; save what was read
 BACKOFF = (60, 180)  # waits after Workday answers 429 (too many requests), then retry the site
 COOLDOWN = 300       # wait before the end-of-run retry of sites that still got 429
 BLOCK_DAYS = 7       # sites that refuse programs outright (422/401/403) are skipped this long
@@ -70,7 +71,7 @@ def _blocked_before(path: Path, today: datetime) -> dict[str, str]:
 
 def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: float = PAUSE,
               describe=None, page_pause: float = PAGE_PAUSE, backoff=BACKOFF, cooldown: float = COOLDOWN,
-              now: datetime | None = None) -> dict:
+              now: datetime | None = None, minutes: float = MINUTES) -> dict:
     """Fetch each site; `wants(job_dict)` says which new jobs deserve a description.
 
     Workday limits how fast one address may ask (429), across all its customers' sites, so
@@ -82,6 +83,7 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
     session = make_session()
     blocked_earlier = _blocked_before(out_path, now)
     sites, ok = {}, 0
+    stop_at = time.monotonic() + minutes * 60
 
     def fetch(board):
         b = {**board, "_page_pause": page_pause}
@@ -139,11 +141,21 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
         log.info("  %-34s FAIL %s", company["employer_name"][:34], "; ".join(errors)[:150])
         return "limited" if limited else "error"
 
-    retry = [(c, cands) for c, cands in targets if read(c, cands) == "limited"]
-    if retry:
+    retry, late = [], 0
+    for c, cands in targets:
+        if time.monotonic() > stop_at:
+            late += 1  # not saved: the GitHub run reads these sites itself
+            continue
+        if read(c, cands) == "limited":
+            retry.append((c, cands))
+    if late:
+        log.info("Time limit (%d minutes) reached: %d sites left for the GitHub run", minutes, late)
+    if retry and time.monotonic() + cooldown < stop_at:
         log.info("Retrying %d sites that were busy, after a %d-second pause ...", len(retry), cooldown)
         time.sleep(cooldown)
         for c, cands in retry:
+            if time.monotonic() > stop_at:
+                break
             read(c, cands)
     blocked = sum(1 for s in sites.values() if s["status"] == "blocked")
     data = {"generated": now.isoformat(timespec="seconds"), "sites": sites}

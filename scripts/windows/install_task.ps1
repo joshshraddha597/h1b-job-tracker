@@ -13,7 +13,7 @@ $trigger = New-ScheduledTaskTrigger -Daily -At $Time
 # possible after a missed start (PC was off), and keep going on battery.
 $settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-    -ExecutionTimeLimit (New-TimeSpan -Hours 1) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
+    -ExecutionTimeLimit (New-TimeSpan -Hours 3) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 10)
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
 Register-ScheduledTask -TaskName "H1B Workday reader" -Action $action -Trigger $trigger `
     -Settings $settings -Principal $principal -Force | Out-Null

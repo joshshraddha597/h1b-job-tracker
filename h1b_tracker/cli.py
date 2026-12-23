@@ -248,7 +248,8 @@ def cmd_workday_local(a):
         return fits and chk.job_passes(job, loc_only)
 
     log.info("Reading %d Workday sites from this computer ...", len(targets))
-    run_local(targets, load_json(SEEN, {}), wants, DATA / "local" / "workday.json", pause=a.pause)
+    run_local(targets, load_json(SEEN, {}), wants, DATA / "local" / "workday.json", pause=a.pause,
+              minutes=a.minutes)
 
 
 def cmd_detect_platforms(a):
@@ -380,6 +381,7 @@ def main(argv=None):
     wl = sub.add_parser("workday-local",
                         help="Run on your own computer: read Workday sites into data/local/workday.json")
     wl.add_argument("--pause", type=float, default=2.0, help="Seconds between Workday sites")
+    wl.add_argument("--minutes", type=float, default=120, help="Stop starting new sites after this many minutes")
     wl.set_defaults(func=cmd_workday_local)
 
     bp = sub.add_parser("detect-platforms",

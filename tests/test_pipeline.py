@@ -1143,3 +1143,11 @@ def test_local_workday_waits_out_429_and_skips_sites_that_refuse(tmp_path, monke
     local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0,
                     now=datetime.now(timezone.utc) + timedelta(days=8))
     assert "wall" in calls  # tried again after a week
+
+
+def test_local_workday_stops_starting_sites_after_time_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(ats.CLIENTS["workday"], "fetch", lambda s, b, max_jobs=2000: [ats.Job("R1", "Engineer", "", "u")])
+    targets = [({"company_key": n, "employer_name": n}, [{"ats": "workday", "url": f"https://x.wd1.myworkdayjobs.com/{n}"}])
+               for n in ("a", "b")]
+    data = local.run_local(targets, {}, lambda j: False, tmp_path / "w.json", pause=0, page_pause=0, minutes=0)
+    assert data["sites"] == {}  # nothing started; the GitHub run reads them itself
