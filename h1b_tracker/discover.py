@@ -82,7 +82,7 @@ def discover_company(session, company: dict, max_candidates: int = 4,
         if hits:
             # Same slug can exist on several ATSes (e.g. a stale 1-job Greenhouse board vs the
             # real Ashby one): prefer the better name match, then the busier board.
-            rank = {"low": 0, "medium": 1, "search": 1, "high": 2, "website": 2}
+            rank = {"low": 0, "medium": 1, "search": 1, "high": 2, "website": 2, "browser": 2}
             best = max(hits, key=lambda h: (rank[h["confidence"]], h.get("job_count") or 0))
             return {"status": "found", "boards": [best], "tried": cands}
     # If some ATS couldn't be reached we can't be sure it isn't there: retry next run.
@@ -136,7 +136,8 @@ def run_discovery(companies: list[dict], boards_path: Path, *, limit: int | None
                     if result["attempts"] >= MAX_ATTEMPTS:
                         result["status"] = "not_found"
                         result["unreachable_ats"] = result.pop("failed_ats", [])
-                for keep in ("searched", "careers_url", "site_checked", "website", "ats_seen"):
+                for keep in ("searched", "careers_url", "site_checked", "website", "ats_seen", "site_timeouts",
+                             "browser_checked", "platform_urls", "browser_note"):
                     if keep in prev and keep not in result:
                         result[keep] = prev[keep]
                 boards[c["company_key"]] = result
@@ -186,7 +187,7 @@ def run_search(companies, boards, boards_path, provider, search_limit, today, re
 def resolve_boards(companies: list[dict], boards: dict, overrides: dict,
                    min_confidence: str = "medium") -> list[tuple[dict, dict]]:
     """(company, board) pairs to check. Overrides win; `null` in overrides disables a company."""
-    rank = {"low": 0, "medium": 1, "search": 1, "high": 2, "website": 2, "manual": 3}
+    rank = {"low": 0, "medium": 1, "search": 1, "high": 2, "website": 2, "browser": 2, "manual": 3}
     by_key = {c["company_key"]: c for c in companies}
     norm_overrides = {normalize(k): v for k, v in overrides.items() if not k.startswith("_")}
     pairs = []

@@ -22,13 +22,13 @@ COLUMNS = [
     "SOC_CODE", "SOC_TITLE", "TOTAL_WORKER_POSITIONS", "EMPLOYER_NAME",
     "TRADE_NAME_DBA", "EMPLOYER_CITY", "EMPLOYER_STATE", "EMPLOYER_FEIN", "NAICS_CODE",
     "WORKSITE_CITY", "WORKSITE_STATE", "WAGE_RATE_OF_PAY_FROM", "WAGE_RATE_OF_PAY_TO",
-    "WAGE_UNIT_OF_PAY", "PW_WAGE_LEVEL",
+    "WAGE_UNIT_OF_PAY", "PW_WAGE_LEVEL", "SECONDARY_ENTITY",
 ]
 OUTPUT_FIELDS = [
     "company_key", "employer_name", "other_names", "trade_name", "lca_count",
     "workers_requested", "median_salary", "min_salary", "max_salary", "wage_levels",
     "top_job_titles", "top_soc_titles", "top_worksites", "hq_city", "hq_state",
-    "naics_code", "feins", "last_decision_date",
+    "naics_code", "feins", "last_decision_date", "client_placement_pct",
 ]
 ROLE_FIELDS = [
     "company_key", "employer_name", "job_title", "soc_title", "lca_count", "median_salary",
@@ -121,6 +121,8 @@ def _prepare(frames, statuses, visa_classes, soc_prefixes, states) -> pd.DataFra
     df["worksite"] = [f"{c.title()}, {s.upper()}" if c else "" for c, s in zip(df.WORKSITE_CITY, df.WORKSITE_STATE)]
     df["workers"] = pd.to_numeric(df.TOTAL_WORKER_POSITIONS, errors="coerce").fillna(1).astype(int)
     df["decision"] = df.DECISION_DATE.str[:10]
+    # "Will the worker be placed with a secondary entity?" — i.e. at a client's site.
+    df["placed"] = df.SECONDARY_ENTITY.str.upper().str.startswith("Y")
     return df
 
 
@@ -171,6 +173,7 @@ def build_companies(frames, statuses=("certified",), visa_classes=("h-1b",), soc
         "trade": _summaries_top(df, keys, "trade", 1), "titles": _summaries_top(df, keys, "title", 5, True),
         "naics": _summaries_top(df, keys, "naics", 1),
         "hq": _summaries_top(df[df.EMPLOYER_CITY != ""], keys, "hq", 1),
+        "placed": df.groupby("company_key", sort=False).placed.mean(),
         "feins": df[df.EMPLOYER_FEIN != ""].groupby("company_key").EMPLOYER_FEIN.agg(
             lambda x: " | ".join(sorted(set(x))[:5])),
     })
@@ -189,6 +192,7 @@ def build_companies(frames, statuses=("certified",), visa_classes=("h-1b",), soc
             "top_job_titles": r.titles, "top_soc_titles": r.top_soc_titles,
             "top_worksites": r.top_worksites, "hq_city": city, "hq_state": state,
             "naics_code": r.naics, "feins": r.feins, "last_decision_date": r.last_decision_date,
+            "client_placement_pct": "" if r.placed == "" else int(round(float(r.placed) * 100)),
         })
     companies.sort(key=lambda c: (-c["lca_count"], c["company_key"]))
     if not with_roles:

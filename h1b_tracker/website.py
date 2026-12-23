@@ -58,10 +58,18 @@ OTHER_ATS = {
     "jobvite": r"jobs\.jobvite\.com", "bamboohr": r"\.bamboohr\.com", "paylocity": r"recruiting\.paylocity\.com",
     "adp": r"workforcenow\.adp\.com|myjobs\.adp\.com", "ukg": r"\.ultipro\.com|\.ukg\.net|recruiting\.ultipro",
     "jazzhr": r"\.applytojob\.com", "breezy": r"\.breezy\.hr", "recruitee": r"\.recruitee\.com",
-    "phenom": r"phenompeople\.com|\.phenom\.com", "avature": r"\.avature\.net", "eightfold": r"\.eightfold\.ai",
+    "phenom": r"phenompeople\.com|\.phenom\.com", "avature": r"\.avature\.net", "eightfold": r"\.eightfold\.ai|static\.vscdn\.net|/api/pcsx/|/api/apply/v2/jobs",
     "dayforce": r"dayforcehcm\.com", "teamtailor": r"\.teamtailor\.com", "pinpoint": r"\.pinpointhq\.com",
     "rippling": r"ats\.rippling\.com", "personio": r"\.jobs\.personio\.", "zoho": r"zohorecruit\.",
     "linkedin-only": r"linkedin\.com/company/[^\"']+/jobs", "indeed-only": r"indeed\.com/cmp/",
+    # Seen mostly at staffing and consulting firms
+    "jobdiva": r"jobdiva\.com", "ceipal": r"ceipal\.com", "bullhorn": r"bullhornstaffing\.com|\.bullhorn\.com",
+    "recruiterflow": r"recruiterflow\.com", "manatal": r"careers-page\.com|manatal\.com",
+    "crelate": r"crelate\.com", "jobscore": r"careers\.jobscore\.com", "dice-only": r"dice\.com/company",
+    # Seen mostly at large employers
+    "brassring": r"brassring\.com", "radancy": r"talentbrew\.com|radancy\.(?:com|net)",
+    "jibe": r"jibecdn\.com|\.jibeapply\.com", "paycor": r"recruitingbypaycor\.com", "gem": r"jobs\.gem\.com",
+    "cornerstone": r"csod\.com",
 }
 _OTHER_RE = {k: re.compile(v, re.I) for k, v in OTHER_ATS.items()}
 _PARKED = re.compile(r"domain (?:is )?for sale|buy this domain|parked free|hugedomains|sedo\.com|dan\.com|"

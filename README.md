@@ -90,6 +90,25 @@ It honours robots.txt, identifies itself as `h1b-job-tracker`, and makes a few r
 Each company gets at most 60 seconds (each page at most 20). A company that runs out of time is retried on the next run; after a second time-out it is marked checked, so one slow site can't hold up the rest. The step also stops at its overall time budget, and its result never fails the daily run: the job check that runs before it is what matters.
 Run it by hand with `python -m h1b_tracker discover-sites --limit 800`. `python -m h1b_tracker coverage` prints the summary.
 
+### Headless-browser step (free, on by default)
+
+Many careers pages build their job list with JavaScript, so a plain download shows no job-board
+link. For the top 500 sponsors of roles like yours that still aren't read automatically, the
+daily run opens the careers page (or home page) in a headless Chromium, once per company, and
+watches which addresses the page calls and which links and frames it shows.
+
+- A readable board it finds (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Workday,
+  Oracle) is verified and checked from the next day.
+- Other platforms are recorded in `boards.json` (`platform_urls`, with a sample address) and
+  counted in `reports/coverage.md`: iCIMS, Phenom, Avature, Taleo, SuccessFactors, and the
+  staffing-firm systems JobDiva, Ceipal, Bullhorn, Zoho Recruit, JazzHR, Breezy and others.
+  These counts decide which readers get built next.
+- It honours robots.txt, identifies itself as `h1b-job-tracker`, skips images, fonts and video,
+  opens at most two pages per company, and rechecks a company after 60 days.
+
+Run it by hand with `pip install playwright && python -m playwright install chromium`, then
+`python -m h1b_tracker detect-platforms --minutes 20`.
+
 ### Google search step (optional, paid)
 
 Name-guessing can't find **Workday** sites, or boards whose slug differs from the legal name.
@@ -161,8 +180,9 @@ python -m h1b_tracker check
 - The **first time a board is checked**, its current jobs are saved as a baseline and are not
   reported. After that, any job ID not seen before counts as **new**.
 - Output:
-  - `reports/YYYY-MM-DD.md` and `reports/latest.md`: new jobs **ranked by fit score**, best first,
-    then a collapsed list of jobs dropped for red flags.
+  - `reports/YYYY-MM-DD.md` and `reports/latest.md`: new jobs in two sections, **Direct
+    employers** and **Staffing & consulting**, each **ranked by fit score**, best first; then a
+    collapsed list of jobs dropped for red flags.
   - `data/new_jobs_latest.csv`, `data/new_jobs_history.csv` and `data/dropped_jobs_history.csv`.
   - `data/seen_jobs.json`: the state.
 - **Retention:** the daily reports and history rows are kept for `keep_days` (7) days, set in
@@ -198,7 +218,17 @@ Set `"enabled": false` to fall back to the plain filters in `settings.json`.
 `reports/watchlist.md` ranks the companies that sponsored the most roles like yours.
 
 - **Searched automatically:** companies whose job board the tracker can read.
-- **Check by hand:** everyone else. Each row says why the company isn't automatic and gives one-click searches for your titles posted in the last 24 hours: LinkedIn, Indeed and the company's careers page.
+- **Check by hand:** everyone else. Each row says why the company isn't automatic and gives one-click searches for your titles posted in the last 24 hours: LinkedIn, Indeed (plus Dice for staffing firms) and the company's careers page.
+
+### Direct employers and staffing & consulting firms
+
+Every LCA says whether the worker will be placed at another company's site. A company that
+does this for 5% or more of its filings, or is registered as a staffing agency, is labelled
+**staffing & consulting** (Cognizant, TCS, Compunnel, Randstad, Kforce, IBM, Deloitte…);
+everyone else is a **direct employer** (Google, Meta, Capital One, McKinsey…). The share is the
+`client_placement_pct` column of `data/companies.csv`. The report and watchlist show both
+groups separately, since staffing roles are often contract or client placements. To correct a
+label, add the employer name to `config/company_types.json`.
 
 Change `search_keywords` and `watchlist_size` in `config/profile.json`. A company moves to the automatic list once its job board is found, or once you add its board URL to `config/overrides.json`.
 
@@ -246,6 +276,7 @@ You can also skip the notifications and **Watch** the repo, or read `reports/lat
 | `extract [files…]` | Excel/CSV → `data/companies.csv` |
 | `discover [--top N] [--limit N] [--search-limit N]` | Find boards → `data/boards.json` |
 | `verify-big [--force]` | Test the big employers' career sites |
+| `detect-platforms [--minutes N] [--top N]` | Headless-browser platform detection (needs playwright) |
 | `check [--no-notify]` | Fetch jobs, diff, write the report, notify |
 | `daily [--discover-batch N]` | `discover` a batch, then `check` (used by CI) |
 

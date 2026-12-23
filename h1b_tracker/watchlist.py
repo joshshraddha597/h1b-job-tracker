@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote_plus
 
+from .kind import STAFFING, company_kind
 from .names import tokens
 
 DEFAULT_KEYWORDS = ["software engineer", "software developer", "backend", "full stack",
@@ -47,7 +48,10 @@ def links(company: dict, keywords: list[str]) -> dict:
           + quote_plus(f'"{name}" AND ({titles})'))
     indeed = ("https://www.indeed.com/jobs?fromage=1&l=United+States&as_cmp=" + quote_plus(name)
               + "&q=" + quote_plus(" OR ".join(f'"{k}"' for k in keywords[:4])))
-    return {"name": name, "linkedin": li, "indeed": indeed}
+    # Staffing firms post mostly on Dice; its keyword search also matches the company name.
+    dice = ("https://www.dice.com/jobs?filters.postedDate=ONE&countryCode=US&q="
+            + quote_plus(f'"{name}" ({" OR ".join(keywords[:4])})'))
+    return {"name": name, "linkedin": li, "indeed": indeed, "dice": dice}
 
 
 def why_manual(entry: dict | None, big_state: dict | None) -> str:
@@ -72,30 +76,40 @@ def write_watchlist(path: Path, ranked: list[tuple[dict, dict]], covered: dict[s
     rows = ranked[:top]
     auto = [(c, r) for c, r in rows if c["company_key"] in covered]
     manual = [(c, r) for c, r in rows if c["company_key"] not in covered]
+
+    def split(group):
+        n = sum(company_kind(c) == STAFFING for c, _ in group)
+        return f"{len(group) - n} direct, {n} staffing & consulting"
+
     lines = [f"# Watchlist: top {len(rows)} sponsors of roles like yours", "",
              f"- Searched **automatically** every day: **{len(auto)}** "
              f"({sum(r['relevant_lcas'] for _, r in auto):,} of "
-             f"{sum(r['relevant_lcas'] for _, r in rows):,} similar H-1B LCAs)",
-             f"- Check **by hand**: **{len(manual)}**. Each row has LinkedIn and Indeed searches for "
+             f"{sum(r['relevant_lcas'] for _, r in rows):,} similar H-1B LCAs; {split(auto)})",
+             f"- Check **by hand**: **{len(manual)}** ({split(manual)}). Each row has LinkedIn and Indeed searches for "
              "your titles, posted in the last 24 hours.", "",
              "This list updates every run; companies move to the automatic list as their job boards are found.",
              "To automate one yourself, paste its job-board URL (Greenhouse, Lever, Ashby, SmartRecruiters, "
              "Workable or Workday) into `config/overrides.json`.", "",
              "## Check by hand", "",
-             "| # | Company | Similar roles sponsored | Why not automatic | Search (last 24h) |",
-             "|---|---|---|---|---|"]
+             "| # | Company | Type | Similar roles sponsored | Why not automatic | Search (last 24h) |",
+             "|---|---|---|---|---|---|"]
     for i, (c, r) in enumerate(manual, 1):
         e = boards.get(c["company_key"]) or {}
         big = big_by_key.get(c["company_key"])
         lk = links(c, keywords)
         careers = (big or {}).get("careers_url") or e.get("careers_url") or e.get("website") or ""
+        kind = company_kind(c)
         search = f"[LinkedIn]({lk['linkedin']}) · [Indeed]({lk['indeed']})"
+        if kind == STAFFING:
+            search += f" · [Dice]({lk['dice']})"
         if careers:
             search += f" · [careers]({careers})"
-        lines.append(f"| {i} | {c['employer_name']} | {r['relevant_lcas']} | {why_manual(e, big)} | {search} |")
+        label = "staffing" if kind == STAFFING else "direct"
+        lines.append(f"| {i} | {c['employer_name']} | {label} | {r['relevant_lcas']} | {why_manual(e, big)} | {search} |")
     lines += ["", "<details><summary>Searched automatically "
-              f"({len(auto)})</summary>", "", "| Company | Similar roles sponsored | Read from |", "|---|---|---|"]
-    lines += [f"| {c['employer_name']} | {r['relevant_lcas']} | {covered[c['company_key']]} |" for c, r in auto]
+              f"({len(auto)})</summary>", "", "| Company | Type | Similar roles sponsored | Read from |", "|---|---|---|---|"]
+    lines += [f"| {c['employer_name']} | {'staffing' if company_kind(c) == STAFFING else 'direct'} | "
+              f"{r['relevant_lcas']} | {covered[c['company_key']]} |" for c, r in auto]
     lines += ["", "</details>"]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

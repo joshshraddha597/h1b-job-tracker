@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 165
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -60,4 +60,19 @@ jobs:
         run: |
           git add data reports
           git diff --cached --quiet || git commit -m "Discovery progress $(date -u +%F)"
+          git pull --rebase --autostash && git push
+      - name: Find job platforms with a headless browser
+        # Opens careers pages of top companies not read automatically yet, once each,
+        # to see which hiring platform their JavaScript calls. Optional, like discovery.
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m h1b_tracker detect-platforms --minutes 30
+      - name: Commit platform findings
+        if: always()
+        run: |
+          git add data reports
+          git diff --cached --quiet || git commit -m "Platform detection $(date -u +%F)"
           git pull --rebase --autostash && git push

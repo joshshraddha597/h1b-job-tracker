@@ -675,8 +675,8 @@ def test_watchlist(tmp_path):
                                     {"acme": {"status": "not_found", "careers_url": "https://acme.com/jobs"}}, {})
     text = (tmp_path / "w.md").read_text()
     assert out == {"top": 2, "automatic": 1, "manual": 1}
-    assert "| 1 | ACME SYSTEMS LLC | 9 | careers page found" in text and "f_TPR=r86400" in text
-    assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | 50 | greenhouse |" in text
+    assert "| 1 | ACME SYSTEMS LLC | direct | 9 | careers page found" in text and "f_TPR=r86400" in text
+    assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | direct | 50 | greenhouse |" in text
 
 
 def test_page_reads_are_capped_in_time():
@@ -762,3 +762,97 @@ def test_subsidiaries_link_to_parent_boards():
     assert {"AUDIBLE, INC.", "Annapurna Labs (U.S.) Inc.", "Amazon Advertising LLC"} <= set(cfg["Amazon"])
     assert {"CVS Pharmacy Inc.", "Caremark LLC", "Aetna Resources LLC"} <= set(cfg["CVS Health"])
     assert "EMC CORPORATION" in cfg["Dell"]
+
+
+# ---- headless-browser platform detection (skipped when playwright isn't installed) ----
+
+def _fake_web(pages):
+    """Playwright route handler serving `pages` {url: html}; everything else is an empty 200."""
+    def handler(route):
+        url = route.request.url
+        body = pages.get(url, "")
+        route.fulfill(status=200 if url in pages or "robots.txt" not in url else 404,
+                      content_type="text/html", body=body)
+    return handler
+
+
+def test_browser_finds_platform_loaded_by_javascript(tmp_path):
+    pytest.importorskip("playwright")
+    from playwright.sync_api import sync_playwright
+    from h1b_tracker import browser
+    pages = {
+        # The careers page shows nothing until its script loads the job list from iCIMS.
+        "https://acme.com/careers": "<title>Careers</title><div id=jobs></div><script>"
+            "fetch('https://careers-acme.icims.com/jobs/search?ss=1&in_iframe=1').catch(()=>{});"
+            "</script>",
+        # Second company: no platform on the landing page, a 'Search jobs' link leads to Greenhouse.
+        "https://beta.com/careers": "<a href='/careers/openings'>Search jobs</a>",
+        "https://beta.com/careers/openings": "<body><script>var s=document.createElement('iframe');"
+            "s.src='https://boards.greenhouse.io/embed/job_board?for=betaco';document.body.appendChild(s);</script>",
+    }
+    try:
+        with sync_playwright() as pw:
+            b, ctx = browser.launch(pw)
+            ctx.route("**/*", _fake_web(pages))
+            robots = website._Robots(WebSession({}))
+            r1 = browser.detect(ctx, robots, "https://acme.com/careers", seconds=30)
+            r2 = browser.detect(ctx, robots, "https://beta.com/careers", seconds=30)
+            b.close()
+    except Exception as exc:  # no browser binary on this machine
+        if "Executable doesn't exist" in str(exc):
+            pytest.skip("chromium not installed")
+        raise
+    assert "icims" in r1["platforms"] and "careers-acme.icims.com" in r1["platforms"]["icims"]
+    assert r2["boards"] == [{"ats": "greenhouse", "slug": "betaco"}]
+    assert r2["pages"] == ["https://beta.com/careers", "https://beta.com/careers/openings"]
+
+
+def test_browser_respects_robots_and_picks_targets():
+    from h1b_tracker import browser
+    robots = website._Robots(WebSession({"https://nope.com/robots.txt": "User-agent: *\nDisallow: /\n"}))
+    r = browser.detect(None, robots, "https://nope.com/careers", seconds=5)
+    assert r["robots_blocked"] and not r["pages"]
+    ranked = [{"company_key": k} for k in ("a", "b", "c", "d", "e")]
+    boards = {"a": {"careers_url": "https://a.com/jobs"}, "b": {"website": "b.com"},
+              "c": {"website": "c.com", "browser_checked": "2026-12-01"}, "d": {}}
+    big = {"e": {"careers_url": "https://e.com/careers"}}
+    t = browser.targets(ranked, boards, {"b"}, big, date(2026, 12, 23))
+    assert [(c["company_key"], u) for c, u in t] == [("a", "https://a.com/jobs"), ("e", "https://e.com/careers")]
+
+
+def test_company_kind_from_client_placement(tmp_path):
+    from h1b_tracker import kind
+    over = tmp_path / "types.json"
+    over.write_text(json.dumps({"direct": ["Kforce Inc."], "staffing": []}))
+    assert kind.company_kind({"employer_name": "Compunnel", "client_placement_pct": "99"}, over) == kind.STAFFING
+    assert kind.company_kind({"employer_name": "Google LLC", "client_placement_pct": "0"}, over) == kind.DIRECT
+    assert kind.company_kind({"employer_name": "Beacon Hill", "naics_code": "561320"}, over) == kind.STAFFING
+    assert kind.company_kind({"employer_name": "Acme Staffing LLC"}, over) == kind.STAFFING
+    assert kind.company_kind({"employer_name": "Old Row"}, over) == kind.DIRECT  # column missing
+    # a correction in config/company_types.json wins
+    assert kind.company_kind({"company_key": "kforce", "employer_name": "KFORCE INC.",
+                              "client_placement_pct": "95"}, over) == kind.DIRECT
+
+
+def test_extract_records_client_placement_share():
+    rows = []
+    for i, (emp, sec) in enumerate([("Placer Inc", "Yes"), ("Placer Inc", "No"), ("Placer Inc", "Yes"),
+                                    ("Placer Inc", "Yes"), ("Direct Co", "No")]):
+        rows.append({c: "" for c in extract.COLUMNS} | {
+            "CASE_NUMBER": str(i), "CASE_STATUS": "Certified", "VISA_CLASS": "H-1B", "EMPLOYER_NAME": emp,
+            "JOB_TITLE": "Engineer", "SECONDARY_ENTITY": sec, "TOTAL_WORKER_POSITIONS": "1"})
+    companies = extract.build_companies([pd.DataFrame(rows)])
+    pct = {c["employer_name"]: c["client_placement_pct"] for c in companies}
+    assert pct == {"Placer Inc": 75, "Direct Co": 0}
+
+
+def test_report_splits_direct_and_staffing(tmp_path):
+    jobs = [{"title": "Backend Engineer", "url": "u1", "company": "Stripe", "fit_score": 80, "company_type": "direct"},
+            {"title": "Java Developer", "url": "u2", "company": "Compunnel", "fit_score": 90, "company_type": "staffing"},
+            {"title": "Data Engineer", "url": "u3", "company": "Old", "fit_score": 70}]
+    stats = {"boards": 3, "errors": 0, "jobs": 10, "new_total": 3}
+    (tmp_path / "d").mkdir()
+    text = check.write_outputs(jobs, {}, stats, tmp_path / "r", tmp_path / "d", "2026-12-23")
+    d, s = text.index("## Direct employers (2)"), text.index("## Staffing & consulting (1)")
+    assert d < text.index("Backend Engineer") < text.index("Data Engineer") < s < text.index("Java Developer")
+    assert "1. **90** · [Java Developer]" in text

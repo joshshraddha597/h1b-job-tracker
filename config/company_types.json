@@ -1,0 +1,5 @@
+{
+  "_help": "Each company is labelled automatically: 'staffing' if it places 5% or more of its H-1B workers at client sites (from the LCA data) or is a registered staffing agency; otherwise 'direct'. To correct one, add its employer name (as in data/companies.csv) to the right list.",
+  "direct": [],
+  "staffing": []
+}

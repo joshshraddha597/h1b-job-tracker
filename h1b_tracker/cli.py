@@ -168,6 +168,26 @@ def cmd_daily(a):
         write_coverage(companies)
 
 
+def run_browser_step(companies, minutes: float, top: int = 500) -> dict | None:
+    """Open careers pages of uncovered top-`top` companies in a headless browser."""
+    import time
+    from .browser import run_browser_detection, targets
+    state = _coverage_state(companies)
+    if not state:
+        return None
+    ranked, covered, big_by_key = state
+    boards = load_json(BOARDS, {})
+    todo = targets([c for c, _ in ranked], boards, set(covered), big_by_key, date.today(), top=top)
+    return run_browser_detection(todo, boards, BOARDS, deadline=time.monotonic() + minutes * 60)
+
+
+def cmd_detect_platforms(a):
+    companies = read_companies(COMPANIES)
+    run_browser_step(companies, a.minutes, top=a.top)
+    write_coverage(_companies_by_relevance())
+    _write_watchlist(companies)
+
+
 def cmd_discover_sites(a):
     companies = _companies_by_relevance()
     run_site_discovery(companies, load_json(BOARDS, {}), BOARDS, limit=a.limit, workers=a.workers)
@@ -215,11 +235,10 @@ def cmd_coverage(a):
     _write_watchlist(read_companies(COMPANIES))
 
 
-def _write_watchlist(companies, pairs=None, rel=None):
-    """reports/watchlist.md: top relevant sponsors, automatic vs. by-hand (with search links)."""
+def _coverage_state(companies, pairs=None, rel=None, profile=None):
+    """(ranked [(company, relevant stats)], covered {key: ats}, big_by_key) or None without a profile."""
     from .names import normalize
-    from .watchlist import write_watchlist
-    profile = Profile.load(CONFIG / "profile.json")
+    profile = profile or Profile.load(CONFIG / "profile.json")
     rel = rel if rel is not None else relevant_sponsors(DATA / "company_roles.csv", profile)
     if not rel:
         return None
@@ -243,6 +262,17 @@ def _write_watchlist(companies, pairs=None, rel=None):
             covered.setdefault(k, b["ats"])
     by_key = {c["company_key"]: c for c in companies}
     ranked = [(by_key[k], r) for k, r in sorted(rel.items(), key=lambda kv: -kv[1]["relevant_lcas"]) if k in by_key]
+    return ranked, covered, big_by_key
+
+
+def _write_watchlist(companies, pairs=None, rel=None):
+    """reports/watchlist.md: top relevant sponsors, automatic vs. by-hand (with search links)."""
+    from .watchlist import write_watchlist
+    profile = Profile.load(CONFIG / "profile.json")
+    state = _coverage_state(companies, pairs, rel, profile)
+    if not state:
+        return None
+    ranked, covered, big_by_key = state
     out = write_watchlist(REPORTS / "watchlist.md", ranked, covered, load_json(BOARDS, {}), big_by_key,
                           keywords=profile.data.get("search_keywords"), top=int(profile.data.get("watchlist_size", 500)))
     log.info("Watchlist: %d of top %d searched automatically, %d by hand. See reports/watchlist.md",
@@ -279,6 +309,12 @@ def main(argv=None):
     ds.add_argument("--limit", type=int, default=800)
     ds.add_argument("--workers", type=int, default=16)
     ds.set_defaults(func=cmd_discover_sites)
+
+    bp = sub.add_parser("detect-platforms",
+                        help="Open careers pages of uncovered top companies in a headless browser (needs playwright)")
+    bp.add_argument("--minutes", type=float, default=20, help="Time budget")
+    bp.add_argument("--top", type=int, default=500, help="How many top relevant sponsors to consider")
+    bp.set_defaults(func=cmd_detect_platforms)
 
     cv = sub.add_parser("coverage", help="Summarise coverage of relevant sponsors (reports/coverage.md)")
     cv.set_defaults(func=cmd_coverage)

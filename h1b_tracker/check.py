@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
 from pathlib import Path
 
+from .kind import DIRECT, STAFFING, LABELS as KIND_LABELS, company_kind
 from .ats import CLIENTS, board_id, make_session
 
 log = logging.getLogger(__name__)
@@ -122,6 +123,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
                                  "median_salary": company.get("median_salary", ""),
                                  "wage_levels": company.get("wage_levels", ""),
                                  "h1b_titles": company.get("top_job_titles", ""),
+                                 "company_type": company_kind(company),
                                  "_board": board})
         # Keep recently-closed ids for a while so a briefly-hidden posting isn't "new" again.
         for jid, first in known.items():
@@ -135,7 +137,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60):
 CSV_FIELDS = ["date", "fit_score", "company", "title", "location", "url", "posted", "department", "ats",
               "matched_skills", "description_checked", "relevant_lcas", "relevant_median_salary",
               "relevant_levels", "relevant_titles", "lca_count", "median_salary", "wage_levels",
-              "h1b_titles", "company_key", "id"]
+              "h1b_titles", "company_type", "company_key", "id"]
 DROPPED_FIELDS = ["date", "company", "title", "location", "url", "red_flags", "company_key", "id"]
 
 
@@ -169,6 +171,22 @@ def _company_facts(j: dict) -> str:
     return ""
 
 
+def _job_lines(i: int, j: dict) -> list[str]:
+    loc = f" · {j['location']}" if j.get("location") else ""
+    out = [f"{i}. **{j.get('fit_score', '')}** · [{j['title']}]({j['url']}) — **{j['company']}**{loc}"]
+    notes = []
+    if j.get("matched_skills"):
+        notes.append(f"skills: {j['matched_skills']}")
+    facts = _company_facts(j)
+    if facts:
+        notes.append(facts)
+    if j.get("description_checked") == "no":
+        notes.append("⚠ description not readable, red flags not checked")
+    if notes:
+        out.append(f"   <br>_{' · '.join(notes)}_")
+    return out
+
+
 def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, today: str):
     """new_jobs must already be ranked (best first). stats['dropped'] = jobs removed for red flags."""
     reports_dir.mkdir(parents=True, exist_ok=True)
@@ -191,19 +209,17 @@ def write_outputs(new_jobs, errors, stats, reports_dir: Path, data_dir: Path, to
     if new_jobs:
         lines += ["Ranked by fit score (0–100): skills found in the posting, title, seniority, "
                   "the company's record of sponsoring roles like yours, and location.", ""]
-    for i, j in enumerate(new_jobs, 1):
-        loc = f" · {j['location']}" if j.get("location") else ""
-        lines.append(f"{i}. **{j.get('fit_score', '')}** · [{j['title']}]({j['url']}) — **{j['company']}**{loc}")
-        notes = []
-        if j.get("matched_skills"):
-            notes.append(f"skills: {j['matched_skills']}")
-        facts = _company_facts(j)
-        if facts:
-            notes.append(facts)
-        if j.get("description_checked") == "no":
-            notes.append("⚠ description not readable, red flags not checked")
-        if notes:
-            lines.append(f"   <br>_{' · '.join(notes)}_")
+    for kind in (DIRECT, STAFFING):
+        group = [j for j in new_jobs if (j.get("company_type") or DIRECT) == kind]
+        if not group:
+            continue
+        lines += [f"## {KIND_LABELS[kind]} ({len(group)})", ""]
+        if kind == STAFFING:
+            lines += ["_Firms that place many of their H-1B workers at client sites: often contract or "
+                      "client-placement roles._", ""]
+        for i, j in enumerate(group, 1):
+            lines += _job_lines(i, j)
+        lines.append("")
     if not new_jobs:
         lines.append("No new matching jobs today.")
     if dropped:
