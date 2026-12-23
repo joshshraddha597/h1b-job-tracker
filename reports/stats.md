@@ -1,16 +1,16 @@
 # Job statistics — updated 2026-12-23
 
-All matching jobs found since tracking began: **846** at **136** companies; dropped for red flags: **60**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **850** at **136** companies; dropped for red flags: **61**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 290 | 5 | Full-stack Engineer 4 (55), Full Stack Engineer 4 (11), Full-stack Engineer 5 (11) |
 | Amazon | 125 | 17 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, ML Engineering (3) |
-| Google | 44 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
+| Google | 46 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
 | Apple | 41 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), Machine Learning Engineer - Sensing & Connectivity (2), Platform Engineer - Security (Platform Architecture Team) (2) |
 | JPMorgan Chase | 24 | 0 | AWS Software Engineer III - Backend/Java/Python (2), Lead Software Engineer (2), Sr. Lead Software Engineer-Full Stack/Java/AWS (2) |
 | Oracle | 23 | 2 | Senior Platform Software Engineer (7), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (2) |
-| American Express | 20 | 21 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
+| American Express | 21 | 22 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
 | Base Power, Inc. | 16 | 0 | Forward Deployed Engineer (1), Full Stack Software Engineer, Core Experience (1), Full Stack Software Engineer, Growth (1) |
 | Microsoft | 10 | 0 | Senior Software Engineer (4), Data Engineer II - Data Platform (1), Senior Critical Environment Platform Engineer (1) |
 | NexHealth Inc. | 10 | 0 | Senior Software Engineer, Fullstack, Practice Eng (8), Senior Software Engineer, Fullstack, Practice Engineer (1), Software Engineer - API (1) |

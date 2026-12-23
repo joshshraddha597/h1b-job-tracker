@@ -73,7 +73,7 @@
  },
  "Atlassian": {
   "board": null,
-  "careers_url": "https://careers-americas.icims.com/jobs/search",
+  "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
   "checked": "2026-12-23",
   "status": "not_covered"
  },
@@ -106,10 +106,13 @@
   "status": "unverified"
  },
  "Bloomberg": {
-  "board": null,
-  "careers_url": "https://bloomberg.avature.net/careers",
+  "board": {
+   "ats": "avature",
+   "url": "https://bloomberg.avature.net/careers"
+  },
   "checked": "2026-12-23",
-  "status": "not_covered"
+  "sample_job": "Enterprise Services - FXGO Tradedesk, Client Services Specialist - Singapore",
+  "status": "ok"
  },
  "CVS Health": {
   "board": {
@@ -149,13 +152,13 @@
  },
  "Charles Schwab": {
   "board": null,
-  "careers_url": "https://career-schwab.icims.com/jobs/search",
+  "careers_url": "https://www.schwabjobs.com/",
   "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
-  "careers_url": "https://careers-charter.icims.com/jobs/search",
+  "careers_url": "https://jobs.spectrum.com/",
   "checked": "2026-12-23",
   "status": "not_covered"
  },
@@ -190,10 +193,14 @@
   "status": "ok"
  },
  "Cognizant": {
-  "board": null,
-  "careers_url": "https://careers.cognizant.com/global-en/jobs/",
+  "board": {
+   "ats": "sitemap",
+   "match": "/us-en/jobs/",
+   "url": "https://careers.cognizant.com/sitemap.xml"
+  },
   "checked": "2026-12-23",
-  "status": "not_covered"
+  "sample_job": "Computer Science Information Technology Graduate",
+  "status": "ok"
  },
  "Comcast": {
   "board": null,
@@ -220,14 +227,17 @@
   "status": "unverified"
  },
  "Deloitte": {
-  "board": null,
-  "careers_url": "https://apply.deloitte.com/",
+  "board": {
+   "ats": "avature",
+   "url": "https://apply.deloitte.com/careers"
+  },
   "checked": "2026-12-23",
-  "status": "not_covered"
+  "sample_job": "Lead AI & Solution Architect",
+  "status": "ok"
  },
  "Docusign": {
   "board": null,
-  "careers_url": "https://hubcareers-docusign.icims.com/jobs/search",
+  "careers_url": "https://careers.docusign.com/",
   "checked": "2026-12-23",
   "status": "not_covered"
  },
@@ -241,10 +251,15 @@
   "status": "ok"
  },
  "Ernst & Young": {
-  "board": null,
-  "careers_url": "https://careers.ey.com/",
+  "board": {
+   "ats": "sitemap",
+   "match": "/job/",
+   "max_jobs": 15000,
+   "url": "https://careers.ey.com/sitemap.xml"
+  },
   "checked": "2026-12-23",
-  "status": "not_covered"
+  "sample_job": "Sydney Senior Consultant Corporate Tax Nsw 2000",
+  "status": "ok"
  },
  "Expedia": {
   "board": {
@@ -420,10 +435,14 @@
   "status": "ok"
  },
  "Meta": {
-  "board": null,
-  "careers_url": "https://www.metacareers.com/jobs",
+  "board": {
+   "ats": "sitemap",
+   "match": "/job_details/",
+   "url": "https://www.metacareers.com/jobsearch/sitemap.xml"
+  },
   "checked": "2026-12-23",
-  "status": "not_covered"
+  "sample_job": "",
+  "status": "ok"
  },
  "Microsoft": {
   "board": {
@@ -633,7 +652,7 @@
  },
  "UnitedHealth / Optum": {
   "board": null,
-  "careers_url": "https://uhg.taleo.net/careersection/10000/jobsearch.ftl",
+  "careers_url": "https://careers.unitedhealthgroup.com/",
   "checked": "2026-12-23",
   "status": "not_covered"
  },
