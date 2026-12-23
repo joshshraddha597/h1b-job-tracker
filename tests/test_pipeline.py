@@ -1,4 +1,5 @@
 from pathlib import Path
+import time
 import json
 from datetime import date
 
@@ -691,3 +692,73 @@ def test_page_reads_are_capped_in_time():
     start = time.monotonic()
     body = website._read_capped(Trickle("https://slow.example/"), seconds=0.3)
     assert 0 < len(body) < 20 and time.monotonic() - start < 2
+
+
+def test_page_parser_is_linear_on_unclosed_links():
+    # The old regex took seconds (and minutes on 1.5 MB pages) on unclosed <a> tags.
+    page = ("<a href='/careers'>Careers " + "y" * 60) * 20000  # ~1.7 MB, no </a>
+    t = time.monotonic()
+    boards, others, careers = website._scan("https://acme.com/", page)
+    assert time.monotonic() - t < 5
+    assert careers == ["https://acme.com/careers"]
+
+
+def test_page_parser_reads_title_site_name_and_link_text():
+    html = ('<html><head><title>Acme &amp; Co | Home</title>'
+            '<meta property="og:site_name" content="Acme Robotics"></head>'
+            '<body><a href="/about">About</a><a class="x" href="/x#top"><span>Join our team</span></a>'
+            '<a href="#main">Skip</a></body></html>')
+    page = website._parse(html)
+    assert page.title == "Acme & Co | Home" and page.site_name == "Acme Robotics"
+    assert page.links == [("/about", "About"), ("/x", "Join our team")]
+    assert website._scan("https://acme.com/", html)[2] == ["https://acme.com/x"]
+    assert website._is_company_site(html, {"employer_name": "Acme Robotics Inc", "trade_name": ""})
+
+
+def test_slow_company_stops_at_its_budget_and_is_retried_once():
+    class Slow(WebSession):
+        def get(self, url, **kw):
+            time.sleep(0.4)
+            return super().get(url, **kw)
+    pages = {f"https://{d}/": "<title>Other</title>" for d in
+             website.domain_candidates({"employer_name": "Slowpoke Analytics LLC", "trade_name": ""})}
+    company = {"employer_name": "Slowpoke Analytics LLC", "trade_name": "", "company_key": "slow"}
+    t = time.monotonic()
+    r = website.site_discover(Slow(pages), company, seconds=1)
+    assert time.monotonic() - t < 2.5 and r["timed_out"] and r["status"] == "not_found"
+
+
+def test_site_discovery_run_ends_on_time_even_if_a_site_hangs(tmp_path, monkeypatch):
+    companies = [{"employer_name": f"Co {i}", "trade_name": "", "company_key": f"c{i}"} for i in range(4)]
+    boards = {c["company_key"]: {"status": "not_found"} for c in companies}
+    calls = {"n": 0}
+
+    def fake(session, c, seconds=60):
+        calls["n"] += 1
+        if c["company_key"] == "c0":
+            time.sleep(30)  # hangs past every limit
+        if c["company_key"] == "c1":
+            return {"status": "not_found", "timed_out": True}
+        return {"status": "not_found", "website": "co.com", "timed_out": False}
+
+    monkeypatch.setattr(website, "site_discover", fake)
+    path = tmp_path / "boards.json"
+    t = time.monotonic()
+    website.run_site_discovery(companies, boards, path, limit=10, workers=4, today=date(2026, 12, 23),
+                               deadline=time.monotonic() + 1.5)
+    assert time.monotonic() - t < 3
+    assert "site_checked" not in boards["c0"]  # abandoned: retried next run
+    assert boards["c1"]["site_timeouts"] == 1 and "site_checked" not in boards["c1"]
+    assert boards["c2"]["site_checked"] == "2026-12-23" and boards["c2"]["website"] == "co.com"
+    # a second time-out marks it checked so it can't block the queue forever
+    website.run_site_discovery(companies[1:2], boards, path, limit=10, workers=1, today=date(2026, 12, 23),
+                               deadline=time.monotonic() + 5)
+    assert boards["c1"]["site_timeouts"] == 2 and boards["c1"]["site_checked"] == "2026-12-23"
+    assert json.loads(path.read_text())["c2"]["site_checked"] == "2026-12-23"
+
+
+def test_subsidiaries_link_to_parent_boards():
+    cfg = {e["name"]: e["employers"] for e in json.load(open(Path(__file__).parent.parent / "config" / "big_employers.json"))["employers"]}
+    assert {"AUDIBLE, INC.", "Annapurna Labs (U.S.) Inc.", "Amazon Advertising LLC"} <= set(cfg["Amazon"])
+    assert {"CVS Pharmacy Inc.", "Caremark LLC", "Aetna Resources LLC"} <= set(cfg["CVS Health"])
+    assert "EMC CORPORATION" in cfg["Dell"]

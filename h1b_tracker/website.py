@@ -16,10 +16,12 @@ from __future__ import annotations
 
 import html as _html
 import logging
-import time
+import queue
 import re
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import threading
+import time
 from datetime import date, timedelta
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -33,6 +35,8 @@ log = logging.getLogger(__name__)
 TIMEOUT = 8
 MAX_BYTES = 1_500_000
 PAGE_SECONDS = 20  # wall-clock cap per page: TIMEOUT alone doesn't stop a server trickling bytes
+COMPANY_SECONDS = 60  # wall-clock budget per company; requests stop once it is spent
+MAX_TIMEOUTS = 2  # a company that runs out of time this many times is marked checked anyway
 
 
 def _read_capped(r, max_bytes: int = MAX_BYTES, seconds: float = PAGE_SECONDS) -> bytes:
@@ -63,10 +67,67 @@ _OTHER_RE = {k: re.compile(v, re.I) for k, v in OTHER_ATS.items()}
 _PARKED = re.compile(r"domain (?:is )?for sale|buy this domain|parked free|hugedomains|sedo\.com|dan\.com|"
                      r"godaddy\.com/domainsearch|this domain may be for sale|afternic", re.I)
 _CAREER_LINK = re.compile(r"career|jobs|join[- ]?us|join[- ]our[- ]team|work[- ]with[- ]us|opportunit|hiring|openings", re.I)
-_HREF = re.compile(r"""<a\b[^>]*?href\s*=\s*["']([^"'#]+)["'][^>]*>(.*?)</a>""", re.I | re.S)
 _ANY_URL = re.compile(r"""https?://[^\s"'<>\\)]+""", re.I)
-_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
-_SITE_NAME = re.compile(r"""<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)""", re.I)
+
+
+class _Page(HTMLParser):
+    """Links (href, text), <title> and og:site_name, in one pass.
+
+    Replaces regexes whose run time grew with the square of the page size on pages with
+    unclosed <a> tags; this parser's run time grows linearly with the page."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self.title = self.site_name = ""
+        self._a: list | None = None
+        self._in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._close_a()
+            href = dict(attrs).get("href") or ""
+            if href and not href.startswith("#"):
+                self._a = [href.split("#")[0], []]
+        elif tag == "title" and not self.title:
+            self._in_title = True
+        elif tag == "meta":
+            a = dict(attrs)
+            if (a.get("property") or "").lower() == "og:site_name" and not self.site_name:
+                self.site_name = a.get("content") or ""
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self._close_a()
+        elif tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._a is not None and sum(map(len, self._a[1])) < 300:
+            self._a[1].append(data)
+        if self._in_title and len(self.title) < 300:
+            self.title += data
+
+    def _close_a(self):
+        if self._a is not None:
+            self.links.append((self._a[0], " ".join(self._a[1])))
+            self._a = None
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self._close_a()
+
+
+def _parse(html: str) -> _Page:
+    page = _Page()
+    try:
+        page.feed(html)
+        page.close()
+    except Exception:  # malformed markup: keep whatever was parsed so far
+        page._close_a()
+    return page
 
 
 def domain_candidates(company: dict) -> list[str]:
@@ -92,18 +153,20 @@ def _key_words(company: dict) -> set[str]:
 
 
 class _Robots:
-    def __init__(self, session):
-        self.session, self.cache = session, {}
+    def __init__(self, session, deadline: float | None = None):
+        self.session, self.cache, self.deadline = session, {}, deadline
 
     def allowed(self, url: str) -> bool:
         u = urlparse(url)
         base = f"{u.scheme}://{u.netloc}"
         if base not in self.cache:
+            if _left(self.deadline) <= 0:
+                return False
             rp = RobotFileParser()
             try:
                 r = self.session.get(base + "/robots.txt", timeout=TIMEOUT, stream=True)
                 ok = r.status_code == 200
-                text = _read_capped(r, 500_000, 10).decode(r.encoding or "utf-8", "replace")
+                text = _read_capped(r, 500_000, min(10, _left(self.deadline))).decode(r.encoding or "utf-8", "replace")
                 rp.parse(text.splitlines() if ok else [])
             except Exception:
                 rp.parse([])
@@ -111,8 +174,12 @@ class _Robots:
         return self.cache[base].can_fetch(USER_AGENT, url)
 
 
+def _left(deadline: float | None) -> float:
+    return float("inf") if deadline is None else deadline - time.monotonic()
+
+
 def _get_html(session, robots: _Robots, url: str) -> tuple[str, str] | None:
-    if not robots.allowed(url):
+    if _left(robots.deadline) <= 0 or not robots.allowed(url):
         return None
     try:
         r = session.get(url, timeout=TIMEOUT, allow_redirects=True, stream=True,
@@ -120,22 +187,24 @@ def _get_html(session, robots: _Robots, url: str) -> tuple[str, str] | None:
         if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
             r.close()
             return None
-        body = _read_capped(r).decode(r.encoding or "utf-8", "replace")
+        body = _read_capped(r, seconds=min(PAGE_SECONDS, _left(robots.deadline))).decode(
+            r.encoding or "utf-8", "replace")
         return r.url, body
     except Exception:
         return None
 
 
-def _is_company_site(html: str, company: dict) -> bool:
+def _is_company_site(html: str, company: dict, page: _Page | None = None) -> bool:
     if _PARKED.search(html[:20000]):
         return False
-    m, s = _TITLE.search(html), _SITE_NAME.search(html)
-    label = " ".join(_html.unescape(x.group(1)) for x in (m, s) if x)
+    page = page or _parse(html)
+    label = f"{page.title} {page.site_name}"
     return bool(_key_words(company) & set(tokens(label)))
 
 
-def _scan(page_url: str, html: str) -> tuple[list[dict], set[str], list[str]]:
+def _scan(page_url: str, html: str, page: _Page | None = None) -> tuple[list[dict], set[str], list[str]]:
     """Readable boards, other platforms, and careers links found on a page."""
+    page = page or _parse(html)
     boards, others, careers = [], set(), []
     for url in _ANY_URL.findall(html):
         url = _html.unescape(url)
@@ -145,9 +214,8 @@ def _scan(page_url: str, html: str) -> tuple[list[dict], set[str], list[str]]:
     for name, rx in _OTHER_RE.items():
         if rx.search(html):
             others.add(name)
-    for href, text in _HREF.findall(html):
-        href = _html.unescape(href.strip())
-        label = re.sub(r"<[^>]+>", " ", text)
+    for href, label in page.links:
+        href = href.strip()
         if _CAREER_LINK.search(label) or _CAREER_LINK.search(urlparse(href).path or ""):
             full = urljoin(page_url, href)
             b = parse_board_url(full)
@@ -158,16 +226,27 @@ def _scan(page_url: str, html: str) -> tuple[list[dict], set[str], list[str]]:
     return boards, others, careers
 
 
-def site_discover(session, company: dict) -> dict:
-    robots = _Robots(session)
+def site_discover(session, company: dict, seconds: float = COMPANY_SECONDS) -> dict:
+    deadline = time.monotonic() + seconds
+    robots = _Robots(session, deadline)
     result = {"status": "not_found", "boards": [], "website": "", "careers_url": "", "ats_seen": []}
+    try:
+        return _site_discover(session, company, robots, result)
+    finally:
+        result["timed_out"] = _left(deadline) <= 0 and result["status"] != "found"
+
+
+def _site_discover(session, company: dict, robots: _Robots, result: dict) -> dict:
     for domain in domain_candidates(company):
         got = _get_html(session, robots, f"https://www.{domain}/") or _get_html(session, robots, f"https://{domain}/")
-        if not got or not _is_company_site(got[1], company):
+        if not got:
+            continue
+        home_page = _parse(got[1])
+        if not _is_company_site(got[1], company, home_page):
             continue
         home_url, home = got
         result["website"] = urlparse(home_url).netloc
-        boards, others, careers = _scan(home_url, home)
+        boards, others, careers = _scan(home_url, home, home_page)
         # Same-site careers pages first; external ones (e.g. a hosted jobs page) next.
         site = urlparse(home_url).netloc.removeprefix("www.")
         careers.sort(key=lambda u: (site not in (urlparse(u).netloc or ""), len(u)))
@@ -190,6 +269,8 @@ def site_discover(session, company: dict) -> dict:
                         others |= o3
         result["ats_seen"] = sorted(others)
         for board in boards:
+            if _left(robots.deadline) <= 0:
+                break
             try:
                 hit = verify(session, board)
             except Exception:
@@ -201,6 +282,44 @@ def site_discover(session, company: dict) -> dict:
                 break
         return result  # right site found: don't try other domain guesses
     return result
+
+
+def _run_bounded(fn, items: list, workers: int, end: float):
+    """Yield (item, fn(item) or None on error) as results arrive, until `end` (monotonic).
+
+    Uses daemon threads, so work still running at `end` is abandoned rather than awaited."""
+    tasks: queue.Queue = queue.Queue()
+    results: queue.Queue = queue.Queue()
+    for item in items:
+        tasks.put(item)
+    stop = threading.Event()
+
+    def worker():
+        while not stop.is_set():
+            try:
+                item = tasks.get_nowait()
+            except queue.Empty:
+                return
+            try:
+                out = fn(item)
+            except Exception as exc:
+                log.debug("site discovery failed: %s", exc)
+                out = None
+            results.put((item, out))
+
+    for _ in range(min(workers, len(items))):
+        threading.Thread(target=worker, daemon=True).start()
+    try:
+        for _ in range(len(items)):
+            left = end - time.monotonic()
+            if left <= 0:
+                return
+            try:
+                yield results.get(timeout=min(left, 3600))
+            except queue.Empty:
+                return
+    finally:
+        stop.set()
 
 
 def run_site_discovery(companies: list[dict], boards: dict, boards_path: Path, *, limit: int,
@@ -215,33 +334,35 @@ def run_site_discovery(companies: list[dict], boards: dict, boards_path: Path, *
     if not todo:
         return boards
     log.info("Checking company websites for %d companies", len(todo))
-    session = make_session()
-    found = sites = 0
-    done = 0
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for start in range(0, len(todo), workers * 2):
-            if deadline and time.monotonic() > deadline:
-                log.info("  time budget used up after %d websites; continuing next run", done)
-                break
-            futures = {pool.submit(site_discover, session, c): c for c in todo[start:start + workers * 2]}
-            for fut in as_completed(futures):
-                c = futures[fut]
-                entry = boards[c["company_key"]]
-                done += 1
-                try:
-                    res = fut.result()
-                except Exception as exc:
-                    log.debug("site discovery failed for %s: %s", c["employer_name"], exc)
-                    continue
-                entry["site_checked"] = today.isoformat()
-                for k in ("website", "careers_url", "ats_seen"):
-                    if res.get(k):
-                        entry[k] = res[k]
-                sites += bool(res.get("website"))
-                if res["status"] == "found":
-                    entry.update(status="found", boards=res["boards"])
-                    found += 1
+    session = make_session(retries=1)  # the per-company budget, not retries, bounds slow sites
+    found = sites = timeouts = done = 0
+    end = deadline or float("inf")
+    # Background (daemon) threads: if a site ever hangs past every limit, the run still ends
+    # on time instead of waiting for it, and that company is simply retried next run.
+    for c, res in _run_bounded(lambda c: site_discover(session, c), todo, workers, end):
+        entry = boards[c["company_key"]]
+        done += 1
+        if res is None:
+            continue
+        if res.get("timed_out"):
+            timeouts += 1
+            entry["site_timeouts"] = entry.get("site_timeouts", 0) + 1
+            if entry["site_timeouts"] < MAX_TIMEOUTS:
+                continue  # ran out of time: try again next run
+        entry["site_checked"] = today.isoformat()
+        for k in ("website", "careers_url", "ats_seen"):
+            if res.get(k):
+                entry[k] = res[k]
+        sites += bool(res.get("website"))
+        if res["status"] == "found":
+            entry.update(status="found", boards=res["boards"])
+            found += 1
+        if done % 50 == 0:
             save_json(boards_path, boards)
+            log.info("  %d websites visited, %d boards found", done, found)
+    if done < len(todo):
+        log.info("  time budget used up after %d of %d websites; continuing next run", done, len(todo))
     save_json(boards_path, boards)
-    log.info("Websites: identified %d of %d visited, found readable job boards for %d", sites, done, found)
+    log.info("Websites: identified %d of %d visited, found readable job boards for %d (%d ran out of time)",
+             sites, done, found, timeouts)
     return boards

@@ -45,10 +45,10 @@ def html_to_text(html: str) -> str:
     return re.sub(r"[ \t\xa0]+", " ", text).strip()
 
 
-def make_session() -> requests.Session:
+def make_session(retries: int = 2) -> requests.Session:
     s = requests.Session()
     s.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
-    adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=2)
+    adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32, max_retries=retries)
     s.mount("https://", adapter)
     return s
 

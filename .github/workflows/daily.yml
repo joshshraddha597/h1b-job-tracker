@@ -46,6 +46,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Daily job check $(date -u +%F)"
           git pull --rebase --autostash && git push
       - name: Extend coverage (discover more job boards)
+        # Optional extra: the job check above is what matters, so a problem here
+        # is shown as a warning on the run instead of failing it.
+        continue-on-error: true
         env:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}

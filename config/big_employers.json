@@ -7,7 +7,10 @@
         "Amazon.com Services LLC",
         "Amazon Web Services, Inc.",
         "Amazon Development Center U.S., Inc.",
-        "Amazon Data Services, Inc"
+        "Amazon Data Services, Inc",
+        "Amazon Advertising LLC",
+        "AUDIBLE, INC.",
+        "Annapurna Labs (U.S.) Inc."
       ],
       "boards": [
         {
@@ -244,7 +247,10 @@
     {
       "name": "CVS Health",
       "employers": [
-        "CVS Shared Services Resources LLC"
+        "CVS Shared Services Resources LLC",
+        "CVS Pharmacy Inc.",
+        "Caremark LLC",
+        "Aetna Resources LLC"
       ],
       "boards": [
         {
@@ -288,7 +294,9 @@
     {
       "name": "Qualcomm",
       "employers": [
-        "Qualcomm Technologies, Inc."
+        "Qualcomm Technologies, Inc.",
+        "Qualcomm Innovation Center, Inc.",
+        "Qualcomm Atheros, Inc."
       ],
       "boards": [
         {
@@ -408,7 +416,8 @@
       "employers": [
         "Deloitte Consulting LLP",
         "Deloitte & Touche LLP",
-        "Deloitte Tax LLP"
+        "Deloitte Tax LLP",
+        "Deloitte Services LP"
       ],
       "boards": [],
       "careers_url": "https://apply.deloitte.com/"
@@ -425,7 +434,8 @@
       "name": "Goldman Sachs",
       "employers": [
         "GOLDMAN SACHS & CO. LLC",
-        "GOLDMAN SACHS SERVICES LLC"
+        "GOLDMAN SACHS SERVICES LLC",
+        "GOLDMAN SACHS BANK USA"
       ],
       "boards": [],
       "careers_url": "https://higher.gs.com/results"
@@ -752,7 +762,8 @@
       "name": "Dell",
       "employers": [
         "DELL PRODUCTS L.P.",
-        "Dell USA L.P."
+        "Dell USA L.P.",
+        "EMC CORPORATION"
       ],
       "boards": [
         {

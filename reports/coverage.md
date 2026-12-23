@@ -1,16 +1,16 @@
 # Coverage of relevant H-1B sponsors
 
 - Companies in scope: **15027**
-- Job board found: **551** · no board found yet: 4103 · errors: 17 · not yet probed: 10356
+- Job board found: **1331** · no board found yet: 9813 · errors: 1 · not yet probed: 3882
 - Company website identified: 428
-- Big employers with a working career-site fetcher: 13
+- Big employers with a working career-site fetcher: 50
 
 ## Job boards in use (readable)
 
-- greenhouse: 247
-- smartrecruiters: 142
-- ashby: 121
-- lever: 34
+- greenhouse: 535
+- ashby: 432
+- smartrecruiters: 246
+- lever: 111
 - workday: 7
 
 ## Other hiring platforms seen on careers pages (no fetcher yet)

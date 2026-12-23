@@ -78,7 +78,7 @@ Companies with no board found are probed again after 30 days.
 
 ### Company-website step (free, on by default)
 
-For companies still without a board, the daily run visits up to 800 company websites, most relevant sponsors first. For each one it:
+For companies still without a board, the daily run visits up to 1,500 company websites, most relevant sponsors first. For each one it:
 
 1. Guesses the domain from the name.
 2. Confirms the page title contains a distinctive word from the company name, and rejects parked or for-sale domains.
@@ -87,6 +87,7 @@ For companies still without a board, the daily run visits up to 800 company webs
 
 Other hiring platforms it sees (iCIMS, Taleo, SuccessFactors, and so on) are recorded, and `reports/coverage.md` counts them. That shows which fetchers are worth building next.
 It honours robots.txt, identifies itself as `h1b-job-tracker`, and makes a few requests per company.
+Each company gets at most 60 seconds (each page at most 20). A company that runs out of time is retried on the next run; after a second time-out it is marked checked, so one slow site can't hold up the rest. The step also stops at its overall time budget, and its result never fails the daily run: the job check that runs before it is what matters.
 Run it by hand with `python -m h1b_tracker discover-sites --limit 800`. `python -m h1b_tracker coverage` prints the summary.
 
 ### Google search step (optional, paid)
