@@ -1,52 +1,52 @@
 # Coverage of relevant H-1B sponsors
 
 - Companies in scope: **15027**
-- Job board found: **1956** · no board found yet: 13071 · errors: 0 · not yet probed: 0
-- Company website identified: 4201
+- Job board found: **2041** · no board found yet: 12986 · errors: 0 · not yet probed: 0
+- Company website identified: 4890
 - Big employers with a working career-site fetcher: 55
 
 ## Job boards in use (readable)
 
-- greenhouse: 704
-- ashby: 631
-- smartrecruiters: 298
-- lever: 166
-- workday: 113
+- greenhouse: 719
+- ashby: 637
+- smartrecruiters: 299
+- workday: 174
+- lever: 167
 - sitemap: 24
-- workable: 13
+- workable: 14
 - phenom: 7
 
 ## Other hiring platforms seen on careers pages (no fetcher yet)
 
-- icims: 53
-- adp: 51
-- phenom: 41
-- successfactors: 41
-- ukg: 40
-- ceipal: 35
-- linkedin-only: 33
-- bamboohr: 22
-- jobvite: 21
-- zoho: 20
-- dayforce: 17
+- adp: 62
+- icims: 59
+- successfactors: 57
+- ukg: 48
+- phenom: 47
+- linkedin-only: 40
+- ceipal: 38
+- bamboohr: 28
+- jobvite: 26
+- dayforce: 23
+- zoho: 22
+- rippling: 20
+- indeed-only: 19
+- jobdiva: 18
+- paylocity: 18
 - avature: 15
-- jobdiva: 15
-- rippling: 15
-- indeed-only: 13
-- radancy: 12
-- paylocity: 12
-- pinpoint: 12
-- breezy: 11
-- gem: 11
-- jazzhr: 10
-- paycor: 6
-- eightfold: 5
-- teamtailor: 5
-- cornerstone: 5
-- dice-only: 4
-- taleo: 3
+- radancy: 15
+- jazzhr: 15
+- pinpoint: 13
+- breezy: 13
+- gem: 12
+- paycor: 10
+- eightfold: 8
+- teamtailor: 7
+- taleo: 7
+- cornerstone: 6
+- dice-only: 5
 - bullhorn: 2
-- brassring: 1
+- brassring: 2
 - jibe: 1
 - jobscore: 1
 - recruiterflow: 1
