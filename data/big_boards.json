@@ -74,7 +74,7 @@
  "Atlassian": {
   "board": null,
   "careers_url": "https://careers-americas.icims.com/jobs/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -99,7 +99,7 @@
  },
  "Barclays": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
    "workday:https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays": "HTTPError: 429 Client Error: Too Many Requests for url: https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs"
   },
@@ -108,7 +108,7 @@
  "Bloomberg": {
   "board": null,
   "careers_url": "https://bloomberg.avature.net/careers",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "CVS Health": {
@@ -134,7 +134,7 @@
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Capital One": {
@@ -150,13 +150,13 @@
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://career-schwab.icims.com/jobs/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://careers-charter.icims.com/jobs/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -192,20 +192,20 @@
  "Cognizant": {
   "board": null,
   "careers_url": "https://careers.cognizant.com/global-en/jobs/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Comcast": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
-   "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
+   "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
   "status": "unverified"
  },
  "Cummins": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
    "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
@@ -213,22 +213,22 @@
  },
  "Dell": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
-   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
+   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
   "status": "unverified"
  },
  "Deloitte": {
   "board": null,
   "careers_url": "https://apply.deloitte.com/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Docusign": {
   "board": null,
   "careers_url": "https://hubcareers-docusign.icims.com/jobs/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -243,7 +243,7 @@
  "Ernst & Young": {
   "board": null,
   "careers_url": "https://careers.ey.com/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Expedia": {
@@ -309,7 +309,7 @@
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Google": {
@@ -325,7 +325,7 @@
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -360,13 +360,13 @@
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Intel": {
@@ -381,9 +381,9 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
-   "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 429 Client Error: Too Many Requests for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
+   "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 401 Client Error: Unauthorized for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
   "status": "unverified"
  },
@@ -422,7 +422,7 @@
  "Meta": {
   "board": null,
   "careers_url": "https://www.metacareers.com/jobs",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Microsoft": {
@@ -478,7 +478,7 @@
  },
  "Netflix": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
    "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
@@ -601,24 +601,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -628,13 +628,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://uhg.taleo.net/careersection/10000/jobsearch.ftl",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Visa": {
@@ -649,9 +649,9 @@
  },
  "Walmart": {
   "board": null,
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "errors": {
-   "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
+   "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 429 Client Error: Too Many Requests for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
   "status": "unverified"
  },
@@ -668,7 +668,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "status": "not_covered"
  },
  "Workday": {
