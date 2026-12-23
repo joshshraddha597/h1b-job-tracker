@@ -8,6 +8,8 @@ A "board" is a dict like {"ats": "greenhouse", "slug": "stripe"} or, for Workday
 """
 from __future__ import annotations
 
+import time
+
 import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -282,6 +284,8 @@ class Workday:
             offset += 20
             if not postings or offset >= total:
                 break
+            if board.get("_page_pause"):
+                time.sleep(board["_page_pause"])
         return jobs
 
 

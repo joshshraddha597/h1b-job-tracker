@@ -45,6 +45,7 @@ reads the ~50 Workday sites and pushes the results to the repo
    powershell -ExecutionPolicy Bypass -File scripts\windows\run_workday.ps1
    ```
 
+   It takes 20–40 minutes: it pauses between pages so Workday doesn't turn it away.
    The last lines should say `Workday from this computer: NN of MM sites read` and `Done`.
    On GitHub, a new commit "Workday sites read from my computer …" appears, and the
    **Daily job check** run starts under the Actions tab.
@@ -58,6 +59,41 @@ reads the ~50 Workday sites and pushes the results to the repo
 7. Recommended: **Settings → System → Power & battery → Screen and sleep**, and in
    **Control Panel → Power Options → Change plan settings → Change advanced power settings →
    Sleep → Allow wake timers**, set *Plugged in* to **Enable**.
+
+## If the push fails ("Invalid username or token")
+
+Windows has an old or wrong GitHub sign-in saved, so the sign-in window never opens.
+Sign in as the account that owns the repo, or one with write access to it.
+
+1. Forget the saved sign-in and make sure Git uses the sign-in helper:
+
+   ```powershell
+   "protocol=https`nhost=github.com`n" | git credential reject
+   git config --global credential.helper manager
+   ```
+
+2. Push again. A GitHub sign-in window (or browser tab) should open; approve it:
+
+   ```powershell
+   git push
+   ```
+
+3. If no window opens, use a token instead. On GitHub: **Settings → Developer settings →
+   Personal access tokens → Fine-grained tokens → Generate new token**. Pick *Only select
+   repositories* → this repo, and under *Repository permissions* set **Contents: Read and
+   write**. Set the expiry as long as you like (up to a year). Copy the token, then run
+   `git push`: when asked, the username is your GitHub username and the password is the
+   token. Windows remembers it, so the scheduled task can push on its own afterwards.
+
+A failed push loses nothing: the commit stays on your PC and goes up with the next run.
+
+## Sites that refuse programs
+
+A few employers (Walmart, Comcast, Dell, Cummins, Netflix, Intuit at last check) put their
+Workday job feed behind bot protection that turns away any program, even from a home
+connection: the log shows them as `BLOCKED`. The tracker doesn't try to get around that.
+It skips them for 7 days, then tries again, and the daily email keeps them on the
+check-by-hand list. Sites that only say "too many requests" (429) are waited out and retried.
 
 ## Checking on it
 

@@ -1,4 +1,5 @@
 from pathlib import Path
+import requests
 import time
 import json
 from datetime import date
@@ -1105,3 +1106,40 @@ def test_sitemap_with_untitled_addresses_leaves_titles_blank():
     jobs = ats.fetch_board(SiteSession(pages), {"ats": "sitemap", "url": "https://c.com/sitemap.xml",
                                                 "match": "/job_details/"})
     assert len(jobs) == 10 and all(j.title == "" for j in jobs)
+
+
+def test_local_workday_waits_out_429_and_skips_sites_that_refuse(tmp_path, monkeypatch):
+    def http_error(code):
+        resp = requests.Response()
+        resp.status_code = code
+        return requests.HTTPError(f"{code} Client Error", response=resp)
+
+    calls = []
+    answers = {"busy": [429, 429, 429, "ok"], "slow": [429, "ok"], "wall": [422]}
+
+    def fake_fetch(session, b, max_jobs=2000):
+        name = b["url"].rsplit("/", 1)[-1]
+        calls.append(name)
+        assert b["_page_pause"] == 0
+        a = answers[name].pop(0) if len(answers[name]) > 1 else answers[name][0]
+        if a != "ok":
+            raise http_error(a)
+        return [ats.Job("R1", "Engineer", "", "u")]
+    monkeypatch.setattr(ats.CLIENTS["workday"], "fetch", fake_fetch)
+    monkeypatch.setattr(local.time, "sleep", lambda s: None)
+    targets = [({"company_key": n, "employer_name": n}, [{"ats": "workday", "url": f"https://x.wd1.myworkdayjobs.com/{n}"}])
+               for n in ("busy", "slow", "wall")]
+    out = tmp_path / "workday.json"
+    data = local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0)
+    st = {s["employer_name"]: s["status"] for s in data["sites"].values()}
+    # slow: one 429 waited out; busy: three 429s, then read in the end-of-run pass; wall: refuses programs
+    assert st == {"busy": "ok", "slow": "ok", "wall": "blocked"}
+    assert calls.count("wall") == 1  # not retried
+    calls.clear()
+    local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0)
+    assert "wall" not in calls  # skipped for a week
+    from datetime import datetime, timedelta, timezone
+    calls.clear()
+    local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0,
+                    now=datetime.now(timezone.utc) + timedelta(days=8))
+    assert "wall" in calls  # tried again after a week

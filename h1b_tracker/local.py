@@ -43,20 +43,74 @@ def workday_targets(pairs: list[tuple[dict, dict]], big_config: Path) -> list[tu
     return out
 
 
+PAGE_PAUSE = 1.0     # seconds between pages of one site
+BACKOFF = (60, 180)  # waits after Workday answers 429 (too many requests), then retry the site
+COOLDOWN = 300       # wait before the end-of-run retry of sites that still got 429
+BLOCK_DAYS = 7       # sites that refuse programs outright (422/401/403) are skipped this long
+
+
+def _status(exc: Exception) -> int | None:
+    resp = getattr(exc, "response", None)
+    return getattr(resp, "status_code", None)
+
+
+def _blocked_before(path: Path, today: datetime) -> dict[str, str]:
+    """{board_id: date} of sites that refused programs in the last BLOCK_DAYS days."""
+    out = {}
+    for bid, s in (load_json(path, {}).get("sites") or {}).items():
+        since = s.get("blocked_since")
+        if s.get("status") == "blocked" and since:
+            try:
+                if today - datetime.fromisoformat(since) < timedelta(days=BLOCK_DAYS):
+                    out[bid] = since
+            except ValueError:
+                pass
+    return out
+
+
 def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: float = PAUSE,
-              describe=None) -> dict:
-    """Fetch each site; `wants(job_dict)` says which new jobs deserve a description."""
+              describe=None, page_pause: float = PAGE_PAUSE, backoff=BACKOFF, cooldown: float = COOLDOWN,
+              now: datetime | None = None) -> dict:
+    """Fetch each site; `wants(job_dict)` says which new jobs deserve a description.
+
+    Workday limits how fast one address may ask (429), across all its customers' sites, so
+    pages are paced, a 429 is waited out and the site retried, and sites still refused are
+    tried once more at the end. Sites that refuse programs outright are skipped for a week."""
     from .details import fetch_description
     describe = describe or fetch_description
+    now = now or datetime.now(timezone.utc)
     session = make_session()
+    blocked_earlier = _blocked_before(out_path, now)
     sites, ok = {}, 0
-    for company, cands in targets:
-        errors = []
+
+    def fetch(board):
+        b = {**board, "_page_pause": page_pause}
+        for attempt in range(len(backoff) + 1):
+            try:
+                return CLIENTS["workday"].fetch(session, b)
+            except Exception as exc:
+                if _status(exc) != 429 or attempt == len(backoff):
+                    raise
+                log.info("    Workday asked us to slow down; waiting %ds", backoff[attempt])
+                time.sleep(backoff[attempt])
+
+    def read(company, cands):
+        nonlocal ok
+        errors, refused, limited = [], [], False
         for board in cands:
+            bid = board_id(board)
+            if bid in blocked_earlier:
+                refused.append(board)
+                errors.append(f"refuses programs (since {blocked_earlier[bid][:10]}); skipped")
+                continue
             time.sleep(pause)
             try:
-                jobs = CLIENTS["workday"].fetch(session, board)
+                jobs = fetch(board)
             except Exception as exc:
+                code = _status(exc)
+                limited |= code == 429
+                if code in (401, 403, 422):
+                    refused.append(board)
                 errors.append(f"{type(exc).__name__}: {str(exc)[:150]}")
                 continue
             if not jobs:
@@ -73,14 +127,29 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
             sites[board_id(board)] = {**company, "board": board, "status": "ok", "jobs": rows}
             ok += 1
             log.info("  %-34s %4d jobs (%d new matches described)", company["employer_name"][:34], len(rows), described)
-            break
-        else:
-            bid = board_id(cands[0])
-            sites[bid] = {**company, "board": cands[0], "status": "error", "errors": errors, "jobs": []}
-            log.info("  %-34s FAIL %s", company["employer_name"][:34], "; ".join(errors)[:150])
-    data = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sites": sites}
+            return "ok"
+        bid = board_id(cands[0])
+        if refused and len(refused) == len(cands):
+            since = blocked_earlier.get(bid) or now.isoformat(timespec="seconds")
+            sites[bid] = {**company, "board": cands[0], "status": "blocked", "blocked_since": since,
+                          "errors": errors, "jobs": []}
+            log.info("  %-34s BLOCKED %s", company["employer_name"][:34], "; ".join(errors)[:120])
+            return "blocked"
+        sites[bid] = {**company, "board": cands[0], "status": "error", "errors": errors, "jobs": []}
+        log.info("  %-34s FAIL %s", company["employer_name"][:34], "; ".join(errors)[:150])
+        return "limited" if limited else "error"
+
+    retry = [(c, cands) for c, cands in targets if read(c, cands) == "limited"]
+    if retry:
+        log.info("Retrying %d sites that were busy, after a %d-second pause ...", len(retry), cooldown)
+        time.sleep(cooldown)
+        for c, cands in retry:
+            read(c, cands)
+    blocked = sum(1 for s in sites.values() if s["status"] == "blocked")
+    data = {"generated": now.isoformat(timespec="seconds"), "sites": sites}
     save_json(out_path, data)
-    log.info("Workday from this computer: %d of %d sites read. Saved %s", ok, len(targets), out_path)
+    log.info("Workday from this computer: %d of %d sites read (%d refuse programs, skipped for %d days). Saved %s",
+             ok, len(targets), blocked, BLOCK_DAYS, out_path)
     return data
 
 
