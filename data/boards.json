@@ -526,6 +526,8 @@
   "careers_url": "https://www.3i-infotech.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "3i INFOTECH INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -2723,8 +2725,11 @@
  },
  "ace american insurance": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "ACE American Insurance Company",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -9757,9 +9762,12 @@
  },
  "amdocs": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.amdocs.com/careers/home",
   "checked": "2026-12-16",
   "employer_name": "Amdocs, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -11471,6 +11479,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Ana-Data Consulting, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -12168,6 +12178,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Anthropic, PBC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -13123,6 +13135,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "APPLAB SYSTEMS INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -15258,14 +15272,34 @@
  },
  "arm": {
   "ats_seen": [
-   "icims"
+   "icims",
+   "radancy"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://careers.arm.com/",
+    "job_count": 382,
+    "match": "/job/",
+    "url": "https://careers.arm.com/sitemap.xml"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://careers.arm.com/",
   "checked": "2026-12-16",
   "employer_name": "Arm, Inc.",
+  "platform_basis": [
+   "icims",
+   "radancy"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "icims": "https://earlycareers-arm.icims.com/jobs/login?loginOnly=1&redirect=dashboard",
+   "radancy": "https://tbcdn.talentbrew.com/company/33099/v2/lib/slick.min.css"
+  },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "arm"
   ],
@@ -17317,16 +17351,28 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://careers.asurion.com/us/en",
+    "job_count": 156,
+    "url": "https://careers.asurion.com/us/en"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://careers.asurion.com/us/en",
   "checked": "2026-12-16",
   "employer_name": "Asurion, LLC",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "phenom": "https://cdn.phenompeople.com/CareerConnectResources/common/js/globalplatform/1781270809227_globalstyles.css"
   },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "asurion"
   ],
@@ -25809,13 +25855,24 @@
   ]
  },
  "boston consulting": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://www.boston.com/tag/restaurant-openings/",
+    "job_count": 7,
+    "match": "/job-",
+    "url": "https://www.boston.com/sitemap_index.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://www.boston.com/tag/restaurant-openings/",
   "checked": "2026-12-16",
   "employer_name": "Boston Consulting Group, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "bostonconsulting",
    "boston-consulting",
@@ -28623,9 +28680,12 @@
  },
  "c4i technologies": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.c4i.com/en/careers",
   "checked": "2026-12-16",
   "employer_name": "C4i Technologies Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -30483,9 +30543,12 @@
  },
  "career soft solutions": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.cssinc.ai/careers",
   "checked": "2026-12-16",
   "employer_name": "Career Soft Solutions Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -32725,8 +32788,11 @@
  },
  "cerebral technologies": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Cerebral Technologies Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -38055,9 +38121,12 @@
  },
  "coforge": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.coforge.com/success-stories/enhancing-user-engagement-with-intelligent-personalization-and-scalable-cloud-native-architecture",
   "checked": "2026-12-16",
   "employer_name": "Coforge Limited",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -43070,6 +43139,8 @@
   "careers_url": "https://www.creditkarma.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Credit Karma, LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -44830,8 +44901,11 @@
  },
  "cyber nirvana": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Cyber Nirvana LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -45943,12 +46017,24 @@
   ]
  },
  "dassault systemes americas": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://www.3ds.com/careers",
+    "job_count": 519,
+    "match": "/jobs/",
+    "url": "https://www.3ds.com/sitemap/sitemap.xml"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.3ds.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Dassault Systemes Americas Corp",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "dassaultsystemesamericas",
    "dassault-systemes-americas"
@@ -46530,6 +46616,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "DATAEDGE, INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -48598,12 +48686,24 @@
   ]
  },
  "denken solutions": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://denkensolutions.com/careers/",
+    "job_count": 44,
+    "match": "/job/",
+    "url": "https://denkensolutions.com/sitemap_index.xml"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://denkensolutions.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "DENKEN SOLUTIONS, INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "denkensolutions",
    "denken-solutions",
@@ -49718,8 +49818,11 @@
  },
  "digital datum": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "DIGITAL DATUM INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -51285,6 +51388,10 @@
   "careers_url": "https://www.donatotech.com/careers",
   "checked": "2026-12-16",
   "employer_name": "DONATO TECHNOLOGIES INC",
+  "platform_basis": [
+   "ceipal"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "ceipal": "https://jobsapi.ceipal.com/APISource/widget.js"
   },
@@ -52916,8 +53023,11 @@
  },
  "e giants technologies": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "E-GIANTS TECHNOLOGIES LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -54335,9 +54445,12 @@
  },
  "eficens systems": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.eficens.ai/careers",
   "checked": "2026-12-16",
   "employer_name": "EFICENS SYSTEMS INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -57142,6 +57255,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "ENLIGHTENED SOLUTIONS LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -60054,12 +60169,28 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://careers.pentair.com/us/en",
+    "job_count": 123,
+    "url": "https://careers.pentair.com/us/en"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://careers.pentair.com/us/en",
   "checked": "2026-12-16",
   "employer_name": "Everpure, Inc.",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "phenom": "https://cdn.phenompeople.com/CareerConnectResources/common/js/canvas/launchScript/launch-script-1796275584391.js"
+  },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "everpure"
   ],
@@ -62188,6 +62319,8 @@
   "careers_url": "https://www.federalsoftsystems.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Federal Soft Systems Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -64655,9 +64788,12 @@
  },
  "flyhigh staffing": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.flyhigh-staffing.com/contact.html",
   "checked": "2026-12-16",
   "employer_name": "Flyhigh Staffing LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -67548,9 +67684,12 @@
  },
  "ganait": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://ganait.com/jobs.html",
   "checked": "2026-12-16",
   "employer_name": "GanaIT, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -69961,9 +70100,17 @@
    "ukg"
   ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.infotech.com/about/careers",
   "checked": "2026-12-16",
   "employer_name": "GLOBAL INFOTECH INC",
+  "platform_basis": [
+   "ukg"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "ukg": "https://recruiting.ultipro.ca/INF5000IFTC/JobBoard/2526a5be-e33e-4de9-90ae-3b23d42b9441/?q=&o=postedDateDesc"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -72788,9 +72935,12 @@
  },
  "gsk solutions": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.gsk.com/en-gb/careers/",
   "checked": "2026-12-16",
   "employer_name": "GSK Solutions, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -72943,9 +73093,12 @@
  },
  "guardian life insurance company of": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.guardianlife.com/careers",
   "checked": "2026-12-16",
   "employer_name": "The Guardian Life Insurance Company of America",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -74654,11 +74807,31 @@
   ]
  },
  "hcl": {
-  "boards": [],
+  "ats_seen": [
+   "successfactors"
+  ],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://careers.hcltech.com/",
+    "job_count": 13384,
+    "match": "/job/",
+    "url": "https://careers.hcltech.com/sitemap.xml"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "HCL AMERICA INC",
+  "platform_basis": [
+   "successfactors"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "successfactors": "https://rmkcdn.successfactors.com/147eb21f/13104e02-f699-4b23-b74d-e.css"
+  },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "hcl",
    "2600greatamericaway",
@@ -75802,6 +75975,8 @@
   "careers_url": "https://jobs.hexaware.com/",
   "checked": "2026-12-16",
   "employer_name": "Hexaware Technologies, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -76513,9 +76688,12 @@
  },
  "hitachi digital services": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.hitachidigital.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Hitachi Digital Services LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -77176,9 +77354,12 @@
  },
  "honeywell international": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.honeywell.com/us/en/careers",
   "checked": "2026-12-16",
   "employer_name": "Honeywell International Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -79793,6 +79974,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Idexcel Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -81853,6 +82036,8 @@
   "careers_url": "https://www.infoservices.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Info Services, LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -81928,8 +82113,11 @@
  },
  "infobiz systems": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Infobiz Systems LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -82468,9 +82656,12 @@
  },
  "infostretch": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.apexon.com/about/careers/",
   "checked": "2026-12-16",
   "employer_name": "INFOSTRETCH CORPORATION",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -82694,6 +82885,10 @@
   "careers_url": "https://www.infovision.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Infovision, Inc.",
+  "platform_basis": [
+   "ceipal"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "ceipal": "https://jobsapi.ceipal.com/APISource/widget.js"
   },
@@ -85112,6 +85307,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Intellisoft Systems LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -85343,6 +85540,8 @@
   "careers_url": "https://careers.ihg.com/en/",
   "checked": "2026-12-16",
   "employer_name": "Intercontinental Exchange Holdings, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -86641,6 +86840,10 @@
   "careers_url": "https://www.ipolarityllc.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "IPolarity LLC",
+  "platform_basis": [
+   "ceipal"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "ceipal": "https://jobsapi.ceipal.com/APISource/widget.js"
   },
@@ -87633,9 +87836,12 @@
  },
  "it resources": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://itresources.com/employers/",
   "checked": "2026-12-16",
   "employer_name": "IT RESOURCES, INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -90412,9 +90618,12 @@
  },
  "k tek soft": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.kteksoft.com/career.html",
   "checked": "2026-12-16",
   "employer_name": "K Tek Soft Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -94735,6 +94944,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Lakshya Technologies Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -96589,6 +96800,8 @@
   "careers_url": "https://lexisnexisrisk.com/en-us/about-us/careers",
   "checked": "2026-12-16",
   "employer_name": "LexisNexis Risk Solutions, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -96821,6 +97034,11 @@
   "careers_url": "https://jobs.libertymutualgroup.com/",
   "checked": "2026-12-16",
   "employer_name": "Liberty Mutual Technology Group Inc.",
+  "platform_basis": [
+   "eightfold",
+   "icims"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "icims": "https://internal-libertymutual.icims.com/jobs/login?loginOnly=1&sso_connection=hs-11156-samlp"
   },
@@ -103248,12 +103466,32 @@
   "website": "www.mheducation.com"
  },
  "mckesson": {
-  "boards": [],
+  "ats_seen": [
+   "radancy"
+  ],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://careers.mckesson.com/en",
+    "job_count": 703,
+    "match": "/job/",
+    "url": "https://careers.mckesson.com/sitemap.xml"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://careers.mckesson.com/en",
   "checked": "2026-12-16",
   "employer_name": "McKesson Corporation",
+  "platform_basis": [
+   "radancy"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "radancy": "https://tbcdn.talentbrew.com/company/733/css/58249-GST.css"
+  },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "mckesson"
   ],
@@ -103384,9 +103622,12 @@
  },
  "mebhaz": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.mebhaz.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Mebhaz Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -103934,9 +104175,12 @@
  },
  "meghaz": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.meghaz.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Meghaz Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -104725,9 +104969,12 @@
  },
  "meridiansoft": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://meridiansoft.ai/careers/",
   "checked": "2026-12-16",
   "employer_name": "MERIDIANSOFT INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -105354,9 +105601,17 @@
    "avature"
   ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.metlifecareers.com/en_US/ml",
   "checked": "2026-12-16",
   "employer_name": "MetLife Group, Inc.",
+  "platform_basis": [
+   "avature"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "avature": "https://metlife.avature.net/eventlisting"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -106388,8 +106643,11 @@
  },
  "millennium software": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Millennium Software, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -108460,17 +108718,31 @@
    "radancy",
    "successfactors"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://careers.moodys.com/en",
+    "job_count": 289,
+    "match": "/job/",
+    "url": "https://careers.moodys.com/sitemap.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://careers.moodys.com/en",
   "checked": "2026-12-16",
   "employer_name": "Moody's Investors Service, Inc.",
+  "platform_basis": [
+   "radancy",
+   "successfactors"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "radancy": "https://tbcdn.talentbrew.com/company/49841/v1/third-party/fancybox/fancybox.css",
    "successfactors": "https://career8.successfactors.com/career?career_company=MoodysProd&lang=en_US&company=MoodysProd&site=&login"
   },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "moodysinvestorsservice",
    "moody-s-investors-service"
@@ -108985,9 +109257,12 @@
  },
  "motorola solutions": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.motorolasolutions.com/en_us/about/careers.html",
   "checked": "2026-12-16",
   "employer_name": "Motorola Solutions, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -110383,6 +110658,8 @@
   "careers_url": "https://www.mythriconsulting.com/about-5",
   "checked": "2026-12-16",
   "employer_name": "MYTHRI CONSULTING LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -116440,13 +116717,26 @@
   "ats_seen": [
    "icims"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://www.northwesternmutual.com/careers/",
+    "job_count": 3,
+    "match": "/job-",
+    "url": "https://www.northwesternmutual.com/sitemap-index.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://www.northwesternmutual.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Northwestern Mutual Life Insurance Company",
+  "platform_basis": [
+   "icims"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "northwesternmutuallifeinsurance",
    "northwestern-mutual-life-insurance"
@@ -120715,6 +121005,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "The Options Clearing Corporation",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -121446,10 +121738,21 @@
   ]
  },
  "orpine": {
+  "ats_seen": [
+   "jobdiva"
+  ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://orpine.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Orpine Inc",
+  "platform_basis": [
+   "jobdiva"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "jobdiva": "https://www1.jobdiva.com/candidates/myjobs/searchjobsdone.jsp?a=r0jdnwdkevwospi1luvmk906cngbzs09a34anoggrw6l9bdz3nvl5d4qn5vpg0zm&compid=-1"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -122435,6 +122738,8 @@
   "careers_url": "https://www.p2psofttek.com/careers",
   "checked": "2026-12-16",
   "employer_name": "P2P SOFTTEK LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -122994,10 +123299,21 @@
   ]
  },
  "pamten": {
+  "ats_seen": [
+   "jobdiva"
+  ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://pamten.com/join-us/",
   "checked": "2026-12-16",
   "employer_name": "PAMTEN, INC.",
+  "platform_basis": [
+   "jobdiva"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "jobdiva": "https://www1.jobdiva.com/portal/?a=rijdnwzhw0mz36cpr0zwxqcj9yt1m405eam52pzlcqh06kjpfrmqaa2uyt3eiarf&compid=0#/jobs/32539469?jobtitle=AWS+Data+Engineer"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -124335,6 +124651,10 @@
   "careers_url": "https://careers.paychex.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Paychex North America Inc.",
+  "platform_basis": [
+   "icims"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -125020,13 +125340,26 @@
   "ats_seen": [
    "taleo"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://penske.jobs/",
+    "job_count": 1486,
+    "match": "/job/",
+    "url": "https://penske.jobs/sitemaps/index.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://penske.jobs/",
   "checked": "2026-12-16",
   "employer_name": "Penske Truck Leasing Co LP",
+  "platform_basis": [
+   "taleo"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "pensketruckleasing",
    "penske-truck-leasing"
@@ -126711,8 +127044,11 @@
  },
  "pi square technologies": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Pi Square Technologies LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -127155,9 +127491,12 @@
  },
  "pioneer consulting": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.pioneerconsulting.com/about/employment-opportunities/",
   "checked": "2026-12-16",
   "employer_name": "PIONEER CONSULTING LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -131629,16 +131968,29 @@
   "ats_seen": [
    "brassring"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://jobs.publix.com/",
+    "job_count": 468,
+    "match": "/job-",
+    "url": "https://jobs.publix.com/sitemap.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://jobs.publix.com/",
   "checked": "2026-12-16",
   "employer_name": "Publix Super Markets, Inc.",
+  "platform_basis": [
+   "brassring"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "brassring": "https://sjobs.brassring.com/TGNewUI/Search/Home/Home?partnerid=26173&siteid=5197#home"
   },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "publixsupermarkets",
    "publix-super-markets",
@@ -132604,6 +132956,8 @@
   "careers_url": "https://www.quadranttechnologies.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Quadrant Technologies LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -133519,6 +133873,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Quest IT Solutions Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -137759,8 +138115,11 @@
  },
  "response informatics": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "RESPONSE INFORMATICS INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -138898,6 +139257,10 @@
   "careers_url": "https://careers.rivian.com/careers-home/",
   "checked": "2026-12-16",
   "employer_name": "Rivian Automotive, LLC",
+  "platform_basis": [
+   "icims"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -141436,6 +141799,8 @@
   "careers_url": "https://www.saipsit.com/content/careers.html",
   "checked": "2026-12-16",
   "employer_name": "Saipsit, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -142306,8 +142671,11 @@
  },
  "sapot systems": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Sapot Systems, Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -142838,9 +143206,12 @@
  },
  "savvients": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://savvients.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Savvients Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -143406,6 +143777,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Schweitzer Engineering Laboratories, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -143745,6 +144118,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "SDH Systems LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -145276,9 +145651,12 @@
  },
  "sherwin williams": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://careers.sherwin-williams.com/us/en/home.html",
   "checked": "2026-12-16",
   "employer_name": "The Sherwin-Williams Company",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -150204,9 +150582,20 @@
   ]
  },
  "southwest airlines": {
+  "ats_seen": [
+   "phenom"
+  ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Southwest Airlines Co.",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "phenom": "https://cdn.phenompeople.com/CareerConnectResources/common/js/globalplatform/1781270809227_globalstyles.css"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -152575,6 +152964,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Staples, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -153729,9 +154120,12 @@
  },
  "strategic resources international": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://strategicresources.com/featured-opportunities/",
   "checked": "2026-12-16",
   "employer_name": "Strategic Resources International Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -155096,9 +155490,14 @@
    "icims"
   ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://sig.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Susquehanna International Group, LLP",
+  "platform_basis": [
+   "icims"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -157492,9 +157891,20 @@
   "website": "taranawireless.com"
  },
  "tardus": {
+  "ats_seen": [
+   "jazzhr"
+  ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Tardus Inc",
+  "platform_basis": [
+   "jazzhr"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "jazzhr": "https://tardus.applytojob.com/apply"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -158040,6 +158450,8 @@
   "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Tecaholic LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -160206,9 +160618,12 @@
  },
  "tekaccel": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.tekaccel.com/career/",
   "checked": "2026-12-16",
   "employer_name": "Tekaccel Inc",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -162410,12 +162825,28 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://jobs.thermofisher.com/global/en",
+    "job_count": 200,
+    "url": "https://jobs.thermofisher.com/global/en"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://jobs.thermofisher.com/global/en",
   "checked": "2026-12-16",
   "employer_name": "Thermo Fisher Scientific Inc.",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-23",
+  "platform_urls": {
+   "phenom": "https://cdn.phenompeople.com/CareerConnectResources/common/js/globalplatform/1781270809227_globalstyles.css"
+  },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "thermofisherscientific",
    "thermo-fisher-scientific"
@@ -162557,9 +162988,12 @@
  },
  "thinklusive": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://thinklusive.com/career/",
   "checked": "2026-12-16",
   "employer_name": "THINKLUSIVE INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -165222,9 +165656,12 @@
  },
  "tringapps": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://tringapps.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "TRINGAPPS INC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -166372,6 +166809,8 @@
   "careers_url": "https://careers.twosigma.com/",
   "checked": "2026-12-16",
   "employer_name": "Two Sigma Investments, LP",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -169762,9 +170201,12 @@
  },
  "upstart network": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://careers.upstart.com/home",
   "checked": "2026-12-16",
   "employer_name": "Upstart Network, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -172603,13 +173045,24 @@
   ]
  },
  "verizon data services": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://mycareer.verizon.com/",
+    "job_count": 967,
+    "match": "/jobs/",
+    "url": "https://mycareer.verizon.com/sitemap.xml"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://mycareer.verizon.com/",
   "checked": "2026-12-16",
   "employer_name": "Verizon Data Services LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "verizondataservices",
    "verizon-data-services",
@@ -177468,6 +177921,8 @@
   "careers_url": "https://www.whatnot.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Whatnot Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -178979,8 +179434,11 @@
  },
  "worldpay": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "checked": "2026-12-16",
   "employer_name": "Worldpay, LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -179781,16 +180239,28 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://careers.xoriant.com/in/en",
+    "job_count": 200,
+    "url": "https://careers.xoriant.com/in/en"
+   }
+  ],
   "browser_checked": "2026-12-23",
   "careers_url": "https://careers.xoriant.com/in/en",
   "checked": "2026-12-16",
   "employer_name": "XORIANT CORPORATION",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-23",
   "platform_urls": {
    "phenom": "https://cdn.phenompeople.com/CareerConnectResources/XAAXAAGB/canvas/default/common/fontfaces/fontface-1776699698007.css"
   },
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "xoriant"
   ],
@@ -180049,9 +180519,12 @@
  },
  "xylo consulting": {
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.brandbucket.com/careers",
   "checked": "2026-12-16",
   "employer_name": "Xylo Consulting LLC",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -180229,9 +180702,14 @@
    "successfactors"
   ],
   "boards": [],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.yash.com/about-us/career/",
   "checked": "2026-12-16",
   "employer_name": "Yash Technologies, Inc",
+  "platform_basis": [
+   "successfactors"
+  ],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -181728,6 +182206,8 @@
   "careers_url": "https://careers.zionsbancorporation.com/",
   "checked": "2026-12-16",
   "employer_name": "Zions Bancorporation, N.A.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
