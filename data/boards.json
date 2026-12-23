@@ -100999,12 +100999,23 @@
   ]
  },
  "intel": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://www.intel.com/content/www/us/en/jobs/life-at-intel.html",
+    "job_count": 9,
+    "match": "/job-",
+    "url": "https://www.intel.com/sitemap.xml"
+   }
+  ],
   "careers_url": "https://www.intel.com/content/www/us/en/jobs/life-at-intel.html",
   "checked": "2026-12-16",
   "employer_name": "Intel Corporation",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "intel"
   ],
