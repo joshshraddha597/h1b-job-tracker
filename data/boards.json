@@ -206174,12 +206174,24 @@
   "website": "www.workcog.com"
  },
  "workday": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "workday",
+    "board_name": "",
+    "confidence": "browser",
+    "found_via": "https://www.workday.com/en-us/company/careers/overview.html",
+    "job_count": 20,
+    "url": "https://workday.wd5.myworkdayjobs.com/Workday"
+   }
+  ],
+  "browser_checked": "2026-12-23",
   "careers_url": "https://www.workday.com/en-us/company/careers/overview.html",
   "checked": "2026-12-16",
   "employer_name": "Workday, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-23",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "workday"
   ],

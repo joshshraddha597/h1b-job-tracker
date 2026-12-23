@@ -1,7 +1,7 @@
 # Coverage of relevant H-1B sponsors
 
 - Companies in scope: **15027**
-- Job board found: **1955** · no board found yet: 13072 · errors: 0 · not yet probed: 0
+- Job board found: **1956** · no board found yet: 13071 · errors: 0 · not yet probed: 0
 - Company website identified: 4201
 - Big employers with a working career-site fetcher: 55
 
@@ -11,7 +11,7 @@
 - ashby: 631
 - smartrecruiters: 298
 - lever: 166
-- workday: 112
+- workday: 113
 - sitemap: 24
 - workable: 13
 - phenom: 7
