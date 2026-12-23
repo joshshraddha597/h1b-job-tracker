@@ -42,7 +42,7 @@ reads the ~50 Workday sites and pushes the results to the repo
    approve it.
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\windows\run_workday.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\run_workday.ps1
    ```
 
    It takes 20–40 minutes: it pauses between pages so Workday doesn't turn it away.
