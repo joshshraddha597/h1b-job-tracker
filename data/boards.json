@@ -6343,12 +6343,24 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://jobs.cvshealth.com/us/en/home",
+    "job_count": 200,
+    "url": "https://jobs.cvshealth.com/us/en"
+   }
+  ],
   "careers_url": "https://jobs.cvshealth.com/us/en/home",
   "checked": "2026-12-16",
   "employer_name": "Aetna Resources LLC",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-24",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "aetnaresources",
    "aetna-resources"
