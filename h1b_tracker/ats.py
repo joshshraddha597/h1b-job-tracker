@@ -263,9 +263,30 @@ class Workable:
 
 
 # --------------------------------------------------------------------------- Workday
+class PartialJobs(list):
+    """Jobs from a light read that stopped at jobs already seen: the site has more."""
+    partial = True
+
+
+def light_read_day(bid: str, today: str) -> bool:
+    """True on the one weekday (fixed per site, spread across sites) for a full read."""
+    import hashlib
+    from datetime import date as _date
+    return int(hashlib.md5(bid.encode()).hexdigest(), 16) % 7 != _date.fromisoformat(today).weekday()
+
+
+def with_known(board: dict, known, today: str) -> dict:
+    """Board for a light Workday read: stop at jobs already seen, except on its weekly full-read
+    day or when nothing is known yet (the first read must see every job)."""
+    if board.get("ats") != "workday" or not known or not light_read_day(board_id(board), today):
+        return board
+    return {**board, "_known": set(known)}
+
+
 class Workday:
     """Workday career sites can't be guessed from a name; add them to config/overrides.json."""
     name = "workday"
+    STOP_PAGES = 2
 
     @staticmethod
     def parse_url(url: str):
@@ -286,6 +307,9 @@ class Workday:
         api = f"{host}/wday/cxs/{tenant}/{site}/jobs"
         max_jobs = board.get("max_jobs", max_jobs)
         jobs, offset, total = [], 0, None
+        # Workday lists newest jobs first: a light read stops after STOP_PAGES pages in a row
+        # holding only jobs seen before, so a daily read is usually 1-3 pages, not up to 100.
+        known, stale = board.get("_known"), 0
         while offset < max_jobs:
             body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
             r = _request(session, "post", api, json=body)
@@ -294,15 +318,21 @@ class Workday:
             postings = data.get("jobPostings") or []
             if total is None:  # Workday reports the total on the first page only (0 afterwards)
                 total = data.get("total") or 0
+            page_new = False
             for j in postings:
                 path = j.get("externalPath", "")
                 req = (j.get("bulletFields") or [path])[0]
                 jobs.append(Job(id=req or path, title=j.get("title", ""),
                                 location=j.get("locationsText", ""),
                                 url=f"{host}/{site}{path}", posted=j.get("postedOn", "")))
+                page_new |= known is not None and jobs[-1].id not in known
             offset += 20
             if not postings or offset >= total:
                 break
+            if known is not None:
+                stale = 0 if page_new else stale + 1
+                if stale >= self.STOP_PAGES:
+                    return PartialJobs(jobs)
             if board.get("_page_pause"):
                 time.sleep(board["_page_pause"])
         return jobs

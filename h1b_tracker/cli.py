@@ -108,8 +108,8 @@ def cmd_check(a):
     if not pairs:
         sys.exit("No job boards to check. Run `discover` first or add entries to config/overrides.json.")
     log.info("Checking %d job boards (%d Workday sites read on your computer) ...", len(pairs), len(fresh))
-    results, errors = chk.fetch_all(pairs, workers=a.workers, local=fresh)
     seen = load_json(SEEN, {})
+    results, errors = chk.fetch_all(pairs, workers=a.workers, local=fresh, seen=seen, today=today)
     # One-time fixes that make a reader return many more jobs per site: record those jobs once
     # as a baseline so they aren't all reported as new.
     migrations = load_json(DATA / "migrations.json", {})

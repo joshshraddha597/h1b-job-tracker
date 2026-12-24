@@ -16,7 +16,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .ats import CLIENTS, Job, board_id, make_session
+from .ats import CLIENTS, Job, PartialJobs, board_id, make_session, with_known
 from .discover import load_json, save_json
 from .names import normalize
 
@@ -85,8 +85,10 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
     sites, ok = {}, 0
     stop_at = time.monotonic() + minutes * 60
 
+    today = now.date().isoformat()
+
     def fetch(board):
-        b = {**board, "_page_pause": page_pause}
+        b = {**with_known(board, seen.get(board_id(board)), today), "_page_pause": page_pause}
         for attempt in range(len(backoff) + 1):
             try:
                 return CLIENTS["workday"].fetch(session, b)
@@ -126,7 +128,8 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
                     d["description"] = describe(session, board, d)
                     described += 1
                 rows.append(d)
-            sites[board_id(board)] = {**company, "board": board, "status": "ok", "jobs": rows}
+            sites[board_id(board)] = {**company, "board": board, "status": "ok", "jobs": rows,
+                                      "partial": getattr(jobs, "partial", False)}
             ok += 1
             log.info("  %-34s %4d jobs (%d new matches described)", company["employer_name"][:34], len(rows), described)
             return "ok"
@@ -182,7 +185,8 @@ def load_fresh(path: Path = LOCAL_FILE, now: datetime | None = None,
 
 def local_jobs(site: dict) -> list[Job]:
     fields = Job.__dataclass_fields__
-    return [Job(**{k: v for k, v in j.items() if k in fields}) for j in site.get("jobs", [])]
+    jobs = [Job(**{k: v for k, v in j.items() if k in fields}) for j in site.get("jobs", [])]
+    return PartialJobs(jobs) if site.get("partial") else jobs
 
 
 def local_pairs(fresh: dict, companies: list[dict], have: set[str]) -> list[tuple[dict, dict]]:

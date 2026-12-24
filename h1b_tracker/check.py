@@ -88,8 +88,11 @@ def job_passes(job: dict, filters: dict) -> bool:
     return True
 
 
-def fetch_all(pairs, workers: int = 16, local: dict | None = None):
-    """Fetch every board; boards in `local` (read on your computer) use those jobs instead."""
+def fetch_all(pairs, workers: int = 16, local: dict | None = None, seen: dict | None = None,
+              today: str | None = None):
+    """Fetch every board; boards in `local` (read on your computer) use those jobs instead.
+    With `seen` and `today`, Workday sites get a light read (see ats.with_known)."""
+    from .ats import with_known
     from .local import local_jobs
     session = make_session()
     results, errors = {}, {}
@@ -103,6 +106,8 @@ def fetch_all(pairs, workers: int = 16, local: dict | None = None):
     pairs = remote
 
     def work(board):
+        if seen is not None and today:
+            board = with_known(board, seen.get(board_id(board)), today)
         return CLIENTS[board["ats"]].fetch(session, board)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -125,6 +130,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60, rebas
     for bid, (company, board, jobs) in results.items():
         first_run = bid not in seen or bid in rebaseline
         known = seen.get(bid, {})
+        partial = getattr(jobs, "partial", False)  # light read: older jobs weren't fetched
         current = {}
         for job in jobs:
             current[job.id] = known.get(job.id, today)
@@ -139,7 +145,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60, rebas
                                  "_board": board})
         # Keep recently-closed ids for a while so a briefly-hidden posting isn't "new" again.
         for jid, first in known.items():
-            if jid not in current and first >= cutoff:
+            if jid not in current and (partial or first >= cutoff):
                 current[jid] = first
         seen[bid] = current
     new_jobs.sort(key=lambda j: (-int(j["lca_count"] or 0), j["company"], j["title"]))

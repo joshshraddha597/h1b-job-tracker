@@ -1169,3 +1169,39 @@ def test_missing_ca_bundle_setting_is_ignored(monkeypatch, tmp_path):
     ats.make_session()
     import os
     assert "REQUESTS_CA_BUNDLE" not in os.environ and os.environ["SSL_CERT_FILE"] == str(real)
+
+
+def test_light_workday_read_stops_at_known_jobs_and_keeps_memory():
+    calls = []
+    total = 200
+
+    class S:  # newest first: R0 is the newest job
+        def post(self, url, timeout=None, json=None, **kw):
+            calls.append(json["offset"])
+            o = json["offset"]
+            posts = [{"title": f"Job {o + i}", "externalPath": f"/job/x/{o + i}", "bulletFields": [f"R{o + i}"],
+                      "locationsText": "Austin, TX"} for i in range(min(20, total - o))]
+            return WebResp(url, 200, "", "application/json", {"total": total if o == 0 else 0, "jobPostings": posts})
+
+    board = {"ats": "workday", "url": "https://acme.wd1.myworkdayjobs.com/Ext"}
+    bid = ats.board_id(board)
+    known = {f"R{i}": "2026-12-01" for i in range(5, 200)}  # R0-R4 are new today
+    light_day = next(d for d in ("2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
+                                 "2026-12-26", "2026-12-27") if ats.light_read_day(bid, d))
+    full_day = next(d for d in ("2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
+                                "2026-12-26", "2026-12-27") if not ats.light_read_day(bid, d))
+    jobs = ats.CLIENTS["workday"].fetch(S(), ats.with_known(board, known, light_day))
+    # page 1 has new jobs, pages 2 and 3 only known ones -> stop
+    assert calls == [0, 20, 40] and len(jobs) == 60 and jobs.partial
+    calls.clear()
+    assert ats.with_known(board, known, full_day) is board and ats.with_known(board, {}, light_day) is board
+    assert len(ats.CLIENTS["workday"].fetch(S(), ats.with_known(board, known, full_day))) == 200 and len(calls) == 10
+    # the light read reports only the new jobs and keeps remembering the old ones it didn't reach
+    seen = {bid: dict(known, R150="2026-08-01")}
+    new, seen = check.diff_jobs({bid: ({"company_key": "acme", "employer_name": "Acme"}, board, jobs)},
+                                seen, light_day)
+    assert sorted(j["id"] for j in new) == [f"R{i}" for i in range(5)]
+    assert "R150" in seen[bid] and "R199" in seen[bid]
+    # local file keeps the partial flag
+    site = {"jobs": [j.to_dict() for j in jobs], "partial": True}
+    assert getattr(local.local_jobs(site), "partial", False)

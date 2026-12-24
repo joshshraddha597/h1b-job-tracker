@@ -45,7 +45,9 @@ reads the ~50 Workday sites and pushes the results to the repo
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\windows\run_workday.ps1
    ```
 
-   It takes 20–40 minutes: it pauses between pages so Workday doesn't turn it away.
+   The first runs can take up to 2 hours: each site is read in full once, with pauses so Workday
+   doesn't turn it away. After that it reads only each site's newest jobs (stopping at jobs it has
+   already seen, plus one full read per site a week), which takes about 15–30 minutes.
    The last lines should say `Workday from this computer: NN of MM sites read` and `Done`.
    On GitHub, a new commit "Workday sites read from my computer …" appears, and the
    **Daily job check** run starts under the Actions tab.
