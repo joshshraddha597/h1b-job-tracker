@@ -1,54 +1,55 @@
 # Coverage of relevant H-1B sponsors
 
 - Companies in scope: **15027**
-- Job board found: **2091** · no board found yet: 12936 · errors: 0 · not yet probed: 0
-- Company website identified: 5538
+- Job board found: **2108** · no board found yet: 12919 · errors: 0 · not yet probed: 0
+- Company website identified: 6339
 - Big employers with a working career-site fetcher: 54
 
 ## Job boards in use (readable)
 
-- greenhouse: 731
-- ashby: 645
+- greenhouse: 738
+- ashby: 646
 - smartrecruiters: 302
-- workday: 190
-- lever: 171
+- workday: 197
+- lever: 172
 - sitemap: 25
-- workable: 19
+- workable: 20
 - phenom: 8
 
 ## Other hiring platforms seen on careers pages (no fetcher yet)
 
-- adp: 76
-- icims: 68
-- successfactors: 66
-- ukg: 55
-- phenom: 50
-- linkedin-only: 44
-- ceipal: 40
-- bamboohr: 31
+- adp: 92
+- icims: 71
+- successfactors: 69
+- ukg: 60
+- phenom: 51
+- linkedin-only: 51
+- ceipal: 42
+- paylocity: 42
+- bamboohr: 39
+- dayforce: 31
+- rippling: 30
+- zoho: 30
 - jobvite: 29
-- rippling: 27
-- dayforce: 27
-- indeed-only: 25
-- paylocity: 25
-- zoho: 25
-- jazzhr: 23
-- jobdiva: 21
+- jazzhr: 27
+- indeed-only: 26
+- jobdiva: 22
+- breezy: 18
 - avature: 17
-- breezy: 17
-- radancy: 16
+- radancy: 17
+- pinpoint: 16
+- paycor: 16
 - gem: 15
-- pinpoint: 14
-- paycor: 14
-- teamtailor: 9
-- cornerstone: 9
-- eightfold: 8
+- teamtailor: 13
+- cornerstone: 10
+- eightfold: 9
 - taleo: 7
 - dice-only: 5
-- bullhorn: 2
+- bullhorn: 4
 - brassring: 2
+- jobscore: 2
 - recruitee: 2
 - jibe: 1
-- jobscore: 1
 - recruiterflow: 1
 - personio: 1
+- manatal: 1
