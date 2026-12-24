@@ -15,8 +15,8 @@
    "max_jobs": 1000,
    "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Workday Financials Project Manager",
+  "checked": "2026-12-24",
+  "sample_job": "Workday Financials Accounting Center Manager",
   "status": "ok"
  },
  "Adobe": {
@@ -46,8 +46,8 @@
    "max_jobs": 3000,
    "slug": "amazon"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Transportation Area Manager",
+  "checked": "2026-12-24",
+  "sample_job": "Mechanical Engineer, RIVR",
   "status": "ok"
  },
  "American Express": {
@@ -67,14 +67,14 @@
    "max_jobs": 600,
    "slug": "apple"
   },
-  "checked": "2026-12-16",
+  "checked": "2026-12-24",
   "sample_job": "US - Specialist",
   "status": "ok"
  },
  "Atlassian": {
   "board": null,
   "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -99,7 +99,7 @@
  },
  "Barclays": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "workday:https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays": "HTTPError: 429 Client Error: Too Many Requests for url: https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs"
   },
@@ -120,9 +120,11 @@
    "max_jobs": 1000,
    "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Principal Application Security Engineer – AI & Agentic Systems",
-  "status": "ok"
+  "checked": "2026-12-24",
+  "errors": {
+   "workday:https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs"
+  },
+  "status": "failing"
  },
  "Cadence": {
   "board": {
@@ -137,7 +139,7 @@
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Capital One": {
@@ -146,20 +148,20 @@
    "max_jobs": 1000,
    "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Data Engineer 4 (Manager, IC)",
+  "checked": "2026-12-24",
+  "sample_job": "Full-stack Engineer 4 (Python, PySpark, AWS)",
   "status": "ok"
  },
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://www.schwabjobs.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://jobs.spectrum.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -204,15 +206,15 @@
  },
  "Comcast": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
-   "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
+   "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
   "status": "unverified"
  },
  "Cummins": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
@@ -220,7 +222,7 @@
  },
  "Dell": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
@@ -238,7 +240,7 @@
  "Docusign": {
   "board": null,
   "careers_url": "https://careers.docusign.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -324,7 +326,7 @@
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Google": {
@@ -333,14 +335,14 @@
    "max_jobs": 600,
    "slug": "google"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Senior Technical Program Manager I, Regional Power Planning, Google Cloud",
+  "checked": "2026-12-24",
+  "sample_job": "Key Account Executive IV, Google Cloud",
   "status": "ok"
  },
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -375,13 +377,13 @@
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Intel": {
@@ -396,7 +398,7 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 401 Client Error: Unauthorized for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
@@ -452,19 +454,18 @@
    "max_jobs": 300,
    "slug": "microsoft.com"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Senior Quantum Systems Operations Engineer",
+  "checked": "2026-12-24",
+  "sample_job": "Fiber Delivery Engineer",
   "status": "ok"
  },
  "Morgan Stanley": {
   "board": {
-   "ats": "eightfold",
-   "host": "morganstanley.eightfold.ai",
-   "max_jobs": 300,
-   "slug": "morganstanley.com"
+   "ats": "workday",
+   "max_jobs": 1000,
+   "url": "https://ms.wd5.myworkdayjobs.com/External"
   },
-  "checked": "2026-12-16",
-  "sample_job": "GFC Transaction Monitoring, Associate/Director, Oversight, Monitoring and Testing",
+  "checked": "2026-12-24",
+  "sample_job": "Registered Client Service Associate",
   "status": "ok"
  },
  "NTT DATA": {
@@ -497,7 +498,7 @@
  },
  "Netflix": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
    "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
@@ -512,8 +513,8 @@
    "max_jobs": 2000,
    "slug": "CX_45001"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Integrated Planning & Scheduling – Data Center Development",
+  "checked": "2026-12-24",
+  "sample_job": "Security Architect, Core Infra Engineering",
   "status": "ok"
  },
  "PayPal": {
@@ -544,8 +545,8 @@
    "max_jobs": 300,
    "slug": "qualcomm.com"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Modem Systems Engineer",
+  "checked": "2026-12-24",
+  "sample_job": "ASIC Design Verification Engineer (Security Group)",
   "status": "ok"
  },
  "RELX / LexisNexis": {
@@ -593,8 +594,8 @@
    "max_jobs": 1000,
    "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
   },
-  "checked": "2026-12-16",
-  "sample_job": "Specialist Solution Engineer 7 (NE) AMER",
+  "checked": "2026-12-24",
+  "sample_job": "Lead / Senior AI Automation Offensive Security",
   "status": "ok"
  },
  "Snap": {
@@ -620,24 +621,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -647,13 +648,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://careers.unitedhealthgroup.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Visa": {
@@ -668,9 +669,9 @@
  },
  "Walmart": {
   "board": null,
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "errors": {
-   "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 429 Client Error: Too Many Requests for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
+   "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
   "status": "unverified"
  },
@@ -687,7 +688,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "status": "not_covered"
  },
  "Workday": {
