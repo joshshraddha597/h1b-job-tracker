@@ -119,15 +119,14 @@ def build_email(new_jobs, today: str, stats: dict | None = None, by_hand=None,
     if by_hand:
         body.append("<h3 style='margin:16px 0 4px'>Check by hand today</h3>"
                     "<p style='color:#555;margin:0 0 6px'>Top sponsors of roles like yours that the tracker "
-                    "can't read yet. Searches show jobs posted in the last 24 hours.</p><ul style='padding-left:20px'>")
+                    "can't read yet: their own careers sites.</p><ul style='padding-left:20px'>")
         text += ["== Check by hand today =="]
         for c in by_hand:
-            links = [f"<a href='{esc(c['linkedin'])}'>LinkedIn</a>", f"<a href='{esc(c['indeed'])}'>Indeed</a>"]
-            if c.get("dice"):
-                links.append(f"<a href='{esc(c['dice'])}'>Dice</a>")
+            url = c.get("careers", "")
+            label = "web search" if "google.com/search" in url else "careers site"
             body.append(f"<li>{esc(c['company'])} <span style='color:#555'>({c['relevant_lcas']} similar roles "
-                        f"sponsored)</span>: {' · '.join(links)}</li>")
-            text += [f"{c['company']} ({c['relevant_lcas']} similar roles): LinkedIn {c['linkedin']}"]
+                        f"sponsored)</span>: <a href='{esc(url)}'>{label}</a></li>")
+            text += [f"{c['company']} ({c['relevant_lcas']} similar roles): {url}"]
         body.append("</ul>")
         text.append("")
     health = health_line(stats)

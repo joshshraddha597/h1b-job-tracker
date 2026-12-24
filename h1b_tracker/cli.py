@@ -319,7 +319,8 @@ def _coverage_state(companies, pairs=None, rel=None, profile=None):
     big_by_key = {}
     for emp in load_json(BIG_CONFIG, {}).get("employers", []):
         st = {**(big_state.get(emp["name"]) or {"status": "not_covered"}),
-              "careers_url": emp.get("careers_url") or (big_state.get(emp["name"]) or {}).get("careers_url", "")}
+              "careers_url": emp.get("careers_url") or (big_state.get(emp["name"]) or {}).get("careers_url", ""),
+              "boards": emp.get("boards") or []}
         for n in emp["employers"]:
             big_by_key[normalize(n)] = st
     covered = {}

@@ -1,8 +1,7 @@
 """reports/watchlist.md: the top relevant H-1B sponsors, and how each one is searched.
 
 Companies whose job board we can read are searched automatically every day. For the rest,
-the watchlist gives one-click searches (LinkedIn and Indeed, last 24 hours, your titles)
-plus the careers page, so checking them by hand takes seconds per company.
+the watchlist links each company's own careers site (or a web search for it).
 """
 from __future__ import annotations
 
@@ -54,6 +53,20 @@ def links(company: dict, keywords: list[str]) -> dict:
     return {"name": name, "linkedin": li, "indeed": indeed, "dice": dice}
 
 
+def careers_link(company: dict, entry: dict | None, big: dict | None) -> str:
+    """The company's own careers site: known careers page, else a job board the tracker found
+    (e.g. a Workday site it can't read daily), else the company website, else a web search."""
+    e, big = entry or {}, big or {}
+    url = big.get("careers_url") or e.get("careers_url")
+    if not url:
+        boards = list(big.get("boards") or []) + list(e.get("boards") or [])
+        url = next((b["url"] for b in boards if str(b.get("url", "")).startswith("http")), "")
+    url = url or e.get("website") or ""
+    if url and not url.startswith("http"):
+        url = "https://" + url
+    return url or "https://www.google.com/search?q=" + quote_plus(f"{search_name(company)} careers jobs")
+
+
 def why_manual(entry: dict | None, big_state: dict | None) -> str:
     if big_state:
         return {"not_covered": "own career site, no feed", "failing": "career site blocks the daily check",
@@ -85,25 +98,20 @@ def write_watchlist(path: Path, ranked: list[tuple[dict, dict]], covered: dict[s
              f"- Searched **automatically** every day: **{len(auto)}** "
              f"({sum(r['relevant_lcas'] for _, r in auto):,} of "
              f"{sum(r['relevant_lcas'] for _, r in rows):,} similar H-1B LCAs; {split(auto)})",
-             f"- Check **by hand**: **{len(manual)}** ({split(manual)}). Each row has LinkedIn and Indeed searches for "
-             "your titles, posted in the last 24 hours.", "",
+             f"- Check **by hand**: **{len(manual)}** ({split(manual)}). Each row links the company's own careers "
+             "site (or a web search for it when none is known yet).", "",
              "This list updates every run; companies move to the automatic list as their job boards are found.",
              "To automate one yourself, paste its job-board URL (Greenhouse, Lever, Ashby, SmartRecruiters, "
              "Workable or Workday) into `config/overrides.json`.", "",
              "## Check by hand", "",
-             "| # | Company | Type | Similar roles sponsored | Why not automatic | Search (last 24h) |",
+             "| # | Company | Type | Similar roles sponsored | Why not automatic | Careers site |",
              "|---|---|---|---|---|---|"]
     for i, (c, r) in enumerate(manual, 1):
         e = boards.get(c["company_key"]) or {}
         big = big_by_key.get(c["company_key"])
-        lk = links(c, keywords)
-        careers = (big or {}).get("careers_url") or e.get("careers_url") or e.get("website") or ""
+        careers = careers_link(c, e, big)
         kind = company_kind(c)
-        search = f"[LinkedIn]({lk['linkedin']}) · [Indeed]({lk['indeed']})"
-        if kind == STAFFING:
-            search += f" · [Dice]({lk['dice']})"
-        if careers:
-            search += f" · [careers]({careers})"
+        search = f"[{'search' if 'google.com/search' in careers else 'careers'}]({careers})"
         label = "staffing" if kind == STAFFING else "direct"
         lines.append(f"| {i} | {c['employer_name']} | {label} | {r['relevant_lcas']} | {why_manual(e, big)} | {search} |")
     lines += ["", "<details><summary>Searched automatically "
@@ -115,10 +123,7 @@ def write_watchlist(path: Path, ranked: list[tuple[dict, dict]], covered: dict[s
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     by_hand = []
     for c, r in manual[:10]:
-        lk = links(c, keywords)
-        kind = company_kind(c)
-        by_hand.append({"company": c["employer_name"], "kind": kind, "relevant_lcas": r["relevant_lcas"],
-                        "why": why_manual(boards.get(c["company_key"]), big_by_key.get(c["company_key"])),
-                        "linkedin": lk["linkedin"], "indeed": lk["indeed"],
-                        "dice": lk["dice"] if kind == STAFFING else ""})
+        e, big = boards.get(c["company_key"]), big_by_key.get(c["company_key"])
+        by_hand.append({"company": c["employer_name"], "kind": company_kind(c), "relevant_lcas": r["relevant_lcas"],
+                        "why": why_manual(e, big), "careers": careers_link(c, e, big)})
     return {"top": len(rows), "automatic": len(auto), "manual": len(manual), "by_hand": by_hand}

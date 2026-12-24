@@ -232,7 +232,7 @@ Set `"enabled": false` to fall back to the plain filters in `settings.json`.
 `reports/watchlist.md` ranks the companies that sponsored the most roles like yours.
 
 - **Searched automatically:** companies whose job board the tracker can read.
-- **Check by hand:** everyone else. Each row says why the company isn't automatic and gives one-click searches for your titles posted in the last 24 hours: LinkedIn, Indeed (plus Dice for staffing firms) and the company's careers page.
+- **Check by hand:** everyone else. Each row says why the company isn't automatic and links the company's own careers site: its known careers page, else a job board the tracker found (e.g. a Workday site it can't read daily), else its website, else a web search for its careers page.
 
 ### Direct employers and staffing & consulting firms
 
@@ -282,8 +282,8 @@ from the **Actions** tab.
 
 One email each morning: new jobs in two sections (direct employers, staffing & consulting),
 best fit first, with the skills found and each company's H-1B record; how many were dropped for
-red flags; the top 10 companies to **check by hand** with one-click LinkedIn/Indeed/Dice
-searches; and a health line (boards checked, failures, Workday from your PC). A quiet day still
+red flags; the top 10 companies to **check by hand** with links to their careers
+sites; and a health line (boards checked, failures, Workday from your PC). A quiet day still
 sends one short email, so you know it ran. A second run on the same day emails only if it
 found more jobs.
 

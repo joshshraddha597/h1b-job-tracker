@@ -676,8 +676,15 @@ def test_watchlist(tmp_path):
                                     {"acme": {"status": "not_found", "careers_url": "https://acme.com/jobs"}}, {})
     text = (tmp_path / "w.md").read_text()
     assert {k: out[k] for k in ("top", "automatic", "manual")} == {"top": 2, "automatic": 1, "manual": 1}
-    assert "| 1 | ACME SYSTEMS LLC | direct | 9 | careers page found" in text and "f_TPR=r86400" in text
+    assert "| 1 | ACME SYSTEMS LLC | direct | 9 | careers page found" in text and "linkedin" not in text
     assert "[careers](https://acme.com/jobs)" in text and "| Stripe, Inc. | direct | 50 | greenhouse |" in text
+    assert out["by_hand"][0]["careers"] == "https://acme.com/jobs"
+    # fallbacks: a found job board, then the website, then a web search
+    cl = watchlist.careers_link
+    big = {"boards": [{"ats": "workday", "url": "https://walmart.wd5.myworkdayjobs.com/WalmartExternal"}]}
+    assert cl({}, None, big) == "https://walmart.wd5.myworkdayjobs.com/WalmartExternal"
+    assert cl({}, {"website": "www.1finity.com"}, None) == "https://www.1finity.com"
+    assert cl({"employer_name": "Acme Systems LLC"}, {}, None) == "https://www.google.com/search?q=Acme+careers+jobs"
 
 
 def test_page_reads_are_capped_in_time():
@@ -1059,12 +1066,13 @@ def test_email_sections_subject_and_once_a_day(tmp_path, monkeypatch):
             {"title": "Java Developer", "url": "https://x/2", "company": "Compunnel", "location": "NJ",
              "fit_score": 88, "company_type": "staffing"}]
     by_hand = [{"company": "Meta", "kind": "direct", "relevant_lcas": 3270, "why": "own site",
-                "linkedin": "https://li", "indeed": "https://in", "dice": ""}]
+                "careers": "https://www.metacareers.com/jobs"}]
     subj, text, html_doc = notify.build_email(jobs, "2026-12-23", {"boards": 10, "errors": 1, "jobs": 99,
                                                                    "dropped": [{}]}, by_hand)
     assert subj == "2 new H-1B jobs — top: Java Developer at Compunnel (88)"
     assert html_doc.index("Direct employers (1)") < html_doc.index("Staffing &amp; consulting (1)")
     assert "Check by hand today" in html_doc and "1 more were dropped for red flags" in text
+    assert "href='https://www.metacareers.com/jobs'>careers site</a>" in html_doc
 
     sent = []
 
