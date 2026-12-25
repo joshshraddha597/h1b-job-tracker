@@ -1,12 +1,12 @@
 # Job statistics — updated 2026-12-25
 
-All matching jobs found since tracking began: **1191** at **172** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **1193** at **172** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 291 | 6 | Full-stack Engineer 4 (55), Full-stack Engineer 5 (12), Full Stack Engineer 4 (11) |
 | Amazon | 150 | 27 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, ML Engineering (3) |
-| HCL AMERICA INC | 108 | 0 | Platform Engineer II (12), Platform Engineer III (11), Full Stack Java Technical Lead - React.js (10) |
+| HCL AMERICA INC | 110 | 0 | Platform Engineer II (12), Platform Engineer III (12), Full Stack Java Technical Lead - React.js (10) |
 | Google | 59 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
 | Apple | 47 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), AI Application Engineer (2), Machine Learning Engineer - Sensing & Connectivity (2) |
 | JPMorgan Chase | 35 | 1 | AWS Software Engineer III - Backend/Java/Python (2), Lead Software Engineer (2), Lead Software Engineer - Java/AWS (2) |
