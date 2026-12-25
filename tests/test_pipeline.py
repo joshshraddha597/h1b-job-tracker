@@ -1140,8 +1140,9 @@ def test_local_workday_waits_out_429_and_skips_sites_that_refuse(tmp_path, monke
     out = tmp_path / "workday.json"
     data = local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0)
     st = {s["employer_name"]: s["status"] for s in data["sites"].values()}
-    # slow: one 429 waited out; busy: three 429s, then read in the end-of-run pass; wall: refuses programs
+    # busy and slow: put off on their first 429, then read in the end-of-run pass; wall: refuses programs
     assert st == {"busy": "ok", "slow": "ok", "wall": "blocked"}
+    assert calls[:3] == ["busy", "slow", "wall"]  # the first pass never waits on a busy site
     assert calls.count("wall") == 1  # not retried
     calls.clear()
     local.run_local(targets, {}, lambda j: False, out, pause=0, page_pause=0)
@@ -1205,3 +1206,19 @@ def test_light_workday_read_stops_at_known_jobs_and_keeps_memory():
     # local file keeps the partial flag
     site = {"jobs": [j.to_dict() for j in jobs], "partial": True}
     assert getattr(local.local_jobs(site), "partial", False)
+
+
+def test_workday_read_stops_at_pages_of_old_jobs():
+    calls = []
+
+    class S:
+        def post(self, url, timeout=None, json=None, **kw):
+            o = json["offset"]
+            calls.append(o)
+            posted = "Posted Today" if o < 40 else "Posted 30+ Days Ago"
+            posts = [{"title": f"Job {o + i}", "externalPath": f"/job/x/{o + i}", "bulletFields": [f"R{o + i}"],
+                      "postedOn": posted} for i in range(20)]
+            return WebResp(url, 200, "", "application/json", {"total": 2000 if o == 0 else 0, "jobPostings": posts})
+
+    jobs = ats.CLIENTS["workday"].fetch(S(), {"ats": "workday", "url": "https://acme.wd1.myworkdayjobs.com/Ext"})
+    assert calls == [0, 20, 40] and len(jobs) == 60 and jobs.partial

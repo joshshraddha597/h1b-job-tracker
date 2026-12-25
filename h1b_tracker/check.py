@@ -127,6 +127,8 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60, rebas
     returning many more of a site's jobs): their jobs are recorded, not reported."""
     new_jobs = []
     cutoff = (date.fromisoformat(today) - timedelta(days=prune_days)).isoformat()
+    # Partial reads never see older jobs, so their ids are kept longer, but not forever.
+    partial_cutoff = (date.fromisoformat(today) - timedelta(days=prune_days * 3)).isoformat()
     for bid, (company, board, jobs) in results.items():
         first_run = bid not in seen or bid in rebaseline
         known = seen.get(bid, {})
@@ -145,7 +147,7 @@ def diff_jobs(results: dict, seen: dict, today: str, prune_days: int = 60, rebas
                                  "_board": board})
         # Keep recently-closed ids for a while so a briefly-hidden posting isn't "new" again.
         for jid, first in known.items():
-            if jid not in current and (partial or first >= cutoff):
+            if jid not in current and first >= (partial_cutoff if partial else cutoff):
                 current[jid] = first
         seen[bid] = current
     new_jobs.sort(key=lambda j: (-int(j["lca_count"] or 0), j["company"], j["title"]))

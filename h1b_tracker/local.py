@@ -75,8 +75,8 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
     """Fetch each site; `wants(job_dict)` says which new jobs deserve a description.
 
     Workday limits how fast one address may ask (429), across all its customers' sites, so
-    pages are paced, a 429 is waited out and the site retried, and sites still refused are
-    tried once more at the end. Sites that refuse programs outright are skipped for a week."""
+    pages are paced, a site answering 429 is put off to the end of the run and retried then
+    with waits, and several busy sites in a row pause the run. Sites that refuse programs outright are skipped for a week."""
     from .details import fetch_description
     describe = describe or fetch_description
     now = now or datetime.now(timezone.utc)
@@ -87,18 +87,21 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
 
     today = now.date().isoformat()
 
-    def fetch(board):
-        b = {**with_known(board, seen.get(board_id(board)), today), "_page_pause": page_pause}
-        for attempt in range(len(backoff) + 1):
+    def fetch(board, patient):
+        # First pass: one try, so a busy site costs seconds, not minutes; it is retried at the end.
+        b = {**with_known(board, seen.get(board_id(board)), today), "_page_pause": page_pause,
+             "_retries": 3 if patient else 1}
+        waits = backoff if patient else ()
+        for attempt in range(len(waits) + 1):
             try:
                 return CLIENTS["workday"].fetch(session, b)
             except Exception as exc:
-                if _status(exc) != 429 or attempt == len(backoff):
+                if _status(exc) != 429 or attempt == len(waits):
                     raise
-                log.info("    Workday asked us to slow down; waiting %ds", backoff[attempt])
-                time.sleep(backoff[attempt])
+                log.info("    Workday asked us to slow down; waiting %ds", waits[attempt])
+                time.sleep(waits[attempt])
 
-    def read(company, cands):
+    def read(company, cands, patient=False):
         nonlocal ok
         errors, refused, limited = [], [], False
         for board in cands:
@@ -109,7 +112,7 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
                 continue
             time.sleep(pause)
             try:
-                jobs = fetch(board)
+                jobs = fetch(board, patient)
             except Exception as exc:
                 code = _status(exc)
                 limited |= code == 429
@@ -141,16 +144,25 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
             log.info("  %-34s BLOCKED %s", company["employer_name"][:34], "; ".join(errors)[:120])
             return "blocked"
         sites[bid] = {**company, "board": cands[0], "status": "error", "errors": errors, "jobs": []}
+        if limited and not patient:
+            log.info("  %-34s busy (429); will retry at the end", company["employer_name"][:34])
+            return "limited"
         log.info("  %-34s FAIL %s", company["employer_name"][:34], "; ".join(errors)[:150])
         return "limited" if limited else "error"
 
-    retry, late = [], 0
+    retry, late, busy_run = [], 0, 0
     for c, cands in targets:
         if time.monotonic() > stop_at:
             late += 1  # not saved: the GitHub run reads these sites itself
             continue
         if read(c, cands) == "limited":
             retry.append((c, cands))
+            busy_run += 1
+            if busy_run % 3 == 0:  # several sites in a row: Workday is limiting this computer
+                log.info("    Several sites busy in a row; pausing %ds", backoff[0])
+                time.sleep(backoff[0])
+        else:
+            busy_run = 0
     if late:
         log.info("Time limit (%d minutes) reached: %d sites left for the GitHub run", minutes, late)
     if retry and time.monotonic() + cooldown < stop_at:
@@ -159,7 +171,7 @@ def run_local(targets, seen: dict, wants, out_path: Path = LOCAL_FILE, pause: fl
         for c, cands in retry:
             if time.monotonic() > stop_at:
                 break
-            read(c, cands)
+            read(c, cands, patient=True)
     blocked = sum(1 for s in sites.values() if s["status"] == "blocked")
     data = {"generated": now.isoformat(timespec="seconds"), "sites": sites}
     save_json(out_path, data)

@@ -165,7 +165,7 @@ CAPTCHAs within a few queries, always from cloud and CI machines, and it is agai
 | Oracle Recruiting Cloud | **Oracle** |
 | Workday | NVIDIA, Walmart, Fidelity, Salesforce, Intel, Adobe, Capital One, Citi, PayPal, HPE, GM, CVS, Accenture, PwC, Morgan Stanley, Cisco, Intuit, Cummins |
 
-Workday lists each site's newest jobs first, so the daily read stops after two pages in a row of jobs already seen (usually 1–3 pages instead of up to 100), which keeps it under Workday's request limit. Each site still gets one full read a week, on a weekday fixed per site.
+Workday lists each site's newest jobs first, so the daily read stops after two pages in a row of jobs already seen (usually 1–3 pages instead of up to 100), which keeps it under Workday's request limit. Each site still gets one full read a week, on a weekday fixed per site. Every read, including the first, also stops at a page holding only jobs "Posted 30+ Days Ago", since those are never new.
 
 - Once a week, `verify-big` tests each candidate site and keeps the first one that returns jobs (in `data/big_boards.json`).
 - A site that worked before stays in use, but is marked `failing` if its check fails, instead of quietly going silent.

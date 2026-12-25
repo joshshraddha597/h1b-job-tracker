@@ -95,7 +95,7 @@ A few employers (Walmart, Comcast, Dell, Cummins, Netflix, Intuit at last check)
 Workday job feed behind bot protection that turns away any program, even from a home
 connection: the log shows them as `BLOCKED`. The tracker doesn't try to get around that.
 It skips them for 7 days, then tries again, and the daily email keeps them on the
-check-by-hand list. Sites that only say "too many requests" (429) are waited out and retried.
+check-by-hand list. Sites that only say "too many requests" (429) are put off to the end of the run (the log says "busy (429); will retry at the end") and retried then with waits.
 
 ## Checking on it
 

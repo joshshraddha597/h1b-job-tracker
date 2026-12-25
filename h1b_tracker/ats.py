@@ -283,6 +283,10 @@ def with_known(board: dict, known, today: str) -> dict:
     return {**board, "_known": set(known)}
 
 
+def _old_posting(posted: str) -> bool:
+    return "30+" in (posted or "")
+
+
 class Workday:
     """Workday career sites can't be guessed from a name; add them to config/overrides.json."""
     name = "workday"
@@ -309,10 +313,11 @@ class Workday:
         jobs, offset, total = [], 0, None
         # Workday lists newest jobs first: a light read stops after STOP_PAGES pages in a row
         # holding only jobs seen before, so a daily read is usually 1-3 pages, not up to 100.
+        # It also stops at a page holding only jobs "Posted 30+ Days Ago": those are never new.
         known, stale = board.get("_known"), 0
         while offset < max_jobs:
             body = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
-            r = _request(session, "post", api, json=body)
+            r = _request(session, "post", api, retries=board.get("_retries", 3), json=body)
             r.raise_for_status()
             data = r.json()
             postings = data.get("jobPostings") or []
@@ -329,6 +334,8 @@ class Workday:
             offset += 20
             if not postings or offset >= total:
                 break
+            if all(_old_posting(j.get("postedOn", "")) for j in postings):
+                return PartialJobs(jobs)
             if known is not None:
                 stale = 0 if page_new else stale + 1
                 if stale >= self.STOP_PAGES:
