@@ -1,17 +1,17 @@
-# Job statistics — updated 2026-12-24
+# Job statistics — updated 2026-12-25
 
-All matching jobs found since tracking began: **1137** at **171** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **1191** at **172** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 291 | 6 | Full-stack Engineer 4 (55), Full-stack Engineer 5 (12), Full Stack Engineer 4 (11) |
 | Amazon | 150 | 27 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, ML Engineering (3) |
-| HCL AMERICA INC | 73 | 0 | Full Stack Java Technical Lead - React.js (8), Platform Engineer II (7), Full Stack Lead (6) |
+| HCL AMERICA INC | 108 | 0 | Platform Engineer II (12), Platform Engineer III (11), Full Stack Java Technical Lead - React.js (10) |
 | Google | 59 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
 | Apple | 47 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), AI Application Engineer (2), Machine Learning Engineer - Sensing & Connectivity (2) |
 | JPMorgan Chase | 35 | 1 | AWS Software Engineer III - Backend/Java/Python (2), Lead Software Engineer (2), Lead Software Engineer - Java/AWS (2) |
-| Oracle | 30 | 2 | Senior Platform Software Engineer (7), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (5) |
-| WIPRO LIMITED | 22 | 0 | AI INTEGRATION ENGINEER L3 (3), AI ENGINEER L1 (2), FORWARD DEPLOYED ENGINEER L4 (2) |
+| WIPRO LIMITED | 35 | 0 | AI INTEGRATION ENGINEER L3 (6), AI ENGINEER L1 (4), FORWARD DEPLOYED ENGINEER L4 (2) |
+| Oracle | 31 | 2 | Senior Platform Software Engineer (8), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (5) |
 | American Express | 21 | 22 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
 | PayPal | 20 | 0 | Java Backend Engineer (9), DevSecOps Backend Engineer (2), Java Backend Engineer - Frameworks (2) |
 | Snap | 18 | 0 | Machine Learning Engineer, Level 4 (1), Machine Learning Engineer, Level 5 (1), Software Engineer, Android, Level 4 (1) |
@@ -24,6 +24,7 @@ All matching jobs found since tracking began: **1137** at **171** companies; dro
 | Nielsen Consumer LLC | 9 | 0 | Software Engineer (2), Data Engineer (Azure, SQL, PYTHON, POWER BI, POWER QUERY) (1), Senior Data Engineer (Senior Business Analyst) (1) |
 | Salesforce | 9 | 1 | Forward Deployed Engineer Senior (1), LMTS - Lead AI/ML Engineer (LLM Post-Training) (1), Lead AI Engineer - Agent Optimization & RL (1) |
 | Airbnb, Inc. | 7 | 0 | Market Associate (1), Senior Backend Engineer, GraphQL (1), Senior Fullstack Software Engineer (1) |
+| Optum Services, Inc. | 7 | 0 | Senior Software Engineer (2), Associate Data Engineer (1), Associate Software Engineer (1) |
 | Zoox Inc. | 7 | 0 | Electrical Integration Engineer - Diagnostic and System Validation (1), Electrical Integration Engineer - Diagnostics Development (1), Senior Motion Systems Integration Engineer (1) |
 | Aledade, Inc. | 6 | 0 | Senior Data Platform Engineer II (Snowflake) (1), Senior Software Engineer I- Backend/Data (1), Senior Software Engineer II- Backend/Data (1) |
 | Block, Inc. | 6 | 0 | Senior Software Engineer, Service Infrastructure — Compute & Observability (2), Software Engineer, Cloud Infrastructure — Platform Foundations (2), Senior Software Engineer, Platform Hardening (1) |
@@ -31,7 +32,6 @@ All matching jobs found since tracking began: **1137** at **171** companies; dro
 | Gnau Inc. | 5 | 0 | Senior Software Engineer, Data Orchestration Engine (1), Senior Software Engineer, New Verticals (1), Senior Software Engineer, Platform (1) |
 | Morgan Stanley | 5 | 0 | Client Relationship Analyst (1), Fiduciary Consulting Group - Participant Education and Engagement Lead - Executive Director (1), Institutional Securities Strategic Consulting & Transformation , Associate/Senior Associate, Business Solutions Group - ISGM (1) |
 | OpenAI OpCo, LLC | 5 | 0 | Applied AI Delivery Lead (Spanish-Speaking) - NYC (1), Applied AI Delivery Lead (Spanish-Speaking) - San Francisco (1), Applied AI Delivery Lead (Spanish-Speaking) - US Remote (1) |
-| Optum Services, Inc. | 5 | 0 | Senior Software Engineer (2), Associate Data Engineer (1), Associate Software Engineer (1) |
 | Roblox Corporation | 5 | 0 | Security Software Engineer Technical Lead - Threat Vulnerability Management  (1), Software Engineer, Account Authentication (1), Software Engineer, Continuous Integration (1) |
 | SCALIAN CORPORATION | 5 | 0 | Data Engineer (2),  Software Engineer – Cybersecurity & AI/ML (M/F) (1), Full Stack Developer (1) |
 | XORIANT CORPORATION | 5 | 0 | Sr. Backend Developer (3), Backend Developer (1), Software Engineer (1) |
