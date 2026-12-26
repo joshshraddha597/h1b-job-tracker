@@ -1,16 +1,16 @@
-# Job statistics — updated 2026-12-25
+# Job statistics — updated 2026-12-26
 
-All matching jobs found since tracking began: **1193** at **172** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **1203** at **173** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 291 | 6 | Full-stack Engineer 4 (55), Full-stack Engineer 5 (12), Full Stack Engineer 4 (11) |
 | Amazon | 150 | 27 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, ML Engineering (3) |
-| HCL AMERICA INC | 110 | 0 | Platform Engineer II (12), Platform Engineer III (12), Full Stack Java Technical Lead - React.js (10) |
+| HCL AMERICA INC | 114 | 0 | Platform Engineer II (12), Platform Engineer III (12), Full Stack Java Technical Lead - React.js (10) |
 | Google | 59 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
 | Apple | 47 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), AI Application Engineer (2), Machine Learning Engineer - Sensing & Connectivity (2) |
+| WIPRO LIMITED | 40 | 0 | FORWARD DEPLOYED ENGINEER L4 (7), AI INTEGRATION ENGINEER L3 (6), AI ENGINEER L1 (4) |
 | JPMorgan Chase | 35 | 1 | AWS Software Engineer III - Backend/Java/Python (2), Lead Software Engineer (2), Lead Software Engineer - Java/AWS (2) |
-| WIPRO LIMITED | 35 | 0 | AI INTEGRATION ENGINEER L3 (6), AI ENGINEER L1 (4), FORWARD DEPLOYED ENGINEER L4 (2) |
 | Oracle | 31 | 2 | Senior Platform Software Engineer (8), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (5) |
 | American Express | 21 | 22 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
 | PayPal | 20 | 0 | Java Backend Engineer (9), DevSecOps Backend Engineer (2), Java Backend Engineer - Frameworks (2) |

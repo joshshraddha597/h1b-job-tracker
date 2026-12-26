@@ -5,7 +5,7 @@
    "max_jobs": 400,
    "url": "https://att.wd1.myworkdayjobs.com/ATTGeneral"
   },
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://att.wd1.myworkdayjobs.com/ATTGeneral": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs"
   },
@@ -76,7 +76,7 @@
  "Atlassian": {
   "board": null,
   "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -101,7 +101,7 @@
  },
  "Barclays": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays": "HTTPError: 429 Client Error: Too Many Requests for url: https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs"
   },
@@ -122,7 +122,7 @@
    "max_jobs": 1000,
    "url": "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers"
   },
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cvshealth.wd1.myworkdayjobs.com/wday/cxs/cvshealth/CVS_Health_Careers/jobs"
   },
@@ -141,7 +141,7 @@
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Capital One": {
@@ -157,13 +157,13 @@
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://www.schwabjobs.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://jobs.spectrum.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -182,9 +182,11 @@
    "max_jobs": 1000,
    "url": "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers"
   },
-  "checked": "2026-12-18",
-  "sample_job": "ASIC DFT Emulation Technical Lead",
-  "status": "ok"
+  "checked": "2026-12-26",
+  "errors": {
+   "workday:https://cisco.wd5.myworkdayjobs.com/Cisco_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/Cisco_Careers/jobs"
+  },
+  "status": "failing"
  },
  "Citi": {
   "board": {
@@ -208,7 +210,7 @@
  },
  "Comcast": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
@@ -216,17 +218,17 @@
  },
  "Cummins": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
-   "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
+   "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
   "status": "unverified"
  },
  "Dell": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
-   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
+   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
   "status": "unverified"
  },
@@ -242,7 +244,7 @@
  "Docusign": {
   "board": null,
   "careers_url": "https://careers.docusign.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -312,7 +314,7 @@
    "max_jobs": 1000,
    "url": "https://generalmotors.wd5.myworkdayjobs.com/Careers_GM"
   },
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://generalmotors.wd5.myworkdayjobs.com/Careers_GM": "HTTPError: 429 Client Error: Too Many Requests for url: https://generalmotors.wd5.myworkdayjobs.com/wday/cxs/generalmotors/Careers_GM/jobs"
   },
@@ -330,7 +332,7 @@
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Google": {
@@ -346,7 +348,7 @@
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -355,12 +357,9 @@
    "max_jobs": 1000,
    "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe"
   },
-  "checked": "2026-12-25",
-  "errors": {
-   "workday:https://hpe.wd5.myworkdayjobs.com/ACJobSite": "HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/ACJobSite/jobs",
-   "workday:https://hpe.wd5.myworkdayjobs.com/Jobsathpe": "HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/Jobsathpe/jobs"
-  },
-  "status": "failing"
+  "checked": "2026-12-26",
+  "sample_job": "Key Account Manager - Vodafone Turkey",
+  "status": "ok"
  },
  "HubSpot": {
   "board": {
@@ -377,20 +376,22 @@
    "max_jobs": 400,
    "url": "https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site"
   },
-  "checked": "2026-12-18",
-  "sample_job": "Director, Stars HEDIS Improvement and Operations – Care Coordination",
-  "status": "ok"
+  "checked": "2026-12-26",
+  "errors": {
+   "workday:https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site": "HTTPError: 429 Client Error: Too Many Requests for url: https://humana.wd5.myworkdayjobs.com/wday/cxs/humana/Humana_External_Career_Site/jobs"
+  },
+  "status": "failing"
  },
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Intel": {
@@ -405,7 +406,7 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 429 Client Error: Too Many Requests for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
@@ -439,7 +440,7 @@
    "max_jobs": 400,
    "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
   },
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://mastercard.wd1.myworkdayjobs.com/CorporateCareers": "HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   },
@@ -507,10 +508,10 @@
  },
  "Netflix": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
-   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
+   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
   },
   "status": "unverified"
  },
@@ -564,7 +565,7 @@
    "max_jobs": 400,
    "url": "https://relx.wd3.myworkdayjobs.com/relx"
   },
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://relx.wd3.myworkdayjobs.com/relx": "HTTPError: 429 Client Error: Too Many Requests for url: https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/relx/jobs"
   },
@@ -632,24 +633,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -659,13 +660,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://careers.unitedhealthgroup.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Visa": {
@@ -674,13 +675,15 @@
    "max_jobs": 400,
    "url": "https://visa.wd5.myworkdayjobs.com/Visa"
   },
-  "checked": "2026-12-18",
-  "sample_job": "Director Software Engineering",
-  "status": "ok"
+  "checked": "2026-12-26",
+  "errors": {
+   "workday:https://visa.wd5.myworkdayjobs.com/Visa": "HTTPError: 429 Client Error: Too Many Requests for url: https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs"
+  },
+  "status": "failing"
  },
  "Walmart": {
   "board": null,
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "errors": {
    "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 429 Client Error: Too Many Requests for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
@@ -699,7 +702,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "status": "not_covered"
  },
  "Workday": {
@@ -708,9 +711,11 @@
    "max_jobs": 400,
    "url": "https://workday.wd5.myworkdayjobs.com/Workday"
   },
-  "checked": "2026-12-18",
-  "sample_job": "Enterprise Account Executive - Large Enterprise",
-  "status": "ok"
+  "checked": "2026-12-26",
+  "errors": {
+   "workday:https://workday.wd5.myworkdayjobs.com/Workday": "HTTPError: 429 Client Error: Too Many Requests for url: https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/jobs"
+  },
+  "status": "failing"
  },
  "Yahoo": {
   "board": {
