@@ -1,17 +1,17 @@
 # Job statistics — updated 2026-12-26
 
-All matching jobs found since tracking began: **1203** at **173** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **1219** at **174** companies; dropped for red flags: **106**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 291 | 6 | Full-stack Engineer 4 (55), Full-stack Engineer 5 (12), Full Stack Engineer 4 (11) |
 | Amazon | 150 | 27 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, ML Engineering (3) |
-| HCL AMERICA INC | 114 | 0 | Platform Engineer II (12), Platform Engineer III (12), Full Stack Java Technical Lead - React.js (10) |
+| HCL AMERICA INC | 124 | 0 | Platform Engineer III (15), Platform Engineer II (13), Full Stack Java Technical Lead - React.js (10) |
 | Google | 59 | 0 | Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1), Forward Deployed Engineer III, Generative AI, Google Cloud (1) |
 | Apple | 47 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), AI Application Engineer (2), Machine Learning Engineer - Sensing & Connectivity (2) |
 | WIPRO LIMITED | 40 | 0 | FORWARD DEPLOYED ENGINEER L4 (7), AI INTEGRATION ENGINEER L3 (6), AI ENGINEER L1 (4) |
 | JPMorgan Chase | 35 | 1 | AWS Software Engineer III - Backend/Java/Python (2), Lead Software Engineer (2), Lead Software Engineer - Java/AWS (2) |
-| Oracle | 31 | 2 | Senior Platform Software Engineer (8), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (5) |
+| Oracle | 32 | 2 | Senior Platform Software Engineer (8), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (5) |
 | American Express | 21 | 22 | Sr AI Engineer II - Enterprise Architecture (3), AI Engineer II - GSGT Corporate Technology (1), Agentic AI Engineer III - Enterprise AI Platforms (1) |
 | PayPal | 20 | 0 | Java Backend Engineer (9), DevSecOps Backend Engineer (2), Java Backend Engineer - Frameworks (2) |
 | Snap | 18 | 0 | Machine Learning Engineer, Level 4 (1), Machine Learning Engineer, Level 5 (1), Software Engineer, Android, Level 4 (1) |
@@ -33,6 +33,7 @@ All matching jobs found since tracking began: **1203** at **173** companies; dro
 | Morgan Stanley | 5 | 0 | Client Relationship Analyst (1), Fiduciary Consulting Group - Participant Education and Engagement Lead - Executive Director (1), Institutional Securities Strategic Consulting & Transformation , Associate/Senior Associate, Business Solutions Group - ISGM (1) |
 | OpenAI OpCo, LLC | 5 | 0 | Applied AI Delivery Lead (Spanish-Speaking) - NYC (1), Applied AI Delivery Lead (Spanish-Speaking) - San Francisco (1), Applied AI Delivery Lead (Spanish-Speaking) - US Remote (1) |
 | Roblox Corporation | 5 | 0 | Security Software Engineer Technical Lead - Threat Vulnerability Management  (1), Software Engineer, Account Authentication (1), Software Engineer, Continuous Integration (1) |
+| Rocket | 5 | 0 | Software Engineer I (2), Software Engineer II (2), Public Relations Associate - Editorial & Data Storytelling (1) |
 | SCALIAN CORPORATION | 5 | 0 | Data Engineer (2),  Software Engineer – Cybersecurity & AI/ML (M/F) (1), Full Stack Developer (1) |
 | XORIANT CORPORATION | 5 | 0 | Sr. Backend Developer (3), Backend Developer (1), Software Engineer (1) |
 | Carvana, LLC | 4 | 0 | Auto Airbrush Technician (1), Auto Body Tech - 2nd Shift - Mon to Thur (1), Auto Body Tech Entry-Level (1) |
@@ -53,4 +54,3 @@ All matching jobs found since tracking began: **1203** at **173** companies; dro
 | Gen Digital Inc. | 3 | 0 | Senior Data Engineer (1), Senior Software Engineer (1), Sr Software Engineer (1) |
 | Gusto, Inc. | 3 | 0 | Client Platform Engineer (1), Staff Software Engineer, Gustie Assist (1), Staff Software Engineer, Pricing and Packaging Engineering (1) |
 | Lambda, Inc. | 3 | 0 | Software Development Engineer (1), Software Engineer (1), Software Engineer – Identity & Access Management (1) |
-| LangChain Inc. | 3 | 0 | Senior Backend Software Engineer, AI Observability & Evals Platform (NYC) (1), Senior Frontend Engineer, Enterprise Readiness & Identity  (1), Senior Software Engineer, Database Reliability  (1) |
