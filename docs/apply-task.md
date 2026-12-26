@@ -14,9 +14,11 @@ Google Drive.
    **Gmail** connectors connected.
 2. Simplify extension in that Chrome, with your profile filled in.
 3. Copy `config/apply_answers.example.json` to `data/local/apply/answers.json` and fill it in.
-4. Sign in on Chrome to any company career accounts you already have (Workday sites mostly need
-   one). Claude does not create accounts or passwords; jobs that need a new account come back to
-   you as pending.
+4. Optional: no need to stay signed in to career sites. Many (Greenhouse, Lever, Ashby) take
+   applications without an account. Sites that ask you to sign in or make an account (most
+   Workday sites) come back as pending with "needs sign-in" or "needs your account", and you
+   finish those yourself from the summary's links. Saving those passwords in Chrome's password
+   manager makes that quick.
 5. In the Claude desktop app, schedule a daily task at 9:00 AM in the `h1b-job-tracker` folder
    with the prompt: *Follow docs/apply-task.md for today.*
 
@@ -35,8 +37,10 @@ Google Drive.
       on this computer as `data/local/apply/<today>/<resume>.pdf` (that copy is what gets
       uploaded), then put it in Google Drive as `<drive_folder>/<resume>.pdf` and as an editable
       Google Doc with the same name.
-   3. Click Apply. If the site needs a new account, a password, an email code or a CAPTCHA:
-      pending, with that as the reason. Do not try to get past it.
+   3. Click Apply. If the site asks you to sign in: pending, reason "needs sign-in" (unless
+      Chrome is already signed in to it). If it needs a new account, an email code or a CAPTCHA:
+      pending, with that as the reason. Never type a password and never try to get past it. Move
+      on quickly: a sign-in page should cost under a minute.
    4. Let Simplify autofill. Then check every field against the resume and `answers.json`, put
       `earliest_start` in start-date fields, and upload the local tailored PDF in place of any
       resume Simplify attached.
