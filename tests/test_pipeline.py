@@ -1222,3 +1222,67 @@ def test_workday_read_stops_at_pages_of_old_jobs():
 
     jobs = ats.CLIENTS["workday"].fetch(S(), {"ats": "workday", "url": "https://acme.wd1.myworkdayjobs.com/Ext"})
     assert calls == [0, 20, 40] and len(jobs) == 60 and jobs.partial
+
+
+def _history(tmp_path, rows):
+    import csv as _csv
+    p = tmp_path / "hist.csv"
+    with p.open("w", newline="") as fh:
+        w = _csv.DictWriter(fh, fieldnames=["date", "fit_score", "company", "title", "location", "url", "ats",
+                                            "company_key", "id"])
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+    return p
+
+
+def test_apply_queue_picks_best_fresh_jobs_and_skips_done(tmp_path):
+    from h1b_tracker import apply
+    def row(i, fit, day, ck="acme", title=None):
+        return {"date": day, "fit_score": fit, "company": "Acme Inc.", "title": title or f"Engineer {i}",
+                "location": "", "url": f"https://x/{i}", "ats": "greenhouse", "company_key": ck, "id": str(i)}
+    hist = _history(tmp_path, [
+        row(1, 90, "2026-12-26"), row(2, 49, "2026-12-26"),                      # 2: fit too low
+        row(3, 95, "2026-12-10"),                                                # 3: too old
+        row(4, 80, "2026-12-26", title="Engineer 1"),                            # 4: same role as 1
+        row(5, 85, "2026-12-26"), row(6, 84, "2026-12-26"), row(7, 83, "2026-12-26"),  # 7: 4th at Acme
+        row(8, 70, "2026-12-26", ck="beta"), row(9, 99, "2026-12-26", ck="beta"),
+        row(10, 92, "2026-12-22", ck="gamma"),                                   # 4 days old: 92-12=80
+    ])
+    tracker = {"beta|9": {"job_id": "9", "company_key": "beta", "title": "Engineer 9", "status": "applied"}}
+    q = apply.build_queue("2026-12-26", hist, tracker)
+    assert [j["job_id"] for j in q] == ["1", "5", "6", "10", "8"]
+    assert q[0]["resume"] == "Resume_Acme_Engineer-1"
+    assert len(apply.build_queue("2026-12-26", hist, tracker, max_jobs=2)) == 2
+
+
+def test_apply_record_and_not_reached_jobs_come_back(tmp_path):
+    from h1b_tracker import apply
+    hist = _history(tmp_path, [{"date": "2026-12-26", "fit_score": 90, "company": "Acme", "title": "Dev",
+                                "location": "", "url": "https://x/1", "ats": "", "company_key": "acme", "id": "1"},
+                               {"date": "2026-12-26", "fit_score": 80, "company": "Acme", "title": "QA",
+                                "location": "", "url": "https://x/2", "ats": "", "company_key": "acme", "id": "2"}])
+    tp = tmp_path / "apply" / "applications.csv"
+    q = apply.build_queue("2026-12-26", hist, apply.load_tracker(tp))
+    apply.write_queue(q, "2026-12-26", tmp_path / "apply", tp)
+    assert (tmp_path / "apply" / "2026-12-26" / "queue.md").exists()
+    apply.record("1", "applied", tracker_path=tp, resume_pdf="https://drive/x")
+    q2 = apply.build_queue("2026-12-27", hist, apply.load_tracker(tp))
+    assert [j["job_id"] for j in q2] == ["2"]  # 2 was never reached, so it is queued again
+    import pytest as _pytest
+    with _pytest.raises(SystemExit):
+        apply.record("1", "sent", tracker_path=tp)
+
+
+def test_apply_review_week_then_submit_and_summary(tmp_path):
+    from h1b_tracker import apply
+    sp = tmp_path / "settings.json"
+    assert apply.mode_for("2026-12-26", sp) == "review" and apply.mode_for("2027-01-01", sp) == "review"
+    assert apply.mode_for("2027-01-02", sp) == "submit"
+    assert apply.start_date("2026-12-26") == "2026-12-28" and apply.start_date("2026-12-28") == "2027-01-04"
+    tp = tmp_path / "a.csv"
+    apply.save_tracker({"acme|1": {"job_id": "1", "company_key": "acme", "company": "Acme", "title": "Dev",
+                                    "url": "https://x/1", "queued": "2026-12-26", "status": "pending",
+                                    "reason": "needs your account"}}, tp)
+    text, counts = apply.summary("2026-12-26", tp, tmp_path)
+    assert counts["pending"] == 1 and "needs your account" in text and (tmp_path / "2026-12-26" / "summary.md").exists()

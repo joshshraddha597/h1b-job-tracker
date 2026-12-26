@@ -6,3 +6,4 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 scripts/windows/last_run.log
+data/local/apply/

@@ -1,0 +1,12 @@
+{
+  "_note": "Copy to data/local/apply/answers.json on your PC and fill in. That folder is git-ignored: never commit your answers.",
+  "authorized_to_work_in_us": "",
+  "require_sponsorship_now_or_future": "",
+  "current_visa_status": "",
+  "work_authorization_end_date": "",
+  "salary_expectation": "",
+  "willing_to_relocate": "",
+  "earliest_start_date": "use the queue's earliest_start",
+  "how_did_you_hear": "",
+  "unknown_question": "Stop and mark the job pending with the question as the reason. Never guess."
+}

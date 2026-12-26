@@ -315,6 +315,10 @@ America, Walmart and Comcast are read by a small daily task on your Windows PC i
 Setup takes about 15 minutes: see **[docs/windows-setup.md](docs/windows-setup.md)**. Without it,
 those sites are simply skipped (the report says so).
 
+### Applying from your own computer
+
+Each morning a Claude task on your PC picks up to 30 of the week's new jobs with fit 50+, tailors a resume for each one, and fills the application on the company's own site with Simplify. Steps are in [docs/apply-task.md](docs/apply-task.md). The first week it stops before Submit; after that it submits. It ends the day with an email of applied and pending roles. Where you applied, your answers and your resumes stay on your PC and in your private Google Drive, never in this repo.
+
 ## Commands
 
 | Command | What it does |
@@ -324,6 +328,9 @@ those sites are simply skipped (the report says so).
 | `verify-big [--force]` | Test the big employers' career sites |
 | `detect-platforms [--minutes N] [--top N]` | Platform readers + headless-browser detection (needs playwright) |
 | `workday-local [--pause S]` | On your PC: read Workday sites into `data/local/workday.json` |
+| `apply-queue [--min-fit 50] [--max 30]` | On your PC: pick today's jobs to apply to |
+| `apply-record JOB_ID STATUS [--reason ...]` | On your PC: record what happened to a queued job |
+| `apply-summary` | On your PC: the day's applied and pending roles |
 | `check [--no-notify]` | Fetch jobs, diff, write the report, notify |
 | `daily [--discover-batch N]` | `discover` a batch, then `check` (used by CI) |
 
