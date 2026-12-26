@@ -31,14 +31,15 @@ Google Drive.
       If the page says no sponsorship, US citizens only or a clearance is required: skipped with
       that reason.
    2. **Tailor the resume** with the shraddha-experience-bank skill against the job description
-      on the page: true facts only, reordered and reworded to match the job's skills. Save it in
-      Google Drive as `<drive_folder>/<resume>.pdf` and as an editable Google Doc with the same
-      name.
+      on the page: true facts only, reordered and reworded to match the job's skills. Save the PDF
+      on this computer as `data/local/apply/<today>/<resume>.pdf` (that copy is what gets
+      uploaded), then put it in Google Drive as `<drive_folder>/<resume>.pdf` and as an editable
+      Google Doc with the same name.
    3. Click Apply. If the site needs a new account, a password, an email code or a CAPTCHA:
       pending, with that as the reason. Do not try to get past it.
    4. Let Simplify autofill. Then check every field against the resume and `answers.json`, put
-      `earliest_start` in start-date fields, and upload the tailored PDF in place of any resume
-      Simplify attached.
+      `earliest_start` in start-date fields, and upload the local tailored PDF in place of any
+      resume Simplify attached.
    5. A required question with no answer in `answers.json` or the resume: pending, with the
       question as the reason. Never guess, and never answer a legal attestation differently from
       `answers.json`.
