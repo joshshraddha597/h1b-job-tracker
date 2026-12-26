@@ -57744,12 +57744,24 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://careers.cisco.com/global/en/home",
+    "job_count": 200,
+    "url": "https://careers.cisco.com/global/en"
+   }
+  ],
   "careers_url": "https://careers.cisco.com/global/en/home",
   "checked": "2026-12-16",
   "employer_name": "Cisco Systems, Inc.",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-26",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "ciscosystems",
    "cisco-systems",
@@ -129532,8 +129544,11 @@
  },
  "humana": {
   "boards": [],
+  "browser_checked": "2026-12-26",
   "checked": "2026-12-16",
   "employer_name": "Humana Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-26",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
