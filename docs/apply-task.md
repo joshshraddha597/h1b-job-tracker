@@ -1,71 +1,54 @@
-# Daily apply task (runs on your PC)
+# Daily tailored resumes (runs on your PC)
 
-This is the step-by-step a Claude session on your PC follows each morning, after the Workday
-reader (6:45 AM) and the GitHub run (about 7:20 AM Central). It applies on each company's own
-website in your Chrome, using Claude in Chrome and the Simplify extension.
+Each morning, after the GitHub run (about 7:20 AM Central), a Claude task on your PC makes a
+tailored resume for each of the day's best jobs and saves it to Google Drive. You apply
+yourself (Simplify helps fill the forms) and mark what you applied to in the tracker.
 
-Your answers, the record of where you applied and the resumes never go in this public repo:
-answers and the record live in `data/local/apply/` (git-ignored) and resumes in your private
-Google Drive.
+Nothing personal goes in this public repo: your profile and the working files are in
+`data/local/apply/` (git-ignored), and the resumes and tracker are in your Google Drive.
 
 ## One-time setup
 
-1. Claude desktop app on the PC, with **Claude in Chrome** turned on and the **Google Drive** and
-   **Gmail** connectors connected.
-2. Simplify extension in that Chrome, with your profile filled in.
-3. Copy `config/apply_answers.example.json` to `data/local/apply/answers.json` and fill it in.
-4. Optional: no need to stay signed in to career sites. Many (Greenhouse, Lever, Ashby) take
-   applications without an account. Sites that ask you to sign in or make an account (most
-   Workday sites) come back as pending with "needs sign-in" or "needs your account", and you
-   finish those yourself from the summary's links. Saving those passwords in Chrome's password
-   manager makes that quick.
-5. In the Claude desktop app, schedule a daily task at 9:00 AM in the `h1b-job-tracker` folder
-   with the prompt: *Follow docs/apply-task.md for today.*
+1. Install **Google Drive for desktop** and sign in. It shows My Drive as a drive letter
+   (usually `G:\My Drive`). If yours is somewhere else, create `data/local/apply/settings.json`
+   with `{"drive_dir": "D:\\My Drive"}` (your path, with doubled backslashes).
+2. In the repo folder: `git pull`, then `python -m pip install -r requirements.txt`.
+3. Copy `config/apply_profile.example.json` to `data/local/apply/profile.json` and fill in the
+   name, email, phone, location and links that go at the top of every resume.
+4. In the Claude desktop app, open the Code tab, then Scheduled, then New task (Local). Name it
+   `h1b-resumes`, pick the `h1b-job-tracker` folder, turn on **Only on this computer**, set a
+   daily schedule (Edit, then Custom `0 9 * * *` for 9 AM) and permission mode **Accept edits**.
+   Instructions: *Follow docs/apply-task.md for today.*
+5. Click **Run now** once while at the PC and choose "always allow" for the commands it runs.
 
-## Each day
+## Each day (what the task does)
 
-1. **Queue.** In the repo folder run `git pull`, then `python -m h1b_tracker apply-queue`.
-   Read `data/local/apply/<today>/queue.json`: its `mode` (review or submit), `earliest_start`,
-   `drive_folder` and the jobs, best first. Load `data/local/apply/answers.json`.
-2. **For each job in order** (stop starting new ones at 5:00 PM; the rest come back tomorrow):
-   1. Open the job's `url` in a new Chrome tab. If the page is gone or the job is closed:
-      `apply-record <job_id> skipped --company-key <key> --reason "dead link"`.
-      If the page says no sponsorship, US citizens only or a clearance is required: skipped with
-      that reason.
-   2. **Tailor the resume** with the shraddha-experience-bank skill against the job description
-      on the page: true facts only, reordered and reworded to match the job's skills. Save the PDF
-      on this computer as `data/local/apply/<today>/<resume>.pdf` (that copy is what gets
-      uploaded), then put it in Google Drive as `<drive_folder>/<resume>.pdf` and as an editable
-      Google Doc with the same name.
-   3. Click Apply. If the site asks you to sign in: pending, reason "needs sign-in" (unless
-      Chrome is already signed in to it). If it needs a new account, an email code or a CAPTCHA:
-      pending, with that as the reason. Never type a password and never try to get past it. Move
-      on quickly: a sign-in page should cost under a minute.
-   4. Let Simplify autofill. Then check every field against the resume and `answers.json`, put
-      `earliest_start` in start-date fields, and upload the local tailored PDF in place of any
-      resume Simplify attached.
-   5. A required question with no answer in `answers.json` or the resume: pending, with the
-      question as the reason. Never guess, and never answer a legal attestation differently from
-      `answers.json`.
-   6. **Review mode:** stop before Submit, leave the tab open, record `review`.
-      **Submit mode:** press Submit, wait for the confirmation page, record `applied`. If there is
-      no confirmation, record pending with "no confirmation shown".
-   7. Record with the Drive links:
-      `python -m h1b_tracker apply-record <job_id> <status> --company-key <key> --reason "..." --resume-pdf <link> --resume-doc <link>`
-3. **End of day.** Run `python -m h1b_tracker apply-summary`. Add its rows to the Google Sheet
-   `H1B applications tracker` in Drive (one row per job: date, status, company, role, link,
-   reason, resume links) and email the summary to yourself with Gmail, subject
-   `Applications <date>: N applied, M pending`.
+1. In the repo folder run `git pull`, then `python -m h1b_tracker apply-queue`. It prints the
+   jobs and writes `data/local/apply/<today>/queue.json`.
+2. For every job in `queue.json` with `"has_text": true`, start the **resume-tailor** agent with
+   its `job_file` and `content_file` paths. Start up to 5 at a time and wait for them. Each one
+   starts fresh, so the day doesn't get more expensive as it goes. Do not read the job files or
+   the experience bank yourself.
+3. Run `python -m h1b_tracker apply-build`. It makes a PDF and a Word file for each job in
+   `My Drive\H1B applications\<today>\`, writes `index.md` there, and updates
+   `My Drive\H1B applications\Applications tracker.xlsx`.
+4. Reply with the build's summary lines. Nothing else is needed.
 
-## Statuses
+If a helper fails, the job's status is "tailoring failed" and it is queued again tomorrow.
+
+## Your part
+
+- Open `index.md` or the tracker, apply on the job link with the matching resume.
+- In the tracker, change Status to **applied** (or **skip**, or anything else you like, such as
+  interview). Jobs you have marked are never queued again; "resume ready" jobs you haven't
+  marked stay as they are.
+- The Word file opens in Google Docs for edits; save a new PDF from there if you change it.
+
+## Statuses the code sets
 
 | Status | Meaning |
 |---|---|
-| applied | Submitted, confirmation seen |
-| review | Filled, stopped before Submit (review mode): press Submit yourself |
-| pending | Needs you: account, CAPTCHA, unknown question, no confirmation |
-| skipped | Dead link, closed, red flag on the page, duplicate |
-| not_reached | The day ran out; queued again tomorrow |
-
-The first 7 days are review mode. To change it, edit `data/local/apply/settings.json`:
-`{"mode": "review"}` or `{"mode": "submit"}`, or a later `"review_until"` date.
+| resume ready | PDF and Word files are in that day's folder |
+| tailoring failed | the helper wrote nothing usable; queued again tomorrow |
+| no job text | the job page couldn't be read; tailor by hand from the link |
+| queued | picked today, not finished; queued again tomorrow |

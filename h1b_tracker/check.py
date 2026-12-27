@@ -305,6 +305,9 @@ def apply_retention(reports_dir: Path, data_dir: Path, today: str, keep_days: in
             f.unlink()
             removed += 1
 
+    from .apply import prune_job_text
+    prune_job_text(data_dir / "job_text", cutoff)
+
     archive_path = data_dir / "job_stats_archive.csv"
     archive = {}
     for r in _read_rows(archive_path):

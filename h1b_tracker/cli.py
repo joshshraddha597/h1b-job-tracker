@@ -142,6 +142,8 @@ def cmd_check(a):
                 or ((profile.title_fits(j["title"]) if profile.enabled else True)
                     and chk.job_passes(j, loc_only if profile.enabled else filters))]
     new_jobs, dropped = screen_and_score(new_jobs, profile.data)
+    from .apply import save_job_text
+    save_job_text(new_jobs, DATA / "job_text", today)
     stats = {"boards": len(pairs), "errors": len(errors), "baseline": baseline, "local_sites": len(fresh),
              "local_expected": (DATA / "local" / "workday.json").exists(),
              "jobs": sum(len(r[2]) for r in results.values()), "new_total": len(new_all),
@@ -236,23 +238,24 @@ def run_browser_step(companies, minutes: float, top: int = 500) -> dict | None:
 def cmd_apply_queue(a):
     from . import apply
     today = a.date or date.today().isoformat()
-    queue = apply.build_queue(today, min_fit=a.min_fit, max_jobs=a.max, days=a.days)
+    root = apply.drive_root()
+    tracker = apply.load_tracker(root / apply.TRACKER_NAME)
+    queue = apply.build_queue(today, tracker=tracker, min_fit=a.min_fit, max_jobs=a.max, days=a.days)
     folder = apply.write_queue(queue, today)
-    print(f"{len(queue)} jobs queued for {today}: {folder / 'queue.md'}")
+    print(f"{len(queue)} jobs queued for {today}: {folder / 'queue.json'}")
+    print(f"Resumes will go to: {root / today}")
     for j in queue:
-        print(f"  {j['n']:>2}. [{j['fit_score']}] {j['company'][:30]} - {j['title'][:60]}")
+        flag = "" if j["has_text"] else "   (job page unreadable: no helper needed)"
+        print(f"  {j['n']:>2}. [{j['fit_score']}] {j['company'][:30]} - {j['title'][:60]}{flag}")
 
 
-def cmd_apply_record(a):
+def cmd_apply_build(a):
     from . import apply
-    r = apply.record(a.job_id, a.status, a.reason, a.company_key, a.resume_pdf, a.resume_doc)
-    print(f"{r['company']} - {r['title']}: {r['status']} {r['reason']}".strip())
-
-
-def cmd_apply_summary(a):
-    from . import apply
-    text, _ = apply.summary(a.date or date.today().isoformat())
-    print(text)
+    r = apply.build(a.date or date.today().isoformat())
+    c = r["counts"]
+    print(f"{c[apply.READY]} resumes ready, {c[apply.FAILED]} failed (retried tomorrow), "
+          f"{c[apply.NO_TEXT]} job pages unreadable.")
+    print(f"Files: {r['folder']}\nTracker: {r['tracker']}")
 
 
 def cmd_workday_local(a):
@@ -407,25 +410,16 @@ def main(argv=None):
     wl.add_argument("--minutes", type=float, default=120, help="Stop starting new sites after this many minutes")
     wl.set_defaults(func=cmd_workday_local)
 
-    aq = sub.add_parser("apply-queue", help="Run on your own computer: pick today's jobs to apply to")
+    aq = sub.add_parser("apply-queue", help="Run on your own computer: pick today's jobs for tailored resumes")
     aq.add_argument("--date", help="Override today's date (YYYY-MM-DD)")
     aq.add_argument("--min-fit", type=int, default=50)
     aq.add_argument("--max", type=int, default=30, help="At most this many jobs")
     aq.add_argument("--days", type=int, default=7, help="Consider jobs found in the last N days")
     aq.set_defaults(func=cmd_apply_queue)
 
-    ar = sub.add_parser("apply-record", help="Run on your own computer: record what happened to a queued job")
-    ar.add_argument("job_id")
-    ar.add_argument("status", choices=["applied", "review", "pending", "skipped", "not_reached"])
-    ar.add_argument("--reason", default="")
-    ar.add_argument("--company-key", default="")
-    ar.add_argument("--resume-pdf", default="", help="Drive link of the tailored PDF")
-    ar.add_argument("--resume-doc", default="", help="Drive link of the editable Google Doc")
-    ar.set_defaults(func=cmd_apply_record)
-
-    asum = sub.add_parser("apply-summary", help="Run on your own computer: the day's applied and pending roles")
-    asum.add_argument("--date", help="Override today's date (YYYY-MM-DD)")
-    asum.set_defaults(func=cmd_apply_summary)
+    ab = sub.add_parser("apply-build", help="Run on your own computer: make the resume files and update the tracker")
+    ab.add_argument("--date", help="Override today's date (YYYY-MM-DD)")
+    ab.set_defaults(func=cmd_apply_build)
 
     bp = sub.add_parser("detect-platforms",
                         help="Open careers pages of uncovered top companies in a headless browser (needs playwright)")

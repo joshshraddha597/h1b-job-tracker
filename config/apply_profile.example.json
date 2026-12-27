@@ -1,0 +1,8 @@
+{
+  "_note": "Copy to data/local/apply/profile.json on your PC and fill in. That folder is git-ignored: never commit it.",
+  "name": "",
+  "email": "",
+  "phone": "",
+  "location": "",
+  "links": ["linkedin.com/in/...", "github.com/..."]
+}

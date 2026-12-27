@@ -1249,40 +1249,64 @@ def test_apply_queue_picks_best_fresh_jobs_and_skips_done(tmp_path):
         row(8, 70, "2026-12-26", ck="beta"), row(9, 99, "2026-12-26", ck="beta"),
         row(10, 92, "2026-12-22", ck="gamma"),                                   # 4 days old: 92-12=80
     ])
-    tracker = {"beta|9": {"job_id": "9", "company_key": "beta", "title": "Engineer 9", "status": "applied"}}
+    tracker = {"beta|9": {"Job ID": "9", "Company key": "beta", "Role": "Engineer 9", "Status": "applied"}}
     q = apply.build_queue("2026-12-26", hist, tracker)
     assert [j["job_id"] for j in q] == ["1", "5", "6", "10", "8"]
     assert q[0]["resume"] == "Resume_Acme_Engineer-1"
     assert len(apply.build_queue("2026-12-26", hist, tracker, max_jobs=2)) == 2
 
 
-def test_apply_record_and_not_reached_jobs_come_back(tmp_path):
+RESUME = {"headline": "Senior Software Engineer", "summary": "Builds things – reliably.",
+          "skills": [{"category": "Languages", "items": ["Python", "Java"]}],
+          "experience": [{"title": "Engineer", "company": "Org", "location": "Remote", "dates": "2023 - now",
+                          "bullets": ["Did a thing “well”", "Another"]}],
+          "projects": [], "education": [{"degree": "MS CS", "school": "Uni", "dates": "2024"}],
+          "gap_note": "Kafka is not in the bank."}
+
+
+def test_resume_run_queue_job_text_build_and_tracker(tmp_path):
     from h1b_tracker import apply
-    hist = _history(tmp_path, [{"date": "2026-12-26", "fit_score": 90, "company": "Acme", "title": "Dev",
-                                "location": "", "url": "https://x/1", "ats": "", "company_key": "acme", "id": "1"},
-                               {"date": "2026-12-26", "fit_score": 80, "company": "Acme", "title": "QA",
-                                "location": "", "url": "https://x/2", "ats": "", "company_key": "acme", "id": "2"}])
-    tp = tmp_path / "apply" / "applications.csv"
-    q = apply.build_queue("2026-12-26", hist, apply.load_tracker(tp))
-    apply.write_queue(q, "2026-12-26", tmp_path / "apply", tp)
-    assert (tmp_path / "apply" / "2026-12-26" / "queue.md").exists()
-    apply.record("1", "applied", tracker_path=tp, resume_pdf="https://drive/x")
-    q2 = apply.build_queue("2026-12-27", hist, apply.load_tracker(tp))
-    assert [j["job_id"] for j in q2] == ["2"]  # 2 was never reached, so it is queued again
+    hist = _history(tmp_path, [
+        {"date": "2026-12-26", "fit_score": 90, "company": "Acme", "title": "Dev", "location": "",
+         "url": "https://x/1", "ats": "", "company_key": "acme", "id": "1"},
+        {"date": "2026-12-26", "fit_score": 80, "company": "Acme", "title": "QA", "location": "",
+         "url": "https://x/2", "ats": "", "company_key": "acme", "id": "2"},
+        {"date": "2026-12-26", "fit_score": 70, "company": "Beta", "title": "Ops", "location": "",
+         "url": "https://x/3", "ats": "", "company_key": "beta", "id": "3"}])
+    text_dir, ad, root = tmp_path / "job_text", tmp_path / "apply", tmp_path / "drive"
+    # the daily run keeps fit-50+ descriptions; the PC reads the page only when there is none
+    assert apply.save_job_text([{"company_key": "acme", "id": "1", "fit_score": 90, "description": "D" * 400},
+                                {"company_key": "x", "id": "9", "fit_score": 40, "description": "low"}],
+                               text_dir, "2026-12-26") == 1
+    q = apply.build_queue("2026-12-26", hist, {})
+    fetched = []
+    apply.write_queue(q, "2026-12-26", ad, text_dir,
+                      fetch=lambda url: fetched.append(url) or ("P" * 500 if url.endswith("2") else ""))
+    assert fetched == ["https://x/2", "https://x/3"]
+    assert [j["has_text"] for j in q] == [True, True, False]
+    assert "D" * 400 in Path(q[0]["job_file"]).read_text()
+    Path(q[0]["content_file"]).write_text(json.dumps(RESUME))           # job 1: good
+    Path(q[1]["content_file"]).write_text(json.dumps({"headline": ""}))  # job 2: unusable
     import pytest as _pytest
     with _pytest.raises(SystemExit):
-        apply.record("1", "sent", tracker_path=tp)
-
-
-def test_apply_review_week_then_submit_and_summary(tmp_path):
-    from h1b_tracker import apply
-    sp = tmp_path / "settings.json"
-    assert apply.mode_for("2026-12-26", sp) == "review" and apply.mode_for("2027-01-01", sp) == "review"
-    assert apply.mode_for("2027-01-02", sp) == "submit"
-    assert apply.start_date("2026-12-26") == "2026-12-28" and apply.start_date("2026-12-28") == "2027-01-04"
-    tp = tmp_path / "a.csv"
-    apply.save_tracker({"acme|1": {"job_id": "1", "company_key": "acme", "company": "Acme", "title": "Dev",
-                                    "url": "https://x/1", "queued": "2026-12-26", "status": "pending",
-                                    "reason": "needs your account"}}, tp)
-    text, counts = apply.summary("2026-12-26", tp, tmp_path)
-    assert counts["pending"] == 1 and "needs your account" in text and (tmp_path / "2026-12-26" / "summary.md").exists()
+        apply.build("2026-12-26", ad, root)  # no profile yet
+    (ad / "profile.json").write_text(json.dumps({"name": "A. Person", "email": "a@example.com"}))
+    r = apply.build("2026-12-26", ad, root)
+    assert r["counts"] == {apply.READY: 1, apply.FAILED: 1, apply.NO_TEXT: 1}
+    day = root / "2026-12-26"
+    assert (day / "Resume_Acme_Dev.pdf").stat().st_size > 1000 and (day / "Resume_Acme_Dev.docx").exists()
+    assert "Kafka" in (day / "index.md").read_text()
+    rows = apply.load_tracker(root / apply.TRACKER_NAME)
+    assert rows["acme|1"]["Status"] == apply.READY and rows["acme|2"]["Status"] == apply.FAILED
+    # you mark job 1 applied in the tracker; tomorrow only the failed job 2 comes back
+    rows["acme|1"]["Status"] = "applied"
+    rows["acme|1"]["Your notes"] = "referral"
+    apply.save_tracker(rows, root / apply.TRACKER_NAME)
+    q2 = apply.build_queue("2026-12-27", hist, apply.load_tracker(root / apply.TRACKER_NAME))
+    assert [j["job_id"] for j in q2] == ["2"]
+    apply.write_queue(q2, "2026-12-27", ad, text_dir, fetch=lambda url: "P" * 500)
+    apply.build("2026-12-27", ad, root)
+    rows = apply.load_tracker(root / apply.TRACKER_NAME)
+    assert rows["acme|1"]["Status"] == "applied" and rows["acme|1"]["Your notes"] == "referral"
+    apply.prune_job_text(text_dir, "2026-12-27")
+    assert not list(text_dir.glob("*.json"))
