@@ -1,63 +1,46 @@
-# New jobs at H-1B sponsors — 2026-12-26
+# New jobs at H-1B sponsors — 2026-12-27
 
-- Boards checked: **2657** (103 failed)
-- Open jobs seen: **169792**
+- Boards checked: **2717** (109 failed)
+- Open jobs seen: **173971**
 - Workday sites read on your computer: **175**
-- New since last run: **738**, matching your filters: **16**, dropped for red flags: **0**, listed below: **16**
+- New since last run: **657**, matching your filters: **11**, dropped for red flags: **0**, listed below: **11**
 
-_117 boards were checked for the first time; their current jobs were recorded as a baseline and are not listed as new._
+_54 boards were checked for the first time; their current jobs were recorded as a baseline and are not listed as new._
 
 Ranked by fit score (0–100): skills found in the posting, title, seniority, the company's record of sponsoring roles like yours, and location.
 
-## Direct employers (6)
+## Direct employers (11)
 
-1. **76** · [Software Engineer II](https://quickenloans.wd5.myworkdayjobs.com/rocket_careers/job/Remote---Michigan/Software-Engineer-II_R-083896) — **Rocket** · Remote - Michigan
-   <br>_skills: TypeScript, REST, AWS, LLM, RAG, payments · sponsored 195 roles like yours (median $109,600, levels I:34 II:58 III:80 IV:10)_
-2. **66** · [Software Engineer II](https://quickenloans.wd5.myworkdayjobs.com/rocket_careers/job/Detroit-MI/Software-Engineer-II_R-083903-1) — **Rocket** · Detroit, MI
-   <br>_skills: AWS, LLM, RAG, payments, CI/CD · sponsored 195 roles like yours (median $109,600, levels I:34 II:58 III:80 IV:10)_
-3. **64** · [Senior Software Engineer, Platform](https://careers.oracle.com/jobs/#en/sites/jobsearch/job/351337) — **Oracle** · Nashville, TN, United States
-   <br>_skills: Java, REST, AWS, Kubernetes · sponsored 522 roles like yours (median $153,300, levels II:67 III:189 IV:164)_
-4. **64** · [Software Engineer I](https://quickenloans.wd5.myworkdayjobs.com/rocket_careers/job/Detroit-MI/Software-Engineer-I_R-083895) — **Rocket** · 2 Locations
-   <br>_skills: TypeScript, REST, AWS, LLM, RAG, payments · sponsored 195 roles like yours (median $109,600, levels I:34 II:58 III:80 IV:10)_
-5. **34** · [Software Engineer I](https://quickenloans.wd5.myworkdayjobs.com/rocket_careers/job/Detroit-MI/Software-Engineer-I_R-083975) — **Rocket** · 2 Locations
-   <br>_sponsored 195 roles like yours (median $109,600, levels I:34 II:58 III:80 IV:10) · ⚠ description not readable, red flags not checked_
-6. **24** · [Public Relations Associate - Editorial & Data Storytelling](https://quickenloans.wd5.myworkdayjobs.com/rocket_careers/job/Detroit-MI/Public-Relations-Associate_R-081341) — **Rocket** · Detroit, MI
-   <br>_sponsored 195 roles like yours (median $109,600, levels I:34 II:58 III:80 IV:10) · ⚠ description not readable, red flags not checked_
-
-## Staffing & consulting (10)
-
-_Firms that place many of their H-1B workers at client sites: often contract or client-placement roles._
-
-1. **63** · [Agentic AI Engineer II](https://careers.hcltech.com/job/Agentic-AI-Engineer-II/1382065455/) — **HCL AMERICA INC**
-   <br>_skills: Python, AWS, LLM, RAG, machine learning · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-2. **63** · [Agentic AI Engineer II](https://careers.hcltech.com/job/Agentic-AI-Engineer-II/1382249955/) — **HCL AMERICA INC**
-   <br>_skills: Python, AWS, LLM, RAG, machine learning · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-3. **58** · [Platform Engineer II](https://careers.hcltech.com/job/Platform-Engineer-II/1363499155/) — **HCL AMERICA INC**
-   <br>_skills: Python, PostgreSQL, AWS, LLM, machine learning, ETL · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-4. **58** · [Platform Engineer III](https://careers.hcltech.com/job/Platform-Engineer-III/1381554855/) — **HCL AMERICA INC**
-   <br>_skills: AWS, Kubernetes, LLM, RAG, machine learning, CI/CD · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-5. **53** · [Full Stack Java Senior Architect - Angular](https://careers.hcltech.com/job/Full-Stack-Java-Senior-Architect-Angular/1381941855/) — **HCL AMERICA INC**
-   <br>_skills: Java, REST, AWS · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-6. **48** · [Platform Engineer III](https://careers.hcltech.com/job/Platform-Engineer-III/1382237555/) — **HCL AMERICA INC**
-   <br>_skills: Python, PostgreSQL, LLM, RAG · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-7. **48** · [Platform Engineer III](https://careers.hcltech.com/job/Platform-Engineer-III/1382237355/) — **HCL AMERICA INC**
-   <br>_skills: AWS, Kubernetes, LLM, CI/CD · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-8. **40** · [Microsoft Full Stack Architect - Angular](https://careers.hcltech.com/job/Microsoft-Full-Stack-Architect-Angular/1381834355/) — **HCL AMERICA INC**
-   <br>_skills: TypeScript · sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-9. **35** · [Microsoft Full Stack Technical Specialist - Angular](https://careers.hcltech.com/job/Microsoft-Full-Stack-Technical-Specialist-Angular/1381837655/) — **HCL AMERICA INC**
-   <br>_sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
-10. **28** · [Sr. Pega Software Developer](https://careers.hcltech.com/job/Sr_-Pega-Software-Developer/1381892955/) — **HCL AMERICA INC**
-   <br>_sponsored 35 roles like yours (median $77,400, levels I:2 II:28 III:5)_
+1. **70** · [Software Engineer II - XBOX](https://apply.careers.microsoft.com/careers/job/1970393557072549) — **Microsoft** · Redmond, WA, US
+   <br>_skills: Python, TypeScript, Java, AWS, CI/CD · sponsored 3810 roles like yours (median $178,000, levels I:308 II:1524 III:1255 IV:454)_
+2. **65** · [Senior Software Engineer - XBOX](https://apply.careers.microsoft.com/careers/job/1970393557072536) — **Microsoft** · Redmond, WA, US
+   <br>_skills: Python, TypeScript, Java, AWS · sponsored 3810 roles like yours (median $178,000, levels I:308 II:1524 III:1255 IV:454)_
+3. **55** · [Software Engineer II, Minecraft](https://apply.careers.microsoft.com/careers/job/1970393557021741) — **Microsoft** · Redmond, WA, US
+   <br>_skills: TypeScript, Java · sponsored 3810 roles like yours (median $178,000, levels I:308 II:1524 III:1255 IV:454)_
+4. **55** · [Java / AWS Lead Software Engineer](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210815558) — **JPMorgan Chase** · Jersey City, NJ, United States
+   <br>_skills: Java, AWS · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+5. **55** · [Java / AWS Senior Lead Software Engineer](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210815530) — **JPMorgan Chase** · Jersey City, NJ, United States
+   <br>_skills: Java, AWS · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+6. **55** · [Lead Software Engineer - Full Stack/Java/ React](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210793824) — **JPMorgan Chase** · Palo Alto, CA, United States
+   <br>_skills: React, Java · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+7. **55** · [Lead Software Engineer- Java Lead](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210796738) — **JPMorgan Chase** · Houston, TX, United States
+   <br>_skills: Java · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+8. **50** · [DevOps Software Engineer III - CI/CD Release Automation](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210819919) — **JPMorgan Chase** · Palo Alto, CA, United States
+   <br>_skills: CI/CD · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+9. **50** · [Full-Stack React Software Engineer III](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210817157) — **JPMorgan Chase** · Jersey City, NJ, United States
+   <br>_skills: React · sponsored 1444 roles like yours (median $162,600, levels I:6 II:30 III:122 IV:663)_
+10. **49** · [System Software Integration Engineer](https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/72106) — **Ford** · Dearborn, MI, United States
+   <br>_skills: Python · sponsored 300 roles like yours (median $133,700, levels I:9 II:48 III:62 IV:142)_
+11. **44** · [Power Systems Integration Engineer (High Voltage)](https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/71930) — **Ford** · Long Beach, CA, United States
+   <br>_sponsored 300 roles like yours (median $133,700, levels I:9 II:48 III:62 IV:142)_
 
 
 **Big H-1B filers not read automatically yet** (see config/big_employers.json):
-- career site blocks the daily check (Workday and others; Phase C): Walmart, Intuit, Cummins, Comcast, Barclays, Dell, UST, Netflix
+- career site blocks the daily check (Workday and others; Phase C): Walmart, Intuit, Cummins, Comcast, Dell, UST, Netflix
 - own career site, no usable feed (Phase D): Infosys, Tata Consultancy Services, Tesla, Goldman Sachs, IBM, Capgemini, Uber, Docusign, Atlassian, TikTok
 
 <details><summary>Boards that failed</summary>
 
-- SAR TECH LLC (`lever:sar`): HTTPError: 500 Server Error: Internal Server Error for url: https://api.lever.co/v0/postings/sar?mode=json
-- JPMorgan Chase (`oraclehcm:CX_1001`): JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 - Accenture LLP (`workday:https://accenture.wd103.myworkdayjobs.com/AccentureCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs
 - Alcon Vision, LLC (`workday:https://alcon.wd5.myworkdayjobs.com/careers_alcon`): HTTPError: 429 Client Error: Too Many Requests for url: https://alcon.wd5.myworkdayjobs.com/wday/cxs/alcon/careers_alcon/jobs
 - Amgen Inc. (`workday:https://amgen.wd1.myworkdayjobs.com/Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://amgen.wd1.myworkdayjobs.com/wday/cxs/amgen/Careers/jobs
@@ -68,6 +51,7 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - Availity, LLC (`workday:https://availity.wd1.myworkdayjobs.com/Availity_Careers_US`): HTTPError: 429 Client Error: Too Many Requests for url: https://availity.wd1.myworkdayjobs.com/wday/cxs/availity/Availity_Careers_US/jobs
 - Booz Allen Hamilton Inc. (`workday:https://bah.wd1.myworkdayjobs.com/BAH_Jobs`): HTTPError: 429 Client Error: Too Many Requests for url: https://bah.wd1.myworkdayjobs.com/wday/cxs/bah/BAH_Jobs/jobs
 - Baker Hughes Company (`workday:https://bakerhughes.wd5.myworkdayjobs.com/BakerHughes`): HTTPError: 429 Client Error: Too Many Requests for url: https://bakerhughes.wd5.myworkdayjobs.com/wday/cxs/bakerhughes/BakerHughes/jobs
+- Barclays (`workday:https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays`): HTTPError: 429 Client Error: Too Many Requests for url: https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs
 - Baxter Healthcare Corporation (`workday:https://baxter.wd1.myworkdayjobs.com/baxter`): HTTPError: 429 Client Error: Too Many Requests for url: https://baxter.wd1.myworkdayjobs.com/wday/cxs/baxter/baxter/jobs
 - BLACKBERRY CORPORATION (`workday:https://bb.wd3.myworkdayjobs.com/BlackBerry`): HTTPError: 429 Client Error: Too Many Requests for url: https://bb.wd3.myworkdayjobs.com/wday/cxs/bb/BlackBerry/jobs
 - Blue Cross Blue Shield of Minnesota (`workday:https://bcbsmn.wd5.myworkdayjobs.com/bluecrossmn`): HTTPError: 429 Client Error: Too Many Requests for url: https://bcbsmn.wd5.myworkdayjobs.com/wday/cxs/bcbsmn/bluecrossmn/jobs
@@ -92,9 +76,9 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - Pall Corporation (`workday:https://danaher.wd1.myworkdayjobs.com/DanaherJobs`): HTTPError: 429 Client Error: Too Many Requests for url: https://danaher.wd1.myworkdayjobs.com/wday/cxs/danaher/DanaherJobs/jobs
 - Deckers America, LLC (`workday:https://deckers.wd5.myworkdayjobs.com/Deckers`): HTTPError: 429 Client Error: Too Many Requests for url: https://deckers.wd5.myworkdayjobs.com/wday/cxs/deckers/Deckers/jobs
 - Innovative Control Systems Inc (`workday:https://dover.wd103.myworkdayjobs.com/Dover`): HTTPError: 429 Client Error: Too Many Requests for url: https://dover.wd103.myworkdayjobs.com/wday/cxs/dover/Dover/jobs
-- Driscoll's, Inc. (`workday:https://driscolls.wd5.myworkdayjobs.com/driscolls`): HTTPError: 429 Client Error: Too Many Requests for url: https://driscolls.wd5.myworkdayjobs.com/wday/cxs/driscolls/driscolls/jobs
 - Ormco Corporation (`workday:https://envista.wd1.myworkdayjobs.com/envistacareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://envista.wd1.myworkdayjobs.com/wday/cxs/envista/envistacareers/jobs
 - FIS (`workday:https://fis.wd5.myworkdayjobs.com/SearchJobs`): HTTPError: 429 Client Error: Too Many Requests for url: https://fis.wd5.myworkdayjobs.com/wday/cxs/fis/SearchJobs/jobs
+- Flexera Global, Inc. (`workday:https://flexerasoftware.wd1.myworkdayjobs.com/FlexeraSoftware`): HTTPError: 429 Client Error: Too Many Requests for url: https://flexerasoftware.wd1.myworkdayjobs.com/wday/cxs/flexerasoftware/FlexeraSoftware/jobs
 - Flowserve US Company (`workday:https://flowserve.wd1.myworkdayjobs.com/applied`): HTTPError: 429 Client Error: Too Many Requests for url: https://flowserve.wd1.myworkdayjobs.com/wday/cxs/flowserve/applied/jobs
 - Fidelity (`workday:https://fmr.wd1.myworkdayjobs.com/FidelityCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs
 - ALCOA CORPORATION (`workday:https://fragomen.wd115.myworkdayjobs.com/FragomenCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://fragomen.wd115.myworkdayjobs.com/wday/cxs/fragomen/FragomenCareers/jobs
@@ -112,6 +96,7 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - Humana (`workday:https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site`): HTTPError: 429 Client Error: Too Many Requests for url: https://humana.wd5.myworkdayjobs.com/wday/cxs/humana/Humana_External_Career_Site/jobs
 - Hy-Vee, Inc. (`workday:https://hyvee.wd1.myworkdayjobs.com/HyVeeCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://hyvee.wd1.myworkdayjobs.com/wday/cxs/hyvee/HyVeeCareers/jobs
 - Intel Americas, Inc. (`workday:https://intel.wd1.myworkdayjobs.com/External`): HTTPError: 429 Client Error: Too Many Requests for url: https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs
+- iRhythm Technologies, Inc. (`workday:https://irhythmtech.wd5.myworkdayjobs.com/irhythm`): HTTPError: 429 Client Error: Too Many Requests for url: https://irhythmtech.wd5.myworkdayjobs.com/wday/cxs/irhythmtech/irhythm/jobs
 - ITW Food Equipment Group LLC (`workday:https://itw.wd5.myworkdayjobs.com/External`): HTTPError: 429 Client Error: Too Many Requests for url: https://itw.wd5.myworkdayjobs.com/wday/cxs/itw/External/jobs
 - JOHNSON CONTROLS, INC. (`workday:https://jci.wd5.myworkdayjobs.com/JCI`): HTTPError: 429 Client Error: Too Many Requests for url: https://jci.wd5.myworkdayjobs.com/wday/cxs/jci/JCI/jobs
 - Kenvue Brands LLC (`workday:https://kenvue.wd5.myworkdayjobs.com/kenvue`): HTTPError: 429 Client Error: Too Many Requests for url: https://kenvue.wd5.myworkdayjobs.com/wday/cxs/kenvue/kenvue/jobs
@@ -120,7 +105,9 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - Cooper Lighting, LLC (`workday:https://lighting.wd3.myworkdayjobs.com/jobs-and-careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://lighting.wd3.myworkdayjobs.com/wday/cxs/lighting/jobs-and-careers/jobs
 - Linklaters LLP (`workday:https://linklaters.wd3.myworkdayjobs.com/Linklaters`): HTTPError: 429 Client Error: Too Many Requests for url: https://linklaters.wd3.myworkdayjobs.com/wday/cxs/linklaters/Linklaters/jobs
 - Lumeris Group Holdings Corporation (`workday:https://lumeris.wd1.myworkdayjobs.com/LC`): HTTPError: 429 Client Error: Too Many Requests for url: https://lumeris.wd1.myworkdayjobs.com/wday/cxs/lumeris/LC/jobs
+- Lummus Technology LLC (`workday:https://lummustechnology.wd501.myworkdayjobs.com/LummusTechnology`): HTTPError: 429 Client Error: Too Many Requests for url: https://lummustechnology.wd501.myworkdayjobs.com/wday/cxs/lummustechnology/LummusTechnology/jobs
 - MagMutual Insurance Company (`workday:https://magmutual.wd1.myworkdayjobs.com/MagMutual_Career`): HTTPError: 429 Client Error: Too Many Requests for url: https://magmutual.wd1.myworkdayjobs.com/wday/cxs/magmutual/MagMutual_Career/jobs
+- The Marmon Group LLC (`workday:https://marmon.wd501.myworkdayjobs.com/Marmon_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://marmon.wd501.myworkdayjobs.com/wday/cxs/marmon/Marmon_Careers/jobs
 - Mastercard (`workday:https://mastercard.wd1.myworkdayjobs.com/CorporateCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs
 - Houston County Healthcare Authority (`workday:https://mercy.wd1.myworkdayjobs.com/mercycareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://mercy.wd1.myworkdayjobs.com/wday/cxs/mercy/mercycareers/jobs
 - Montage Semiconductor, Inc. (`workday:https://montage.wd1.myworkdayjobs.com/Montage_International`): HTTPError: 429 Client Error: Too Many Requests for url: https://montage.wd1.myworkdayjobs.com/wday/cxs/montage/Montage_International/jobs
@@ -130,9 +117,12 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - NVIDIA (`workday:https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite`): HTTPError: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs
 - OhioHealth Corp. (`workday:https://ohiohealth.wd5.myworkdayjobs.com/OhioHealthJobs`): HTTPError: 429 Client Error: Too Many Requests for url: https://ohiohealth.wd5.myworkdayjobs.com/wday/cxs/ohiohealth/OhioHealthJobs/jobs
 - Siemens Healthineers Endovascular Robotics, Inc. (`workday:https://onehealthineers.wd3.myworkdayjobs.com/SHSJB`): HTTPError: 429 Client Error: Too Many Requests for url: https://onehealthineers.wd3.myworkdayjobs.com/wday/cxs/onehealthineers/SHSJB/jobs
+- Optiv Security Inc. (`workday:https://optiv.wd5.myworkdayjobs.com/Optiv_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://optiv.wd5.myworkdayjobs.com/wday/cxs/optiv/Optiv_Careers/jobs
+- Penn Color, Inc. (`workday:https://penncolor.wd5.myworkdayjobs.com/Penn_Color_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://penncolor.wd5.myworkdayjobs.com/wday/cxs/penncolor/Penn_Color_Careers/jobs
+- PHINIA Delphi USA LLC (`workday:https://phinia.wd5.myworkdayjobs.com/PHINIA_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://phinia.wd5.myworkdayjobs.com/wday/cxs/phinia/PHINIA_Careers/jobs
 - Pulte Home Company, LLC (`workday:https://pultegroup.wd1.myworkdayjobs.com/PGI`): HTTPError: 429 Client Error: Too Many Requests for url: https://pultegroup.wd1.myworkdayjobs.com/wday/cxs/pultegroup/PGI/jobs
-- Purple Web Inc (`workday:https://purple.wd1.myworkdayjobs.com/purplecareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://purple.wd1.myworkdayjobs.com/wday/cxs/purple/purplecareers/jobs
 - PwC (`workday:https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/US_Experienced_Careers/jobs
+- Rocket (`workday:https://quickenloans.wd5.myworkdayjobs.com/rocket_careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://quickenloans.wd5.myworkdayjobs.com/wday/cxs/quickenloans/rocket_careers/jobs
 - Rakuten Marketing LLC (`workday:https://rakuten.wd1.myworkdayjobs.com/Rakutenadvertising`): HTTPError: 429 Client Error: Too Many Requests for url: https://rakuten.wd1.myworkdayjobs.com/wday/cxs/rakuten/Rakutenadvertising/jobs
 - RELX / LexisNexis (`workday:https://relx.wd3.myworkdayjobs.com/relx`): HTTPError: 429 Client Error: Too Many Requests for url: https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/relx/jobs
 - Richemont North America, Inc. (`workday:https://richemont.wd3.myworkdayjobs.com/richemont`): HTTPError: 429 Client Error: Too Many Requests for url: https://richemont.wd3.myworkdayjobs.com/wday/cxs/richemont/richemont/jobs
@@ -152,6 +142,7 @@ _Firms that place many of their H-1B workers at client sites: often contract or 
 - Tyson Foods, Inc. (`workday:https://tysonfoods.wd5.myworkdayjobs.com/TSN`): HTTPError: 429 Client Error: Too Many Requests for url: https://tysonfoods.wd5.myworkdayjobs.com/wday/cxs/tysonfoods/TSN/jobs
 - Elavon, Inc. (`workday:https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers`): HTTPError: 429 Client Error: Too Many Requests for url: https://usbank.wd1.myworkdayjobs.com/wday/cxs/usbank/US_Bank_Careers/jobs
 - Valmet, Inc. (`workday:https://valmet.wd103.myworkdayjobs.com/External`): HTTPError: 429 Client Error: Too Many Requests for url: https://valmet.wd103.myworkdayjobs.com/wday/cxs/valmet/External/jobs
+- Varex Imaging Corporation (`workday:https://vareximaging.wd103.myworkdayjobs.com/External_Career_Site`): HTTPError: 429 Client Error: Too Many Requests for url: https://vareximaging.wd103.myworkdayjobs.com/wday/cxs/vareximaging/External_Career_Site/jobs
 - Velera Solutions, LLC (`workday:https://velera.wd5.myworkdayjobs.com/VeleraCareers`): HTTPError: 429 Client Error: Too Many Requests for url: https://velera.wd5.myworkdayjobs.com/wday/cxs/velera/VeleraCareers/jobs
 - Visa (`workday:https://visa.wd5.myworkdayjobs.com/Visa`): HTTPError: 429 Client Error: Too Many Requests for url: https://visa.wd5.myworkdayjobs.com/wday/cxs/visa/Visa/jobs
 - Wells Fargo (`workday:https://wf.wd1.myworkdayjobs.com/WellsFargoJobs`): HTTPError: 429 Client Error: Too Many Requests for url: https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs
