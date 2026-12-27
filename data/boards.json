@@ -272721,9 +272721,12 @@
  },
  "snap": {
   "boards": [],
+  "browser_checked": "2026-12-27",
   "careers_url": "https://careers.snap.com/?lang=en-US",
   "checked": "2026-12-16",
   "employer_name": "SNAP INC.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-27",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
