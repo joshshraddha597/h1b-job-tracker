@@ -8386,8 +8386,11 @@
  },
  "adobe": {
   "boards": [],
+  "browser_checked": "2026-12-28",
   "checked": "2026-12-16",
   "employer_name": "Adobe Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -62076,9 +62079,12 @@
  },
  "cadence design systems": {
   "boards": [],
+  "browser_checked": "2026-12-28",
   "careers_url": "https://www.cadencedesign.com/work-with-us",
   "checked": "2026-12-16",
   "employer_name": "Cadence Design Systems, Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -133275,12 +133281,23 @@
   "website": "www.fidelity.com"
  },
  "fidelity technology group llc d b a fidelity investments": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "sitemap",
+    "confidence": "platform",
+    "found_via": "https://jobs.fidelity.com/en/",
+    "job_count": 785,
+    "match": "/jobs/",
+    "url": "https://jobs.fidelity.com/sitemap.xml"
+   }
+  ],
   "careers_url": "https://jobs.fidelity.com/en/",
   "checked": "2026-12-16",
   "employer_name": "Fidelity Technology Group, LLC d/b/a Fidelity Investments",
+  "platform_basis": [],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "fidelitytechnologygroupllcdbafidelityinvestments",
    "fidelity-technology-group-llc-d-b-a-fidelity-investments",
@@ -230341,10 +230358,21 @@
   "website": "www.nventric.com"
  },
  "nvidia": {
+  "ats_seen": [
+   "eightfold"
+  ],
   "boards": [],
+  "browser_checked": "2026-12-28",
   "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/",
   "checked": "2026-12-16",
   "employer_name": "NVIDIA Corporation",
+  "platform_basis": [
+   "eightfold"
+  ],
+  "platform_checked": "2026-12-28",
+  "platform_urls": {
+   "eightfold": "https://nvidia.eightfold.ai/careers"
+  },
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -268164,12 +268192,24 @@
   "ats_seen": [
    "phenom"
   ],
-  "boards": [],
+  "boards": [
+   {
+    "ats": "phenom",
+    "confidence": "platform",
+    "found_via": "https://careers.rtx.com/global/en",
+    "job_count": 200,
+    "url": "https://careers.rtx.com/global/en"
+   }
+  ],
   "careers_url": "https://careers.rtx.com/global/en",
   "checked": "2026-12-16",
   "employer_name": "Rockwell Collins Inc.",
+  "platform_basis": [
+   "phenom"
+  ],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "rockwellcollins",
    "rockwell-collins",
@@ -340536,9 +340576,12 @@
  },
  "wells fargo bank n a": {
   "boards": [],
+  "browser_checked": "2026-12-28",
   "careers_url": "https://www.wellsfargojobs.com/",
   "checked": "2026-12-16",
   "employer_name": "WELLS FARGO BANK, N.A.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
   "status": "not_found",
   "tried": [
@@ -347208,12 +347251,24 @@
   ]
  },
  "yahoo": {
-  "boards": [],
+  "boards": [
+   {
+    "ats": "workday",
+    "board_name": "",
+    "confidence": "browser",
+    "found_via": "https://www.yahooinc.com/careers/",
+    "job_count": 20,
+    "url": "https://ouryahoo.wd5.myworkdayjobs.com/careers"
+   }
+  ],
+  "browser_checked": "2026-12-28",
   "careers_url": "https://www.yahooinc.com/careers/",
   "checked": "2026-12-16",
   "employer_name": "Yahoo Holdings Inc.",
+  "platform_basis": [],
+  "platform_checked": "2026-12-28",
   "site_checked": "2026-12-17",
-  "status": "not_found",
+  "status": "found",
   "tried": [
    "yahoo"
   ],
