@@ -3,7 +3,7 @@
 - Companies in scope: **15027**
 - Job board found: **2144** · no board found yet: 12883 · errors: 0 · not yet probed: 0
 - Company website identified: 7195
-- Big employers with a working career-site fetcher: 41
+- Big employers with a working career-site fetcher: 42
 
 ## Job boards in use (readable)
 
