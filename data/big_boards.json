@@ -5,7 +5,7 @@
    "max_jobs": 400,
    "url": "https://att.wd1.myworkdayjobs.com/ATTGeneral"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://att.wd1.myworkdayjobs.com/ATTGeneral": "HTTPError: 429 Client Error: Too Many Requests for url: https://att.wd1.myworkdayjobs.com/wday/cxs/att/ATTGeneral/jobs"
   },
@@ -27,7 +27,7 @@
    "max_jobs": 1000,
    "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://adobe.wd5.myworkdayjobs.com/external_experienced": "HTTPError: 429 Client Error: Too Many Requests for url: https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs"
   },
@@ -78,7 +78,7 @@
  "Atlassian": {
   "board": null,
   "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -136,7 +136,7 @@
    "max_jobs": 400,
    "url": "https://cadence.wd1.myworkdayjobs.com/External_Careers"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://cadence.wd1.myworkdayjobs.com/External_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs"
   },
@@ -145,7 +145,7 @@
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Capital One": {
@@ -161,13 +161,13 @@
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://www.schwabjobs.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://jobs.spectrum.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -196,7 +196,7 @@
    "max_jobs": 1000,
    "url": "https://citi.wd5.myworkdayjobs.com/2"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://citi.wd5.myworkdayjobs.com/2": "HTTPError: 429 Client Error: Too Many Requests for url: https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs"
   },
@@ -214,7 +214,7 @@
  },
  "Comcast": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
@@ -222,7 +222,7 @@
  },
  "Cummins": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
@@ -230,7 +230,7 @@
  },
  "Dell": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
@@ -248,7 +248,7 @@
  "Docusign": {
   "board": null,
   "careers_url": "https://careers.docusign.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -297,7 +297,7 @@
    "max_jobs": 1000,
    "url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://fmr.wd1.myworkdayjobs.com/FidelityCareers": "HTTPError: 429 Client Error: Too Many Requests for url: https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs"
   },
@@ -336,7 +336,7 @@
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Google": {
@@ -352,7 +352,7 @@
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -387,13 +387,13 @@
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Intel": {
@@ -402,7 +402,7 @@
    "max_jobs": 1000,
    "url": "https://intel.wd1.myworkdayjobs.com/External"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://intel.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"
   },
@@ -410,7 +410,7 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 429 Client Error: Too Many Requests for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
@@ -434,7 +434,7 @@
    "max_jobs": 400,
    "url": "https://kla.wd1.myworkdayjobs.com/Search"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://kla.wd1.myworkdayjobs.com/Search": "HTTPError: 429 Client Error: Too Many Requests for url: https://kla.wd1.myworkdayjobs.com/wday/cxs/kla/Search/jobs"
   },
@@ -446,11 +446,9 @@
    "max_jobs": 400,
    "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
   },
-  "checked": "2026-12-28",
-  "errors": {
-   "workday:https://mastercard.wd1.myworkdayjobs.com/CorporateCareers": "HTTPError: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
-  },
-  "status": "failing"
+  "checked": "2026-12-29",
+  "sample_job": "Director, Commercial, UAE",
+  "status": "ok"
  },
  "Meta": {
   "board": {
@@ -499,7 +497,7 @@
    "max_jobs": 1000,
    "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite": "HTTPError: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
   },
@@ -516,7 +514,7 @@
  },
  "Netflix": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
    "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
@@ -541,7 +539,7 @@
    "max_jobs": 1000,
    "url": "https://paypal.wd1.myworkdayjobs.com/jobs"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://paypal.wd1.myworkdayjobs.com/jobs": "HTTPError: 429 Client Error: Too Many Requests for url: https://paypal.wd1.myworkdayjobs.com/wday/cxs/paypal/jobs/jobs"
   },
@@ -575,7 +573,7 @@
    "max_jobs": 400,
    "url": "https://relx.wd3.myworkdayjobs.com/relx"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://relx.wd3.myworkdayjobs.com/relx": "HTTPError: 429 Client Error: Too Many Requests for url: https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/relx/jobs"
   },
@@ -587,7 +585,7 @@
    "max_jobs": 400,
    "url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway": "HTTPError: 429 Client Error: Too Many Requests for url: https://globalhr.wd5.myworkdayjobs.com/wday/cxs/globalhr/REC_RTX_Ext_Gateway/jobs"
   },
@@ -638,7 +636,7 @@
    "max_jobs": 400,
    "url": "https://statestreet.wd1.myworkdayjobs.com/Global"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://statestreet.wd1.myworkdayjobs.com/Global": "HTTPError: 429 Client Error: Too Many Requests for url: https://statestreet.wd1.myworkdayjobs.com/wday/cxs/statestreet/Global/jobs"
   },
@@ -647,24 +645,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -674,13 +672,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://careers.unitedhealthgroup.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Visa": {
@@ -695,7 +693,7 @@
  },
  "Walmart": {
   "board": null,
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 429 Client Error: Too Many Requests for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
@@ -707,7 +705,7 @@
    "max_jobs": 400,
    "url": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://wf.wd1.myworkdayjobs.com/WellsFargoJobs": "HTTPError: 429 Client Error: Too Many Requests for url: https://wf.wd1.myworkdayjobs.com/wday/cxs/wf/WellsFargoJobs/jobs"
   },
@@ -716,7 +714,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "status": "not_covered"
  },
  "Workday": {
@@ -735,7 +733,7 @@
    "max_jobs": 400,
    "url": "https://ouryahoo.wd5.myworkdayjobs.com/careers"
   },
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "errors": {
    "workday:https://ouryahoo.wd5.myworkdayjobs.com/careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://ouryahoo.wd5.myworkdayjobs.com/wday/cxs/ouryahoo/careers/jobs"
   },
