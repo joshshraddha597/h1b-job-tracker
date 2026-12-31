@@ -122,7 +122,7 @@ def write_watchlist(path: Path, ranked: list[tuple[dict, dict]], covered: dict[s
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     by_hand = []
-    for c, r in manual[:10]:
+    for c, r in manual:  # all of them go in the email
         e, big = boards.get(c["company_key"]), big_by_key.get(c["company_key"])
         by_hand.append({"company": c["employer_name"], "kind": company_kind(c), "relevant_lcas": r["relevant_lcas"],
                         "why": why_manual(e, big), "careers": careers_link(c, e, big)})

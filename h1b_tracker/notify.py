@@ -118,14 +118,14 @@ def build_email(new_jobs, today: str, stats: dict | None = None, by_hand=None,
         text.append("")
     if by_hand:
         body.append("<h3 style='margin:16px 0 4px'>Check by hand today</h3>"
-                    "<p style='color:#555;margin:0 0 6px'>Top sponsors of roles like yours that the tracker "
-                    "can't read yet: their own careers sites.</p><ul style='padding-left:20px'>")
+                    "<p style='color:#555;margin:0 0 6px'>Sponsors of roles like yours that the tracker "
+                    "can't read yet, with how many similar roles each sponsored: their own careers sites.</p><ul style='padding-left:20px'>")
         text += ["== Check by hand today =="]
         for c in by_hand:
             link = c.get("careers", "")
             label = "web search" if "google.com/search" in link else "careers site"
-            body.append(f"<li>{esc(c['company'])} <span style='color:#555'>({c['relevant_lcas']} similar roles "
-                        f"sponsored)</span>: <a href='{esc(link)}'>{label}</a></li>")
+            # kept short: with every company listed, Gmail clips emails over about 100 KB
+            body.append(f"<li>{esc(c['company'])} ({c['relevant_lcas']}): <a href='{esc(link)}'>{label}</a></li>")
             text += [f"{c['company']} ({c['relevant_lcas']} similar roles): {link}"]
         body.append("</ul>")
         total = stats.get("by_hand_total") or len(by_hand)
