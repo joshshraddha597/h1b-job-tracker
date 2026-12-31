@@ -122,12 +122,19 @@ def build_email(new_jobs, today: str, stats: dict | None = None, by_hand=None,
                     "can't read yet: their own careers sites.</p><ul style='padding-left:20px'>")
         text += ["== Check by hand today =="]
         for c in by_hand:
-            url = c.get("careers", "")
-            label = "web search" if "google.com/search" in url else "careers site"
+            link = c.get("careers", "")
+            label = "web search" if "google.com/search" in link else "careers site"
             body.append(f"<li>{esc(c['company'])} <span style='color:#555'>({c['relevant_lcas']} similar roles "
-                        f"sponsored)</span>: <a href='{esc(url)}'>{label}</a></li>")
-            text += [f"{c['company']} ({c['relevant_lcas']} similar roles): {url}"]
+                        f"sponsored)</span>: <a href='{esc(link)}'>{label}</a></li>")
+            text += [f"{c['company']} ({c['relevant_lcas']} similar roles): {link}"]
         body.append("</ul>")
+        total = stats.get("by_hand_total") or len(by_hand)
+        if total > len(by_hand):
+            wl = url.replace("latest.md", "watchlist.md") if url else ""
+            more = f"These are the top {len(by_hand)} of {total}. The full list with careers links is in the watchlist"
+            body.append(f"<p>{esc(more)}" + (f": <a href='{esc(wl)}'>watchlist</a>" if wl else " (reports/watchlist.md)")
+                        + ".</p>")
+            text.append(more + (f": {wl}" if wl else " (reports/watchlist.md)."))
         text.append("")
     health = health_line(stats)
     body.append(f"<p style='color:#555;font-size:90%;margin-top:16px'>{esc(health)}"

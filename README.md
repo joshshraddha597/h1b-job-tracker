@@ -205,6 +205,7 @@ python -m h1b_tracker check
   `config/settings.json`. Older rows become counts per company and job title in
   `data/job_stats.csv` (found, dropped, first/last seen). `reports/stats.md` shows the
   top 50 companies.
+- To leave an employer out entirely (not searched, reported, listed or queued for resumes), add it to `exclude_companies` in `config/settings.json`, e.g. `["Microsoft", "Oracle"]`. Employers that only use Oracle's hiring software (such as JPMorgan) are still searched.
 - Filters live in `config/settings.json` (case-insensitive, whole-word):
 
 ```json

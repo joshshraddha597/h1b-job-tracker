@@ -60,9 +60,27 @@ def cmd_extract(a):
                  c["wage_levels"], c["employer_name"])
 
 
+def excluded_keys() -> set[str]:
+    """Company keys from config/settings.json exclude_companies."""
+    from .names import normalize
+    return {normalize(n) for n in load_json(CONFIG / "settings.json", {}).get("exclude_companies", [])}
+
+
+def is_excluded(c: dict, ex: set[str]) -> bool:
+    from .names import normalize
+    keys = {c.get("company_key", ""), normalize(c.get("employer_name", "")), normalize(c.get("big") or ""),
+            *(c.get("member_keys") or [])}
+    return bool(ex & keys)
+
+
+def _companies() -> list[dict]:
+    ex = excluded_keys()
+    return [c for c in read_companies(COMPANIES) if not is_excluded(c, ex)] if COMPANIES.exists() else []
+
+
 def _companies_by_relevance() -> list[dict]:
     """Companies that sponsored roles like the profile's first (most similar LCAs first)."""
-    companies = read_companies(COMPANIES)
+    companies = _companies()
     profile = Profile.load(CONFIG / "profile.json")
     if not profile.enabled:
         return companies
@@ -97,12 +115,14 @@ def _all_pairs(companies, fresh_local=None):
     pairs += [(c, b) for c, b in big_pairs(companies, BIG_CONFIG, BIG_STATE) if board_id(b) not in have]
     fresh = load_fresh(DATA / "local" / "workday.json") if fresh_local is None else fresh_local
     pairs += local_pairs(fresh, companies, {board_id(b) for _, b in pairs})
+    ex = excluded_keys()
+    pairs = [(c, b) for c, b in pairs if not is_excluded(c, ex)]
     return pairs, fresh
 
 
 def cmd_check(a):
     today = a.date or date.today().isoformat()
-    companies = read_companies(COMPANIES) if COMPANIES.exists() else []
+    companies = _companies()
     settings = load_json(CONFIG / "settings.json", {})
     pairs, fresh = _all_pairs(companies)
     if not pairs:
@@ -155,6 +175,8 @@ def cmd_check(a):
     wl = _write_watchlist(companies, pairs) if profile.enabled else None
     chk.apply_retention(REPORTS, DATA, today, keep_days=int(settings.get("keep_days", 7)))
     log.info("%d new jobs (%d match filters, %d dropped for red flags). Report: reports/%s.md", len(new_all), len(new_jobs), len(dropped), today)
+    if wl:
+        stats["by_hand_total"] = wl["manual"]
     if not a.no_notify:
         send_all(new_jobs, report, today, stats=stats, by_hand=(wl or {}).get("by_hand"),
                  state_path=DATA / "notify_state.json")
@@ -240,7 +262,8 @@ def cmd_apply_queue(a):
     today = a.date or date.today().isoformat()
     root = apply.drive_root()
     tracker = apply.load_tracker(root / apply.TRACKER_NAME)
-    queue = apply.build_queue(today, tracker=tracker, min_fit=a.min_fit, max_jobs=a.max, days=a.days)
+    queue = apply.build_queue(today, tracker=tracker, min_fit=a.min_fit, max_jobs=a.max, days=a.days,
+                              exclude=excluded_keys())
     folder = apply.write_queue(queue, today)
     print(f"{len(queue)} jobs queued for {today}: {folder / 'queue.json'}")
     print(f"Resumes will go to: {root / today}")
@@ -261,7 +284,7 @@ def cmd_apply_build(a):
 def cmd_workday_local(a):
     """Run on your own computer: read every Workday site and save data/local/workday.json."""
     from .local import run_local, workday_targets
-    companies = read_companies(COMPANIES) if COMPANIES.exists() else []
+    companies = _companies()
     pairs, _ = _all_pairs(companies, fresh_local={})
     targets = workday_targets(pairs, BIG_CONFIG)
     profile = Profile.load(CONFIG / "profile.json")
@@ -278,7 +301,7 @@ def cmd_workday_local(a):
 
 
 def cmd_detect_platforms(a):
-    companies = read_companies(COMPANIES)
+    companies = _companies()
     run_browser_step(companies, a.minutes, top=a.top)
     write_coverage(_companies_by_relevance())
     _write_watchlist(companies)
@@ -328,7 +351,7 @@ def write_coverage(companies) -> str:
 
 def cmd_coverage(a):
     print(write_coverage(_companies_by_relevance()))
-    _write_watchlist(read_companies(COMPANIES))
+    _write_watchlist(_companies())
 
 
 def _coverage_state(companies, pairs=None, rel=None, profile=None):

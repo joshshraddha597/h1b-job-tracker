@@ -132,7 +132,8 @@ def resume_name(job: dict) -> str:
 
 
 def build_queue(today: str, history: Path = HISTORY, tracker: dict | None = None, min_fit: int = MIN_FIT,
-                max_jobs: int = MAX_JOBS, days: int = DAYS, per_company: int = PER_COMPANY) -> list[dict]:
+                max_jobs: int = MAX_JOBS, days: int = DAYS, per_company: int = PER_COMPANY,
+                exclude: set[str] = frozenset()) -> list[dict]:
     import csv
     tracker = tracker or {}
     day = date.fromisoformat(today)
@@ -147,7 +148,7 @@ def build_queue(today: str, history: Path = HISTORY, tracker: dict | None = None
         except ValueError:
             continue
         age = (day - found).days
-        if fit < min_fit or not 0 <= age < days or not r.get("url"):
+        if fit < min_fit or not 0 <= age < days or not r.get("url") or r.get("company_key") in exclude:
             continue
         prior = tracker.get(tracker_key(r["company_key"], r["id"]))
         if prior and prior.get("Status") not in RETRY:

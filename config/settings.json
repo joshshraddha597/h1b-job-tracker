@@ -12,5 +12,10 @@
   },
   "min_confidence": "medium",
   "prune_days": 60,
-  "keep_days": 7
+  "keep_days": 7,
+  "_help_exclude": "exclude_companies: employers never searched, reported, listed or queued for resumes (name as in the LCA data or the big-employer list; matched after normalizing, e.g. 'Oracle America, Inc.' = 'Oracle').",
+  "exclude_companies": [
+    "Microsoft",
+    "Oracle"
+  ]
 }

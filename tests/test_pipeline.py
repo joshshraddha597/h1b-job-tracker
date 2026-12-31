@@ -1310,3 +1310,15 @@ def test_resume_run_queue_job_text_build_and_tracker(tmp_path):
     assert rows["acme|1"]["Status"] == "applied" and rows["acme|1"]["Your notes"] == "referral"
     apply.prune_job_text(text_dir, "2026-12-27")
     assert not list(text_dir.glob("*.json"))
+
+
+def test_excluded_companies_and_by_hand_total(monkeypatch):
+    from h1b_tracker import cli, notify
+    ex = {"microsoft", "oracle"}
+    assert cli.is_excluded({"company_key": "x", "employer_name": "Oracle America, Inc."}, ex)
+    assert cli.is_excluded({"company_key": "msft", "member_keys": ["microsoft"]}, ex)
+    assert not cli.is_excluded({"company_key": "jpmorgan chase", "employer_name": "JPMorgan Chase"}, ex)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    hand = [{"company": "Acme", "relevant_lcas": 5, "careers": "https://acme.example/careers"}]
+    _, text, html_doc = notify.build_email([], "2026-12-31", {"by_hand_total": 40}, hand)
+    assert "top 1 of 40" in text and "reports/watchlist.md" in html_doc and "blob/main/reports/latest.md" in html_doc
