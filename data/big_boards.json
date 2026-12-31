@@ -74,7 +74,7 @@
  "Atlassian": {
   "board": null,
   "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -112,8 +112,8 @@
    "ats": "avature",
    "url": "https://bloomberg.avature.net/careers"
   },
-  "checked": "2026-12-23",
-  "sample_job": "Enterprise Services - FXGO Tradedesk, Client Services Specialist - Singapore",
+  "checked": "2026-12-31",
+  "sample_job": "Terminal Sales - Relationship Manager, Taiwan Sales",
   "status": "ok"
  },
  "CVS Health": {
@@ -132,16 +132,14 @@
    "max_jobs": 400,
    "url": "https://cadence.wd1.myworkdayjobs.com/External_Careers"
   },
-  "checked": "2026-12-30",
-  "errors": {
-   "workday:https://cadence.wd1.myworkdayjobs.com/External_Careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs"
-  },
-  "status": "failing"
+  "checked": "2026-12-31",
+  "sample_job": "Mixed-Signal, Sr Principal Design Engineer",
+  "status": "ok"
  },
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Capital One": {
@@ -157,13 +155,13 @@
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://www.schwabjobs.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://jobs.spectrum.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -202,13 +200,13 @@
    "match": "/us-en/jobs/",
    "url": "https://careers.cognizant.com/sitemap.xml"
   },
-  "checked": "2026-12-23",
-  "sample_job": "Computer Science Information Technology Graduate",
+  "checked": "2026-12-31",
+  "sample_job": "Aiml Solution Architect",
   "status": "ok"
  },
  "Comcast": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
@@ -216,7 +214,7 @@
  },
  "Cummins": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
@@ -224,9 +222,9 @@
  },
  "Dell": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
-   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
+   "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
   "status": "unverified"
  },
@@ -235,14 +233,14 @@
    "ats": "avature",
    "url": "https://apply.deloitte.com/careers"
   },
-  "checked": "2026-12-23",
-  "sample_job": "Lead AI & Solution Architect",
+  "checked": "2026-12-31",
+  "sample_job": "Full Stack Engineer III",
   "status": "ok"
  },
  "Docusign": {
   "board": null,
   "careers_url": "https://careers.docusign.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -261,7 +259,7 @@
    "max_jobs": 15000,
    "url": "https://careers.ey.com/sitemap.xml"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-31",
   "sample_job": "Sydney Senior Consultant Corporate Tax Nsw 2000",
   "status": "ok"
  },
@@ -328,7 +326,7 @@
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Google": {
@@ -344,7 +342,7 @@
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -379,13 +377,13 @@
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Intel": {
@@ -400,7 +398,7 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 401 Client Error: Unauthorized for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
@@ -444,7 +442,7 @@
    "match": "/job_details/",
    "url": "https://www.metacareers.com/jobsearch/sitemap.xml"
   },
-  "checked": "2026-12-23",
+  "checked": "2026-12-31",
   "sample_job": "",
   "status": "ok"
  },
@@ -500,10 +498,10 @@
  },
  "Netflix": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
-   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
+   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
   },
   "status": "unverified"
  },
@@ -557,11 +555,9 @@
    "max_jobs": 400,
    "url": "https://relx.wd3.myworkdayjobs.com/relx"
   },
-  "checked": "2026-12-30",
-  "errors": {
-   "workday:https://relx.wd3.myworkdayjobs.com/relx": "HTTPError: 429 Client Error: Too Many Requests for url: https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/relx/jobs"
-  },
-  "status": "failing"
+  "checked": "2026-12-31",
+  "sample_job": "Retention Sales Development Representative",
+  "status": "ok"
  },
  "RTX": {
   "board": {
@@ -625,24 +621,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -652,13 +648,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://careers.unitedhealthgroup.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Visa": {
@@ -673,7 +669,7 @@
  },
  "Walmart": {
   "board": null,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "errors": {
    "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
@@ -692,7 +688,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "status": "not_covered"
  },
  "Workday": {
