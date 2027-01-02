@@ -1,14 +1,14 @@
-# Job statistics — updated 2027-01-01
+# Job statistics — updated 2027-01-02
 
-All matching jobs found since tracking began: **1528** at **245** companies; dropped for red flags: **149**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
+All matching jobs found since tracking began: **1549** at **247** companies; dropped for red flags: **150**. Daily lists are kept for 7 days; full counts per company and title are in `data/job_stats.csv`.
 
 | Company | Jobs found | Dropped | Top titles |
 |---|---|---|---|
 | Capital One Services, LLC | 291 | 9 | Full-stack Engineer 4 (55), Full-stack Engineer 5 (12), Full Stack Engineer 4 (11) |
-| Amazon | 177 | 30 | Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3), Software Development Engineer II, AFX (3) |
-| HCL AMERICA INC | 135 | 0 | Platform Engineer III (16), Platform Engineer II (13), Full Stack Java Technical Lead - React.js (10) |
+| Amazon | 182 | 30 | Associate, ML Data Operations, GO-AI Operations (4), Member of Technical Staff - Science, Frontier AI & Robotics (FAR) (3), Software Dev Engineer - II, AZA (3) |
+| HCL AMERICA INC | 136 | 0 | Platform Engineer III (16), Platform Engineer II (13), Full Stack Java Technical Lead - React.js (10) |
 | Google | 73 | 0 | Data Engineer, Users and Products Engineering (2), Software Engineer III, AI/ML GenAI (2), AI Data Engineer, Professional Services, Google Cloud (1) |
-| JPMorgan Chase | 57 | 2 | Full-Stack Java React Software Engineer III (5), Lead Software Engineer (3), AWS Software Engineer III - Backend/Java/Python (2) |
+| JPMorgan Chase | 58 | 2 | Full-Stack Java React Software Engineer III (5), Lead Software Engineer (3), AWS Software Engineer III - Backend/Java/Python (2) |
 | Apple | 49 | 0 | Sr. Software Engineer, Shared Frameworks - Creator Studio (4), AI Application Engineer (2), Machine Learning Engineer - Sensing & Connectivity (2) |
 | WIPRO LIMITED | 46 | 0 | FORWARD DEPLOYED ENGINEER L4 (7), AI INTEGRATION ENGINEER L3 (6), AI ENGINEER L1 (4) |
 | Oracle | 34 | 2 | Senior Platform Software Engineer (9), Senior Software Engineer, Core Infrastructure (6), Software Developer 3 (6) |
@@ -20,9 +20,10 @@ All matching jobs found since tracking began: **1528** at **245** companies; dro
 | Optum Services, Inc. | 18 | 0 | Senior Software Engineer (3), Associate Software Engineer (2), Lead AI/ML Engineer - Remote (2) |
 | Snap | 18 | 0 | Machine Learning Engineer, Level 4 (1), Machine Learning Engineer, Level 5 (1), Software Engineer, Android, Level 4 (1) |
 | Base Power, Inc. | 16 | 0 | Forward Deployed Engineer (1), Full Stack Software Engineer, Core Experience (1), Full Stack Software Engineer, Growth (1) |
+| Cisco Systems, Inc. | 15 | 1 | Senior Software Engineer - ThousandEyes (Remote) (2), Software Engineer (2), Software Engineer Hybrid (2) |
 | Nielsen Consumer LLC | 14 | 0 | Senior Software Engineer (2), Software Engineer (2), Associate Data Scientist (1) |
-| Cisco Systems, Inc. | 12 | 1 | Senior Software Engineer - ThousandEyes (Remote) (2), Software Engineer Hybrid (2), Data Engineer- Supply Chain (Remote) (1) |
 | Alten Technology USA, Inc. | 11 | 0 | AI Engineer (1), Data Engineer (H/F) (1), Data Engineer – Plateforme Skywise (H/F) (1) |
+| Elise A.I. Technologies Corp. | 11 | 0 | Associate Solutions Engineer | Healthcare (1), Associate Solutions Engineer | Housing (1), Founding Senior Software Engineer (Full Stack) | Healthcare (1) |
 | Salesforce | 11 | 1 | Forward Deployed Engineer Senior (1), LMTS - Lead AI/ML Engineer (LLM Post-Training) (1), Lead AI Engineer - Agent Optimization & RL (1) |
 | AbbVie Inc. | 10 | 0 | Business Development Manager (2), Business Technology Solutions Consultant (all genders) (Vollzeit, unbefristet) (2), Associate Director, Omnichannel Orchestration Lead – Parkinson's (1) |
 | Cadence | 10 | 0 | AI Engineer (1), AI Engineer, Ontologies & Knowledge Graphs (1), Application Engineer Architect (1) |
@@ -53,4 +54,3 @@ All matching jobs found since tracking began: **1528** at **245** companies; dro
 | Gallup, Inc. | 4 | 0 | Full Stack Web Developer – Consumer Engagement (Gallup.com) (1), Full Stack Web Engineer – Client facing (Gallup Access) (1), Senior Python Developer (1) |
 | Grab Technology LLC | 4 | 0 | Senior Software Engineer, Backend - Transaction Platform (2), Lead Software Engineer, Backend - Business Platform (1), Senior Software Engineer, Full Stack (1) |
 | Gusto, Inc. | 4 | 0 | Client Platform Engineer (1), Senior Staff Software Engineer, Money Group (1), Staff Software Engineer, Gustie Assist (1) |
-| Mercor.io Corporation | 4 | 0 | Backend Software Engineer, Infrastructure (1), Member of Technical Staff, Enterprise Evals Platform (1), Member of Technical Staff, Fraud Engineering (1) |

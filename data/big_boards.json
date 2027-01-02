@@ -15,7 +15,7 @@
    "max_jobs": 1000,
    "url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers"
   },
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "workday:https://accenture.wd103.myworkdayjobs.com/AccentureCareers": "HTTPError: 429 Client Error: Too Many Requests for url: https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs"
   },
@@ -38,8 +38,8 @@
    "max_jobs": 600,
    "slug": "CX_1"
   },
-  "checked": "2026-12-25",
-  "sample_job": "Technical Program Manager - Hybrid",
+  "checked": "2027-01-02",
+  "sample_job": "Intern - Field Marketing",
   "status": "ok"
  },
  "Amazon": {
@@ -59,8 +59,8 @@
    "max_jobs": 600,
    "slug": "CX_1"
   },
-  "checked": "2026-12-25",
-  "sample_job": "CCP V-T3-I",
+  "checked": "2027-01-02",
+  "sample_job": "Apprentice",
   "status": "ok"
  },
  "Apple": {
@@ -76,7 +76,7 @@
  "Atlassian": {
   "board": null,
   "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Autodesk": {
@@ -141,7 +141,7 @@
  "Capgemini": {
   "board": null,
   "careers_url": "https://www.capgemini.com/us-en/careers/join-capgemini/job-search/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Capital One": {
@@ -157,13 +157,13 @@
  "Charles Schwab": {
   "board": null,
   "careers_url": "https://www.schwabjobs.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Charter / Spectrum": {
   "board": null,
   "careers_url": "https://jobs.spectrum.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Cigna / Evernorth": {
@@ -172,8 +172,8 @@
    "max_jobs": 400,
    "url": "https://cigna.wd5.myworkdayjobs.com/cignacareers"
   },
-  "checked": "2026-12-25",
-  "sample_job": "Claims Associate Analyst",
+  "checked": "2027-01-02",
+  "sample_job": "Head of HR, Kenya",
   "status": "ok"
  },
  "Cisco": {
@@ -208,7 +208,7 @@
  },
  "Comcast": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "workday:https://comcast.wd5.myworkdayjobs.com/Comcast_Careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://comcast.wd5.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/jobs"
   },
@@ -216,15 +216,15 @@
  },
  "Cummins": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
-   "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 429 Client Error: Too Many Requests for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
+   "workday:https://cummins.wd1.myworkdayjobs.com/cummins_careers": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://cummins.wd1.myworkdayjobs.com/wday/cxs/cummins/cummins_careers/jobs"
   },
   "status": "unverified"
  },
  "Dell": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "workday:https://dell.wd1.myworkdayjobs.com/External": "HTTPError: 429 Client Error: Too Many Requests for url: https://dell.wd1.myworkdayjobs.com/wday/cxs/dell/External/jobs"
   },
@@ -242,7 +242,7 @@
  "Docusign": {
   "board": null,
   "careers_url": "https://careers.docusign.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "DoorDash": {
@@ -250,7 +250,7 @@
    "ats": "greenhouse",
    "slug": "doordashusa"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "3D Printing Technician",
   "status": "ok"
  },
@@ -271,8 +271,8 @@
    "max_jobs": 400,
    "url": "https://expedia.wd108.myworkdayjobs.com/search"
   },
-  "checked": "2026-12-25",
-  "sample_job": "Account Manager (Shanghai)",
+  "checked": "2027-01-02",
+  "sample_job": "Senior Product Manager, Advertising Measurement",
   "status": "ok"
  },
  "FIS": {
@@ -302,8 +302,8 @@
    "max_jobs": 600,
    "slug": "CX_1"
   },
-  "checked": "2026-12-25",
-  "sample_job": "DES Project Manager",
+  "checked": "2027-01-02",
+  "sample_job": "PLC & Robotics Automation Engineer",
   "status": "ok"
  },
  "General Motors": {
@@ -321,14 +321,14 @@
    "ats": "smartrecruiters",
    "slug": "GlobalLogic4"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "ETL TESTER",
   "status": "ok"
  },
  "Goldman Sachs": {
   "board": null,
   "careers_url": "https://higher.gs.com/results",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Google": {
@@ -344,7 +344,7 @@
  "HCL": {
   "board": null,
   "careers_url": "https://careers.hcltech.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Hewlett Packard Enterprise": {
@@ -362,7 +362,7 @@
    "ats": "greenhouse",
    "slug": "hubspotjobs"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "Account Executive - Enterprise",
   "status": "ok"
  },
@@ -379,13 +379,13 @@
  "IBM": {
   "board": null,
   "careers_url": "https://www.ibm.com/careers/search",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Infosys": {
   "board": null,
   "careers_url": "https://career.infosys.com/joblist",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Intel": {
@@ -400,9 +400,9 @@
  },
  "Intuit": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
-   "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 429 Client Error: Too Many Requests for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
+   "workday:https://intuit.wd1.myworkdayjobs.com/Intuit": "HTTPError: 401 Client Error: Unauthorized for url: https://intuit.wd1.myworkdayjobs.com/wday/cxs/intuit/Intuit/jobs"
   },
   "status": "unverified"
  },
@@ -476,7 +476,7 @@
    "ats": "greenhouse",
    "slug": "nttdatausa"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "AI Testing Engineer, Amazon Bedrock",
   "status": "ok"
  },
@@ -495,16 +495,16 @@
    "ats": "smartrecruiters",
    "slug": "NetApp2"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "Market Intelligence Manager (13582)",
   "status": "ok"
  },
  "Netflix": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "eightfold:explore.jobs.netflix.net/netflix.com": "HTTPError: 403 Client Error: FORBIDDEN for url: https://explore.jobs.netflix.net/api/pcsx/search?domain=netflix.com&query=&location=United+States&start=0&sort_by",
-   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
+   "workday:https://netflix.wd1.myworkdayjobs.com/Netflix": "HTTPError: 429 Client Error: Too Many Requests for url: https://netflix.wd1.myworkdayjobs.com/wday/cxs/netflix/Netflix/jobs"
   },
   "status": "unverified"
  },
@@ -577,7 +577,7 @@
    "ats": "greenhouse",
    "slug": "robinhood"
   },
-  "checked": "2026-12-25",
+  "checked": "2027-01-02",
   "sample_job": "Accounts Receivable Operations Analyst",
   "status": "ok"
  },
@@ -624,24 +624,24 @@
  "Tata Consultancy Services": {
   "board": null,
   "careers_url": "https://ibegin.tcs.com/iBegin/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Tesla": {
   "board": null,
   "careers_url": "https://www.tesla.com/careers/search",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "TikTok": {
   "board": null,
   "careers_url": "https://lifeattiktok.com/search",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "UST": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_1": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti",
    "oraclehcm:fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/CX_2": "HTTPError: 503 Server Error: Service Unavailable for url: https://fa-erwh-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisiti"
@@ -651,13 +651,13 @@
  "Uber": {
   "board": null,
   "careers_url": "https://www.uber.com/us/en/careers/list/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "UnitedHealth / Optum": {
   "board": null,
   "careers_url": "https://careers.unitedhealthgroup.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Visa": {
@@ -672,7 +672,7 @@
  },
  "Walmart": {
   "board": null,
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "errors": {
    "workday:https://walmart.wd5.myworkdayjobs.com/WalmartExternal": "HTTPError: 422 Client Error: Unprocessable Entity for url: https://walmart.wd5.myworkdayjobs.com/wday/cxs/walmart/WalmartExternal/jobs"
   },
@@ -691,7 +691,7 @@
  "Wipro": {
   "board": null,
   "careers_url": "https://careers.wipro.com/",
-  "checked": "2027-01-01",
+  "checked": "2027-01-02",
   "status": "not_covered"
  },
  "Workday": {
